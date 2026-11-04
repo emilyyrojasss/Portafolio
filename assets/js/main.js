@@ -497,11 +497,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Home particles (after the reference's particle orb). One canvas, sticky behind the hero and
-  // the intro. In the hero the particles make a vector scribble, as if drawn with the pen tool
-  // and selected in Figma: a loopy lime stroke, square anchors on it, the active anchor's
-  // handles and a dashed selection box. The pointer grabs the nearest anchor and drags it,
-  // bending the scribble. Scrolling out of the hero lets it go, and the loose particles then
-  // draw an olive crayon scribble around the intro, stroke by stroke. It fades as the scene ends.
+  // the intro. In the hero the particles play "from sketch to design", edge to edge: a hand-drawn
+  // crayon sketch of an interface (a phone, a card, an image, handwritten text, buttons, flow arrows)
+  // draws itself across the whole hero; then a lime scan line, the AI reading it, sweeps across and
+  // everything it passes turns into its clean version, labelled ("botón · 98%"). The pointer is an AI
+  // lens that shows the clean design under the sketch. It fades and sketches itself again, a bit
+  // different each time. Scrolling out of the hero lets it go, and the loose particles then draw an
+  // olive crayon scribble around the intro, stroke by stroke, with a tail down to the "Hola, soy Mimi" photo.
   const orb = document.querySelector(".hero-orb");
   const scene = orb && orb.closest(".orb-scene");
   if (orb && scene && orb.getContext) {
@@ -523,23 +525,161 @@ document.addEventListener("DOMContentLoaded", () => {
       return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.85];
     };
 
-    // The vector scribble: anchors (x, y) with their outgoing handle (hx, hy); the incoming
-    // handle mirrors it, so every anchor is smooth. Top anchors have their handle pointing
-    // backwards, which makes each pair a round cursive loop (like "ℓℓℓ"). Unit box: -1..1.
-    const NODES = [
-      [-1.0, 0.2, 0.3, 0.35],
-      [-0.66, -0.55, -0.42, 0.0],
-      [-0.4, 0.5, 0.4, 0.0],
-      [-0.05, -0.65, -0.48, 0.0],
-      [0.25, 0.45, 0.42, 0.0],
-      [0.62, -0.5, -0.4, 0.0],
-      [1.0, 0.3, 0.28, 0.4],
+    // The interface, in a unit box (x 0..1 across the hero, y 0..1 down it): real UI components.
+    // Each one is first sketched in crayon (PARTS: its outline and what's inside, as fractions of its
+    // box) and, once the scan passes, drawn for real by drawUI(). tag = the AI's label.
+    // Sketch kinds: rect (rounded box), pill, img (box with an X), line (handwriting in the sketch),
+    // bar (a chart bar), circle and star (r = share of the box's short side), arrow (elbow connector).
+    const COMP_DESK = [
+      { ui: "phone", x0: 0.03, y0: 0.15, x1: 0.19, y1: 0.86, tag: "pantalla · 99%" },
+      { ui: "card", x0: 0.33, y0: 0.1, x1: 0.5, y1: 0.31, tag: "tarjeta · 94%" },
+      { ui: "chart", x0: 0.71, y0: 0.52, x1: 0.97, y1: 0.84, tag: "gráfico · 96%" },
+      { ui: "input", x0: 0.27, y0: 0.66, x1: 0.5, y1: 0.73, tag: "campo · 95%" },
+      { ui: "button", x0: 0.515, y0: 0.66, x1: 0.645, y1: 0.73, tag: "botón · 98%" },
+      { ui: "chip", x0: 0.56, y0: 0.15, x1: 0.63, y1: 0.205 },
+      { ui: "link", x0: 0.19, y0: 0.6, x1: 0.27, y1: 0.695 },
+      { ui: "link", x0: 0.645, y0: 0.695, x1: 0.71, y1: 0.6, tag: "flujo" },
     ];
-    const nodes = NODES.map(([x, y, hx, hy]) => ({ x, y, hx, hy, ox: 0, oy: 0 })); // ox/oy: drag offset
-    const SEG = NODES.length - 1;
+    const COMP_MOB = [
+      { ui: "phone", x0: 0.05, y0: 0.5, x1: 0.46, y1: 0.9, tag: "pantalla · 99%" },
+      { ui: "card", x0: 0.54, y0: 0.5, x1: 0.95, y1: 0.68, tag: "tarjeta" },
+      { ui: "chart", x0: 0.54, y0: 0.72, x1: 0.95, y1: 0.9, tag: "gráfico" },
+      { ui: "chip", x0: 0.05, y0: 0.27, x1: 0.24, y1: 0.31 },
+      { ui: "link", x0: 0.46, y0: 0.58, x1: 0.54, y1: 0.8 },
+    ];
+    const BARS = [0.55, 0.42, 0.66, 0.5, 0.74, 0.6, 0.9];
+    const PARTS = {
+      phone: [["rect", 0, 0, 1, 1, 26], ["circle", 0.5, 0.15, 0.12], ["line", 0.2, 0.26, 0.8, 0.26], ["line", 0.28, 0.31, 0.72, 0.31],
+        ["pill", 0.08, 0.37, 0.92, 0.44], ["line", 0.1, 0.53, 0.8, 0.53], ["line", 0.1, 0.61, 0.7, 0.61], ["line", 0.1, 0.69, 0.75, 0.69], ["pill", 0.1, 0.84, 0.9, 0.92]],
+      card: [["rect", 0, 0, 1, 1, 14], ["img", 0.06, 0.06, 0.94, 0.58], ["line", 0.06, 0.71, 0.6, 0.71], ["line", 0.06, 0.83, 0.75, 0.83]],
+      chart: [["rect", 0, 0, 1, 1, 16], ["line", 0.07, 0.12, 0.45, 0.12], ["line", 0.07, 0.25, 0.32, 0.25],
+        ...BARS.map((v, i) => ["bar", 0.12 + i * 0.127, 0.88, 0.12 + i * 0.127, 0.88 - v * 0.5])],
+      input: [["pill", 0, 0, 1, 1], ["line", 0.14, 0.5, 0.62, 0.5]],
+      button: [["pill", 0, 0, 1, 1], ["line", 0.2, 0.5, 0.8, 0.5]],
+      chip: [["pill", 0, 0, 1, 1], ["star", 0.24, 0.5, 0.3]],
+      link: [["arrow", 0, 0, 1, 1]],
+    };
+    let COMPS = [];
+    let SH = [];
+    // a shape's clean outline as a dense list of points (px, y from the hero's top)
+    const roundRect = (x0, y0, x1, y1, r) => {
+      r = Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2);
+      const pts = [], cs = [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]];
+      for (const [cx, cy, a0] of cs) for (let i = 0; i <= 8; i++) { const a = ((a0 + i * 11.25) * Math.PI) / 180; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+      pts.push(pts[0]);
+      return pts;
+    };
+    const rawShape = (g) => {
+      if (g.k === "rect") return roundRect(g.x0, g.y0, g.x1, g.y1, g.r);
+      if (g.k === "pill") return roundRect(g.x0, g.y0, g.x1, g.y1, 999);
+      if (g.k === "img") return [[g.x0, g.y0], [g.x1, g.y0], [g.x1, g.y1], [g.x0, g.y1], [g.x0, g.y0], [g.x1, g.y1], [g.x1, g.y0], [g.x0, g.y1]];
+      if (g.k === "line" || g.k === "bar") return [[g.x0, g.y0], [g.x1, g.y1]];
+      if (g.k === "circle") return Array.from({ length: 49 }, (_, i) => [g.cx + Math.cos((i / 48) * 6.283) * g.r, g.cy + Math.sin((i / 48) * 6.283) * g.r]);
+      if (g.k === "star") return Array.from({ length: 11 }, (_, i) => { const a = (i / 10) * 6.283 - 1.571, rr = i % 2 ? g.r * 0.45 : g.r; return [g.cx + Math.cos(a) * rr, g.cy + Math.sin(a) * rr]; });
+      // arrow: an elbow connector with a head
+      const mx = (g.x0 + g.x1) / 2;
+      return [[g.x0, g.y0], [mx, g.y0], [mx, g.y1], [g.x1, g.y1], [g.x1 - 10, g.y1 - 7], [g.x1, g.y1], [g.x1 - 10, g.y1 + 7]];
+    };
+    // evenly spaced by length, so particles sit at the same density everywhere
+    const resample = (pts, n) => {
+      const d = [0];
+      for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = d[d.length - 1] || 1, out = [];
+      let j = 1;
+      for (let i = 0; i <= n; i++) {
+        const t = (i / n) * L;
+        while (j < d.length - 1 && d[j] < t) j++;
+        const f = (t - d[j - 1]) / ((d[j] - d[j - 1]) || 1);
+        out.push([pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f]);
+      }
+      out.len = L;
+      return out;
+    };
+    const cleanAt = (g, u) => { const f = u * 200, i = Math.min(199, Math.floor(f)), q = f - i, a = g.pts[i], b = g.pts[i + 1]; return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; };
+    // how the hand drifts from the clean outline: a slow wobble, handwriting loops on text lines,
+    // and a bowed stroke on arrows. li = which round of the loop, so each sketch comes out different
+    const sketchOff = (g, u, li) => {
+      const ph = g.ph + li * 1.9, L = g.pts.len;
+      let dx = Math.sin((u * L) / 90 + ph) * 4.5 + Math.sin((u * L) / 33 + ph * 2) * 1.6;
+      let dy = Math.cos((u * L) / 80 + ph * 1.3) * 4.5 + Math.sin((u * L) / 27 + ph) * 1.5;
+      if (g.k === "line") { const a = (u * L) / 5 + ph; dx += Math.cos(a) * 7; dy += Math.sin(a) * 5; }
+      if (g.k === "arrow" && u < 0.86) dy += Math.sin(Math.PI * (u / 0.86)) * g.bend * 40;
+      return [dx, dy];
+    };
 
-    // what each particle is in the hero
-    const ROLES = [[0.7, "stroke"], [0.08, "anchor"], [0.07, "handle"], [0.04, "knob"], [0.11, "box"]];
+    // the finished interface, drawn for real (fills, text, shadows) in the brand colours
+    const INK = "#151515", GREY = "#6f6f6f", DEEP = "#174e4f";
+    const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); };
+    const font = (size, weight = 500) => `${weight} ${size}px "SF Pro Display", -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif`;
+    const txt = (t, x, y, size, weight, color, align = "left") => { ctx.font = font(size, weight); ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(t, x, y); };
+    const rgb = (c, a = 1) => `rgba(${c},${a})`;
+    const shadow = (on) => { ctx.shadowColor = on ? "rgba(0,0,0,0.28)" : "transparent"; ctx.shadowBlur = on ? 28 : 0; ctx.shadowOffsetY = on ? 12 : 0; };
+    const drawUI = (c, oy, s) => {
+      const x = c.x0, y = c.y0 + oy, w = c.x1 - c.x0, h = c.y1 - c.y0;
+      if (c.ui === "phone") {
+        shadow(true); rr(x, y, w, h, 26 * s); ctx.fillStyle = DEEP; ctx.fill(); shadow(false);
+        ctx.strokeStyle = rgb(PAPER, 0.16); ctx.lineWidth = 1; ctx.stroke();
+        rr(x + w * 0.38, y + h * 0.022, w * 0.24, h * 0.022, 99); ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fill();
+        txt("9:41", x + w * 0.1, y + h * 0.034, 10 * s, 600, rgb(PAPER, 0.85));
+        ctx.beginPath(); ctx.arc(x + w * 0.5, y + h * 0.15, w * 0.12, 0, 6.283); ctx.fillStyle = rgb(PAPAYA); ctx.fill();
+        txt("E", x + w * 0.5, y + h * 0.152, w * 0.12, 650, rgb(PAPER), "center");
+        txt("Hola, Emily", x + w * 0.5, y + h * 0.26, 15 * s, 650, rgb(PAPER), "center");
+        txt("¿A dónde vamos hoy?", x + w * 0.5, y + h * 0.31, 10.5 * s, 500, rgb(WAVE), "center");
+        rr(x + w * 0.08, y + h * 0.37, w * 0.84, h * 0.07, 99); ctx.fillStyle = rgb(PAPER, 0.1); ctx.fill();
+        txt("⌕  Buscar lugares", x + w * 0.15, y + h * 0.405, 10.5 * s, 500, rgb(PAPER, 0.6));
+        [["Volcán Arenal", LIME, "4.9"], ["Playa Conchal", WAVE, "4.8"], ["Monteverde", PAPAYA, "4.7"]].forEach(([n, col, r2], i) => {
+          const ry = y + h * (0.53 + i * 0.08);
+          rr(x + w * 0.1, ry - h * 0.025, h * 0.05, h * 0.05, 6 * s); ctx.fillStyle = rgb(col); ctx.fill();
+          txt(n, x + w * 0.1 + h * 0.07, ry, 11.5 * s, 600, rgb(PAPER, 0.92));
+          txt(r2 + " ★", x + w * 0.9, ry, 10 * s, 600, rgb(LIME), "right");
+        });
+        rr(x + w * 0.1, y + h * 0.84, w * 0.8, h * 0.08, 99); ctx.fillStyle = rgb(LIME); ctx.fill();
+        txt("Explorar", x + w * 0.5, y + h * 0.88, 12.5 * s, 650, DEEP, "center");
+      } else if (c.ui === "card") {
+        shadow(true); rr(x, y, w, h, 14 * s); ctx.fillStyle = rgb(PAPER); ctx.fill(); shadow(false);
+        const ix = x + w * 0.06, iy = y + h * 0.06, iw = w * 0.88, ih = h * 0.52;
+        ctx.save(); rr(ix, iy, iw, ih, 10 * s); ctx.clip();
+        const gr = ctx.createLinearGradient(0, iy, 0, iy + ih); gr.addColorStop(0, rgb(WAVE)); gr.addColorStop(1, rgb(LIME)); ctx.fillStyle = gr; ctx.fillRect(ix, iy, iw, ih);
+        ctx.beginPath(); ctx.arc(ix + iw * 0.75, iy + ih * 0.32, ih * 0.14, 0, 6.283); ctx.fillStyle = rgb(PAPAYA); ctx.fill();
+        ctx.fillStyle = "rgba(34,107,107,0.85)"; ctx.beginPath(); ctx.moveTo(ix - 5, iy + ih); ctx.lineTo(ix + iw * 0.35, iy + ih * 0.35); ctx.lineTo(ix + iw * 0.7, iy + ih); ctx.fill();
+        ctx.fillStyle = "rgba(23,78,79,0.9)"; ctx.beginPath(); ctx.moveTo(ix + iw * 0.4, iy + ih); ctx.lineTo(ix + iw * 0.7, iy + ih * 0.5); ctx.lineTo(ix + iw + 5, iy + ih); ctx.fill();
+        ctx.restore();
+        txt("Yellowmaps", x + w * 0.06, y + h * 0.71, 15 * s, 650, INK);
+        txt("Mapas para descubrir Costa Rica", x + w * 0.06, y + h * 0.84, 10.5 * s, 500, GREY);
+        rr(x + w * 0.94 - 44 * s, y + h * 0.71 - 10 * s, 44 * s, 20 * s, 99); ctx.fillStyle = rgb(LIME); ctx.fill();
+        txt("UX/UI", x + w * 0.94 - 22 * s, y + h * 0.71, 9.5 * s, 650, INK, "center");
+      } else if (c.ui === "chart") {
+        shadow(true); rr(x, y, w, h, 16 * s); ctx.fillStyle = rgb(PAPER); ctx.fill(); shadow(false);
+        txt("Usuarios activos", x + w * 0.07, y + h * 0.12, 11 * s, 500, GREY);
+        txt("+1.000", x + w * 0.07, y + h * 0.25, 26 * s, 700, INK);
+        rr(x + w * 0.93 - 50 * s, y + h * 0.12 - 11 * s, 50 * s, 22 * s, 99); ctx.fillStyle = rgb(LIME); ctx.fill();
+        txt("+24%", x + w * 0.93 - 25 * s, y + h * 0.12, 10 * s, 650, INK, "center");
+        BARS.forEach((v, i) => {
+          const bx = x + w * (0.12 + i * 0.127), bw = w * 0.075, top = y + h * (0.88 - v * 0.5);
+          rr(bx - bw / 2, top, bw, y + h * 0.88 - top, 5 * s); ctx.fillStyle = i === BARS.length - 1 ? rgb(PAPAYA) : "rgba(34,107,107,0.85)"; ctx.fill();
+          txt("LMKJVSD"[i], bx, y + h * 0.94, 9 * s, 600, GREY, "center");
+        });
+      } else if (c.ui === "input") {
+        shadow(true); rr(x, y, w, h, 99); ctx.fillStyle = rgb(PAPER); ctx.fill(); shadow(false);
+        ctx.strokeStyle = "rgba(21,21,21,0.5)"; ctx.lineWidth = 1.6 * s;
+        ctx.beginPath(); ctx.arc(x + h * 0.55, y + h * 0.47, h * 0.16, 0, 6.283); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + h * 0.67, y + h * 0.6); ctx.lineTo(x + h * 0.77, y + h * 0.7); ctx.stroke();
+        txt("Describí tu idea…", x + h * 1.0, y + h * 0.5, 13 * s, 500, GREY);
+      } else if (c.ui === "button") {
+        shadow(true); rr(x, y, w, h, 99); ctx.fillStyle = rgb(LIME); ctx.fill(); shadow(false);
+        txt("Crear con IA ✦", x + w / 2, y + h / 2, 13 * s, 650, INK, "center");
+      } else if (c.ui === "chip") {
+        shadow(true); rr(x, y, w, h, 99); ctx.fillStyle = rgb(PAPER); ctx.fill(); shadow(false);
+        txt("★ 4.9", x + w / 2, y + h / 2, 12 * s, 650, INK, "center");
+      } else if (c.ui === "link") {
+        const mx = (x + c.x1) / 2, y1 = c.y1 + oy;
+        ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = rgb(LIME, 0.9); ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(mx, y); ctx.lineTo(mx, y1); ctx.lineTo(c.x1 - 2, y1); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = rgb(LIME); ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(c.x1, y1); ctx.lineTo(c.x1 - 9, y1 - 5); ctx.lineTo(c.x1 - 9, y1 + 5); ctx.fill();
+      }
+    };
+
     // Scribble and tail are one line. Particles are spread evenly by length along it (not by the
     // curve's parameter), so the line has the same density and width all the way and the pen
     // moves at a steady speed. scribAt/tailLUT map "fraction of the length" to a point.
@@ -577,19 +717,40 @@ document.addEventListener("DOMContentLoaded", () => {
         tailFrac = Math.min(0.88, Math.max(0.6, scribLUT.total / (scribLUT.total + tl)));
       }
       const n = W < 800 ? 3000 : 6500;
+      // the sketch in px, y measured from the hero's top
+      const hb = heroBox(0), hh = hb.y1 - hb.y0;
+      COMPS = (W < 800 ? COMP_MOB : COMP_DESK).map((c) => ({ ...c, x0: c.x0 * W, x1: c.x1 * W, y0: c.y0 * hh, y1: c.y1 * hh }));
+      SH = [];
+      COMPS.forEach((c) => {
+        const w = c.x1 - c.x0, h = c.y1 - c.y0;
+        PARTS[c.ui].forEach(([k, a, b2, c2, d], j) => {
+          const g = { k, ph: SH.length * 2.3, bend: 1, tag: j === 0 ? c.tag : undefined };
+          if (k === "circle" || k === "star") { g.cx = c.x0 + a * w; g.cy = c.y0 + b2 * h; g.r = c2 * Math.min(w, h); }
+          else { g.x0 = c.x0 + a * w; g.y0 = c.y0 + b2 * h; g.x1 = c.x0 + c2 * w; g.y1 = c.y0 + d * h; }
+          if (k === "rect") g.r = PARTS[c.ui][j][5] || 12;
+          g.pts = resample(rawShape(g), 200);
+          const xs = g.pts.map((q) => q[0]), ys = g.pts.map((q) => q[1]);
+          g.bx0 = Math.min(...xs); g.bx1 = Math.max(...xs); g.by0 = Math.min(...ys); g.by1 = Math.max(...ys);
+          SH.push(g);
+        });
+      });
+      // the pen draws the shapes in order, each taking time by its length
+      const tot = SH.reduce((n2, g) => n2 + g.pts.len, 0);
+      let acc = 0;
+      SH.forEach((g) => { g.st = acc / tot; acc += g.pts.len; g.du = g.pts.len / tot; });
+      const wts = SH.map((g) => g.pts.len * (g.k === "line" ? 1.6 : 1));
+      const wsum = wts.reduce((x, y) => x + y, 0);
       pts = Array.from({ length: n }, (_, i) => {
-        let roll = Math.random(), role = "box";
-        for (const [share, name] of ROLES) { if (roll < share) { role = name; break; } roll -= share; }
+        let roll = Math.random() * wsum, shape = 0;
+        while (shape < wts.length - 1 && roll >= wts[shape]) { roll -= wts[shape]; shape++; }
         const t = (i + Math.random()) / n;
         const loop = Math.min(1, t / tailFrac); // fraction of the scribble's length
         const [sx, sy, ux, uy] = atLength(scribLUT, loop);
         const across = (Math.random() + Math.random() - 1) * 0.034;
         const a = Math.random() * Math.PI * 2;
         return {
-          role,
+          shape,                                            // which edge or node it draws
           u: Math.random(),                                 // along its line / outline
-          k: Math.floor(Math.random() * NODES.length),      // which anchor
-          side: Math.random() < 0.5 ? -1 : 1,               // which handle (in / out)
           w: Math.random() + Math.random() - 1,             // across the stroke
           t, loop, tail: t > tailFrac ? (t - tailFrac) / (1 - tailFrac) : -1, across,
           gx: sx - uy * across * A, gy: sy + ux * across * A, // scribble spot, in px from its centre
@@ -636,7 +797,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     sky.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; mouse.inHero = false; });
 
-    let running = false, visible = true, last = 0, active = 2, idleSwitch = 0;
+    let running = false, visible = true, last = 0, t0 = 0;
+    // the hero's box in canvas coordinates (canvasTop = the canvas's top on screen): edge to edge,
+    // from the top of the hero (right under the menu) to its bottom, behind the tools ribbon
+    const heroBox = (canvasTop) => {
+      const hr = hero.getBoundingClientRect();
+      return { y0: hr.top - canvasTop, y1: hr.bottom - canvasTop };
+    };
     const draw = (time) => {
       last = time;
       const canvasTop = orb.getBoundingClientRect().top;
@@ -660,41 +827,37 @@ document.addEventListener("DOMContentLoaded", () => {
       const oy = oy0 + (oy1 - oy0) * e;
       // tail: from the scribble's last point, a swoop down to the middle of the photo
       const pr = photo ? photo.getBoundingClientRect() : null;
-      const CW = Math.min(W * (W < 800 ? 0.4 : 0.34), 520), CH = Math.min(heroRect.height * (W < 800 ? 0.24 : 0.36), 300);
       const tt = prefersReducedMotion ? 0 : time * 0.0006;
 
-      // anchors in screen space, breathing a little on their own
-      const S = nodes.map((nd, k) => ({
-        x: ox + (nd.x + Math.sin(tt + k * 1.7) * 0.03) * CW + nd.ox,
-        y: oy + (nd.y + Math.cos(tt * 1.2 + k) * 0.05) * CH + nd.oy,
-        hx: nd.hx * CW, hy: nd.hy * CH,
-      }));
-      // the pointer picks the nearest anchor and drags it; without it, the selection hops around
-      let grab = -1;
-      if (mouse.inHero && e < 0.2) {
-        let best = 170;
-        S.forEach((a, k) => { const d = Math.hypot(a.x - nodes[k].ox - mouse.x, a.y - nodes[k].oy - mouse.y); if (d < best) { best = d; grab = k; } });
+      // the loop starts once the splash is gone: sketch (pen), scan, labels, fade, sketch again
+      if (document.getElementById("splash") || !t0) t0 = time;
+      const age = time - t0;
+      const hb = heroBox(canvasTop), hh = hb.y1 - hb.y0;
+      const LOOP = 11500, DRAW_END = 3600, SCAN0 = 4000, SCAN1 = 6200, OUT0 = 10600;
+      const cyc = prefersReducedMotion ? 8000 : age % LOOP, li = prefersReducedMotion ? 0 : Math.floor(age / LOOP);
+      const drawP = cyc / DRAW_END;
+      const scanX = cyc < SCAN0 ? -400 : ((cyc - SCAN0) / (SCAN1 - SCAN0)) * (W + 400) - 200;
+      const outA = prefersReducedMotion ? 1 : 1 - smooth((cyc - OUT0) / 800);
+      const live = 1 - smooth(e * 2.2); // scan, lens and labels fade out quickly once you scroll
+      const lens = mouse.inHero && e < 0.2 && !prefersReducedMotion;
+      const mob = W < 800;
+      // the scan: a soft lime wash behind a bright line, with the AI's note at the top
+      if (cyc > SCAN0 && cyc < SCAN1 + 300 && live > 0) {
+        const grd = ctx.createLinearGradient(scanX - 160, 0, scanX, 0);
+        grd.addColorStop(0, `rgba(${LIME},0)`); grd.addColorStop(1, `rgba(${LIME},${(0.13 * live).toFixed(3)})`);
+        ctx.fillStyle = grd; ctx.fillRect(scanX - 160, hb.y0, 160, hh);
+        ctx.fillStyle = `rgba(${LIME},${(0.9 * live).toFixed(3)})`; ctx.fillRect(scanX - 1, hb.y0, 2, hh);
+        ctx.font = `500 ${mob ? 10 : 12}px "SF Mono", ui-monospace, Menlo, monospace`; ctx.textBaseline = "top";
+        ctx.fillText("✦ IA leyendo el boceto…", scanX + 10, hb.y0 + hh * (mob ? 0.27 : 0.095));
       }
-      if (grab >= 0) active = grab;
-      else if (time - idleSwitch > 1800) { active = (active + 3) % nodes.length; idleSwitch = time; }
-      nodes.forEach((nd, k) => {
-        const tx = k === grab ? mouse.x - (S[k].x - nd.ox) : 0, ty = k === grab ? mouse.y - (S[k].y - nd.oy) : 0;
-        nd.ox += (tx - nd.ox) * 0.1; nd.oy += (ty - nd.oy) * 0.1;
-      });
-      const at = (u) => { // point on the path, u in 0..SEG
-        const k = Math.min(SEG - 1, Math.floor(u)), f = u - k, v = 1 - f;
-        const a = S[k], b = S[k + 1];
-        const p1x = a.x + a.hx, p1y = a.y + a.hy, p2x = b.x - b.hx, p2y = b.y - b.hy;
-        return [
-          v * v * v * a.x + 3 * v * v * f * p1x + 3 * v * f * f * p2x + f * f * f * b.x,
-          v * v * v * a.y + 3 * v * v * f * p1y + 3 * v * f * f * p2y + f * f * f * b.y,
-        ];
-      };
-      // selection box around the anchors and handles
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (let u = 0; u <= SEG; u += 0.05) { const [x, y] = at(u); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-      x0 -= 18; y0 -= 18; x1 += 18; y1 += 18;
-
+      // the lens: a dashed lime ring around the pointer
+      if (lens && live > 0) {
+        ctx.save(); ctx.setLineDash([4, 6]); ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(${LIME},${(0.7 * live).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 120, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        ctx.font = `500 11px "SF Mono", ui-monospace, Menlo, monospace`; ctx.textBaseline = "top";
+        ctx.fillStyle = `rgba(${LIME},${(0.85 * live).toFixed(3)})`; ctx.fillText("IA", mouse.x + 88, mouse.y - 112);
+      }
       const A = Math.min(W * 0.42, 560), B = Math.min(H * 0.5, 430);
       const boil = prefersReducedMotion ? 0 : Math.floor(time / 120);
       const R = Math.min(W, H) * 0.35;
@@ -713,39 +876,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       for (const p of pts) {
-        let X, Y, size = 1.6, alpha = 0.9, col = PAPER;
-        if (p.role === "stroke") {
-          const u = p.u * SEG, [bx, by] = at(u), [cx2, cy2] = at(Math.min(SEG, u + 0.01));
-          const l = Math.hypot(cx2 - bx, cy2 - by) || 1;
-          X = bx - ((cy2 - by) / l) * p.w * 7; Y = by + ((cx2 - bx) / l) * p.w * 7;
-          size = 2.5; alpha = 0.85; col = LIME;
-        } else if (p.role === "anchor") {
-          const c = S[p.k], h = p.k === active ? 8 : 6, q = p.u * 4, sd = Math.floor(q), f = q - sd;
-          const off = [[-h + 2 * h * f, -h], [h, -h + 2 * h * f], [h - 2 * h * f, h], [-h, h - 2 * h * f]][sd];
-          X = c.x + off[0]; Y = c.y + off[1]; alpha = 1; col = p.k === active ? PAPAYA : PAPER;
-        } else if (p.role === "handle" || p.role === "knob") {
-          const c = S[active], ex = c.x + c.hx * p.side, ey = c.y + c.hy * p.side;
-          if (p.role === "handle") {
-            if ((p.u * 12) % 1 > 0.6) continue; // dashed
-            X = c.x + (ex - c.x) * p.u; Y = c.y + (ey - c.y) * p.u; size = 1.8; alpha = 0.95; col = PAPAYA;
-          } else {
-            const ang = p.u * Math.PI * 2;
-            X = ex + Math.cos(ang) * 6; Y = ey + Math.sin(ang) * 6; alpha = 1; col = PAPAYA;
-          }
-        } else {
-          // dashed box with small squares on the corners
-          const q = p.u * 4, sd = Math.floor(q), f = q - sd;
-          if (p.seed < 20) {
-            const cxr = [x0, x1, x1, x0][sd], cyr = [y0, y0, y1, y1][sd], ang = f * 4, a2 = Math.floor(ang), g2 = ang - a2;
-            const off = [[-5 + 10 * g2, -5], [5, -5 + 10 * g2], [5 - 10 * g2, 5], [-5, 5 - 10 * g2]][a2];
-            X = cxr + off[0]; Y = cyr + off[1]; alpha = 0.9; col = WAVE;
-          } else {
-            if ((f * 30) % 1 > 0.5) continue;
-            X = [x0 + (x1 - x0) * f, x1, x1 - (x1 - x0) * f, x0][sd];
-            Y = [y0, y0 + (y1 - y0) * f, y1, y1 - (y1 - y0) * f][sd];
-            size = 1.2; alpha = 0.5; col = WAVE;
-          }
-        }
+        let X, Y, size, alpha, col;
+        const g = SH[p.shape];
+        const [cx, cy0] = cleanAt(g, p.u), cy = hb.y0 + cy0;
+        // the pen: each shape is drawn in turn, along its length
+        const inked = prefersReducedMotion ? 1 : smooth((drawP - (g.st + p.u * g.du)) * 40);
+        // clean once the scan has passed it, or while it's inside the lens
+        let conv = smooth((scanX - cx) / 90);
+        if (lens) conv = Math.max(conv, smooth((120 - Math.hypot(cx - mouse.x, cy - mouse.y)) / 30));
+        const [sx, sy] = sketchOff(g, p.u, li), jx = Math.sin(p.seed + boil * 1.7), jy = Math.cos(p.seed * 1.3 + boil * 2.1);
+        const k = 1 - conv;
+        // crayon: thick and boiling; clean: a fine, steady line
+        X = cx + (sx + jx * 1.1 + p.w * 2.2) * k + p.w * 0.4 * conv;
+        Y = cy + (sy + jy * 1.1 + p.w * 2.2) * k + p.w * 0.4 * conv;
+        const cleanCol = g.k === "pill" ? LIME : g.k === "img" || g.k === "arrow" ? WAVE : PAPER;
+        col = conv > 0.5 ? cleanCol : g.k === "pill" || g.k === "star" ? LIME : OLIVE;
+        size = 2.5 - 0.8 * conv; alpha = (0.75 + 0.15 * conv) * inked * outA;
         X += p.dx * p.far * R * e; Y += p.dy * p.far * R * e;
         alpha *= 1 - e * 0.55;
         // one pen for the whole line: it runs along the scribble with the scroll, then on down the tail
@@ -781,6 +927,34 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.fillStyle = `rgba(${col},${(Math.max(0, alpha) * (1 - fade * (1 - on))).toFixed(3)})`;
         ctx.fillRect(X - size / 2, Y - size / 2, size, size);
       }
+      // the real interface, revealed behind the scan line (and inside the lens); it fades out as you
+      // scroll, leaving the particles to fly off into the intro's scribble
+      const uiA = live * outA;
+      if (uiA > 0.01) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(-20, hb.y0 - 20, Math.max(0, scanX + 20), hh + 40);
+        if (lens) { ctx.moveTo(mouse.x + 120, mouse.y); ctx.arc(mouse.x, mouse.y, 120, 0, Math.PI * 2); }
+        ctx.clip();
+        ctx.globalAlpha = uiA;
+        const sc = mob ? 0.72 : Math.min(1.25, Math.max(0.8, W / 1440));
+        for (const c of COMPS) drawUI(c, hb.y0, sc);
+        ctx.restore();
+        ctx.textAlign = "left";
+      }
+      // labels and corner handles on what the scan has already turned clean
+      ctx.font = `500 ${mob ? 10 : 11.5}px "SF Mono", ui-monospace, Menlo, monospace`; ctx.textBaseline = "bottom";
+      for (const g of SH) {
+        if (!g.tag) continue;
+        const la = smooth((scanX - g.bx1 - 20) / 140) * outA * live;
+        if (la <= 0) continue;
+        const y0 = hb.y0 + g.by0;
+        ctx.fillStyle = `rgba(${LIME},${(0.9 * la).toFixed(3)})`;
+        ctx.fillText(g.tag, Math.max(6, g.bx0), y0 - 8);
+        ctx.fillStyle = `rgba(${PAPER},${(0.9 * la).toFixed(3)})`;
+        for (const [cx, cy] of [[g.bx0, y0], [g.bx1, y0], [g.bx0, hb.y0 + g.by1], [g.bx1, hb.y0 + g.by1]]) ctx.fillRect(cx - 3, cy - 3, 6, 6);
+      }
+
       if (running && !prefersReducedMotion) requestAnimationFrame(draw);
     };
     const start = () => { if (running || !visible || document.hidden) return; running = true; last = 0; requestAnimationFrame(draw); };
