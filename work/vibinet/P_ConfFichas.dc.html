@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Fichas de atención</title>
+<!-- Constructor de fichas de atención: cada profesional arma las suyas. Página propia (usa kit.js y fichas.js, no support.js). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+<style>
+.tabs { margin-bottom: 24px; align-self: flex-start; }
+.tabs a { font-weight: 600; }
+.tabs a[aria-current] { font-weight: 700; }
+.barra { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.barra h2 { font-size: 22px; margin: 0; }
+.barra h2 span { color: var(--mut); font-weight: 400; font-size: 16px; }
+.barra p { margin: 4px 0 0; color: var(--mut); font-size: 14px; }
+.barra .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.fl-card { overflow: hidden; }
+.fl-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--br2); }
+.fl-tools .search { flex: 1; min-width: 240px; max-width: 420px; position: relative; display: flex; align-items: center; }
+.fl-tools .search svg { position: absolute; left: 14px; color: var(--mut); width: 16px; height: 16px; pointer-events: none; }
+.fl-tools .search input { width: 100%; height: 40px; padding: 0 14px 0 40px; border: 1px solid var(--br); border-radius: 12px; background: #0D4963; color: var(--navy); font: inherit; font-size: 14px; }
+.fl-n { margin-left: auto; color: var(--mut); font-size: 14px; }
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--bg2); gap: 2px; }
+.seg button { height: 34px; padding: 0 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--mut); background: none; border: 0; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #0D4963; color: var(--navy); font-weight: 700; }
+.fr { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.3fr) 80px 100px 150px 164px; gap: 16px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--br2); }
+.fr:first-child { border-top: 0; }
+#fr-rows .fr:hover { background: var(--row); }
+.fr-hd { padding-top: 12px; padding-bottom: 12px; border-top: 0; font-size: 12px; --tracking: var(--tracking-mayus); text-transform: uppercase; color: var(--mut); font-weight: 700; }
+.fr-n { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.fr-n .pi { width: 40px; height: 40px; border-radius: 12px; background: var(--bg2); color: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fr-n div { min-width: 0; }
+.fr-n b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--navy); font-size: 16px; }
+.fr-n small { display: block; color: var(--mut); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.fr-c { font-size: 14px; color: var(--tx); display: flex; align-items: center; gap: 10px; }
+.fr-a { display: flex; justify-content: flex-end; gap: 2px; }
+.ico[aria-pressed="true"] { background: var(--mint); color: #083048; }
+@media (max-width: 1000px) {
+  .fr-hd { display: none; }
+  .fr { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; }
+  .fr-n { grid-column: 1 / -1; }
+  .fr-c::before { content: attr(data-l); color: var(--mut); font-size: 12px; text-transform: uppercase; --tracking: var(--tracking-mayus); margin-right: 4px; }
+  .fr-a { grid-column: 1 / -1; justify-content: flex-start; }
+}
+.ed { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.ed-col { display: flex; flex-direction: column; gap: 16px; }
+.pnl { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.pnl > h2 { font-size: 16px; }
+.cam { border: 1px solid var(--br); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--bg); }
+.cam-h { display: flex; align-items: center; gap: 8px; }
+.cam-h .ord { display: flex; flex-direction: column; gap: 2px; }
+.cam-h .ord button { width: 28px; height: 20px; display: grid; place-items: center; border-radius: 6px; color: var(--mut); }
+.cam-h .ord button:hover:not(:disabled) { background: var(--bg2); color: var(--navy); }
+.cam-h .ord button:disabled { opacity: .3; cursor: default; }
+.cam-h .ord svg { width: 14px; height: 14px; }
+.cam-h input { flex: 1; min-width: 0; font: inherit; font-weight: 600; font-size: 16px; height: 40px; padding: 0 12px; border: 1px solid var(--br); border-radius: 10px; background: #0D4963; color: var(--navy); }
+.cam-h .ord button, .crumb button { background: none; border: 0; padding: 0; cursor: pointer; }
+.cam-b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.cam-b .full { grid-column: 1 / -1; }
+.cam-b .field label { font-size: 12px; color: var(--mut); font-weight: 600; }
+.cam-b .field input, .cam-b .field select, .cam-b .field textarea { height: 40px; font-size: 14px; border-radius: 10px; }
+.cam-b .field textarea { height: auto; min-height: 84px; }
+.addbox { border-top: 1px dashed var(--br); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+.addbox-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.addbox-h b { font-size: 16px; color: var(--navy); }
+.addbox-h small { color: var(--mut); font-size: 14px; }
+.tipos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tipo { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--br); border-radius: 14px; background: #0D4963; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; min-width: 0; }
+.tipo:hover { background: var(--bg2); border-color: var(--teal); transform: translateY(-1px); }
+.tipo:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.tipo-ic { width: 38px; height: 38px; border-radius: 11px; background: var(--bg2); color: var(--teal); display: grid; place-items: center; flex-shrink: 0; }
+.tipo:hover .tipo-ic { background: var(--mint); color: #083048; }
+.tipo-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tipo-t b { font-size: 14px; color: var(--navy); font-weight: 700; }
+.tipo-t small { font-size: 12px; color: var(--mut); line-height: var(--interlineado-texto); }
+.tipo-mas { color: var(--mut); flex-shrink: 0; }
+.tipo:hover .tipo-mas { color: var(--navy); }
+.cam .check { gap: 10px; }
+.cam .check input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--br); background: #0D4963; display: grid; place-items: center; cursor: pointer; margin: 0; flex-shrink: 0; }
+.cam .check input:checked { background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23083048' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: var(--mint); }
+.cam .check input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 560px) { .tipos { grid-template-columns: 1fr; } }
+.prev { position: sticky; top: 100px; }
+.prev .vacio { color: var(--mut); text-align: center; padding: 30px 10px; }
+.sg { display: flex; flex-direction: column; gap: 16px; }
+.sg-g { display: flex; flex-direction: column; gap: 8px; }
+.sg-g > b { font-size: 14px; --tracking: var(--tracking-mayus); text-transform: uppercase; color: var(--mut); font-weight: 700; }
+.sg-i { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--br); border-radius: 14px; }
+.sg-i div { flex: 1; min-width: 0; }
+.sg-i div b { display: block; color: var(--navy); }
+.sg-i div small { color: var(--mut); font-size: 14px; }
+@media (max-width: 1080px) { .ed { grid-template-columns: 1fr; } .prev { position: static; } }
+@media (max-width: 560px) { .cam-b { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script src="fichas.js?v=2"></script>
+<script>
+var ic = Kit.ic, esc = Kit.esc;
+var NAV = [['P_ConfPerfil.dc.html', 'Perfil profesional', 'user'], ['P_ConfServicios.dc.html', 'Servicios', 'briefcase'], ['P_ConfDisponibilidad.dc.html', 'Disponibilidad', 'clock'], ['P_ConfFacturacion.dc.html', 'Facturación', 'receipt'], ['P_ConfFichas.dc.html', 'Fichas de atención', 'clipboard']];
+var MALETIN = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>';
+var st = { list: Fichas.plantillas(), edit: null, isNew: false, q: '', filtro: 'todas' };
+var CON_UNIDAD = { texto: 1, numero: 1 }, CON_OPC = { opciones: 1, casillas: 1 }, MAPA = { odontograma: 1, cuerpo: 1 };
+var TIPO_NOMBRE = {}; Fichas.TIPOS.forEach(function (t) { TIPO_NOMBRE[t[0]] = t[1]; });
+var HINT_TIPO = { texto: 'Una línea: diagnóstico, zona…', parrafo: 'Notas, evolución, plan', numero: 'Peso, talla… con unidad', opciones: 'Elegir una de varias', casillas: 'Marcar varias a la vez', si_no: 'Respuesta simple', escala: 'Dolor, ánimo, ansiedad', fecha: 'Próxima cita o control', odontograma: 'Marca los dientes trabajados', cuerpo: 'Marca zonas del cuerpo', titulo: 'Separa la ficha en partes' };
+var ICONO_TIPO = { texto: 'pencil', parrafo: 'file', numero: 'chart', opciones: 'list', casillas: 'check', si_no: 'check', escala: 'pulse', fecha: 'calendar', odontograma: 'steth', cuerpo: 'user', titulo: 'tag' };
+
+function nCampos(p) { return p.campos.filter(function (c) { return c.tipo !== 'titulo'; }).length; }
+function save() { Fichas.guardarPlantillas(st.list); }
+// Cabecera y pestañas de Configuración: iguales en todas las pantallas de esta sección
+function shell(inner, title) {
+  return '<div class="ph"><div><h1>Fichas de atención</h1><p>Crea las fichas que necesita tu especialidad para registrar atenciones.</p></div>' +
+    '<a class="btn outline" href="Directorio_Perfil.html">' + ic('eye') + 'Ver mi perfil público</a></div>' +
+    '<nav class="tabs" aria-label="Configuración">' + NAV.map(function (n) {
+      return '<a href="' + n[0] + '"' + (n[0] === 'P_ConfFichas.dc.html' ? ' aria-current="page"' : '') + '>' + (n[2] === 'briefcase' ? MALETIN : ic(n[2], 15)) + n[1] + '</a>'; }).join('') + '</nav>' + inner;
+}
+function show(inner, title) { Kit.page({ portal: 'pro', active: 'config', title: title || 'Fichas de atención', body: shell(inner) }); }
+
+// ---------- Lista ----------
+function usos(p) { return Fichas.atenciones().filter(function (a) { return a.plantillaId === p.id && a.estado === 'Guardada'; }).length; }
+function filasHtml() {
+  var q = (st.q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  var vis = st.list.map(function (p, i) { return [p, i]; }).filter(function (x) {
+    var p = x[0], txt = (p.nombre + ' ' + p.especialidad + ' ' + p.campos.map(function (c) { return c.etiqueta; }).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return (!q || txt.indexOf(q) > -1) && (st.filtro === 'todas' || p.estado === st.filtro);
+  });
+  document.getElementById('fr-n') && (document.getElementById('fr-n').textContent = vis.length + ' de ' + st.list.length);
+  if (!vis.length) return '<div class="empty" style="padding:40px 16px"><span class="em-ic">' + ic('search', 24) + '</span><b>Ninguna ficha coincide.</b><span>Prueba con otra búsqueda o cambia el filtro.</span></div>';
+  return vis.map(function (x) {
+    var p = x[0], i = x[1], cs = p.campos.filter(function (c) { return c.tipo !== 'titulo'; }), mas = cs.length - 4;
+    return '<div class="fr"><div class="fr-n"><span class="pi">' + ic('clipboard', 18) + '</span><div><b>' + esc(p.nombre) + (p.fav ? ' <span class="chip ok">Favorita</span>' : '') + '</b>' +
+      '<small>' + cs.slice(0, 4).map(function (c) { return esc(c.etiqueta); }).join(' · ') + (mas > 0 ? ' · +' + mas + ' más' : '') + '</small></div></div>' +
+      '<div class="fr-c" data-l="Especialidad">' + esc(p.especialidad) + '</div>' +
+      '<div class="fr-c" data-l="Campos">' + cs.length + '</div>' +
+      '<div class="fr-c" data-l="Atenciones">' + usos(p) + '</div>' +
+      '<div class="fr-c" data-l="Estado"><label class="switch" title="' + (p.estado === 'Activa' ? 'Activa: aparece al registrar' : 'Borrador: no aparece al registrar') + '"><input type="checkbox" data-k="estado" data-i="' + i + '" aria-label="Ficha activa"' + (p.estado === 'Activa' ? ' checked' : '') + '><span></span></label><span>' + p.estado + '</span></div>' +
+      '<div class="fr-a"><button class="ico" type="button" data-k="fav" data-i="' + i + '" aria-pressed="' + !!p.fav + '" aria-label="Marcar como favorita" title="Favorita: se elige primero al registrar">' + ic('star', 16) + '</button>' +
+      '<button class="ico" type="button" data-k="edit" data-i="' + i + '" aria-label="Editar ' + esc(p.nombre) + '" title="Editar">' + ic('pencil', 16) + '</button>' +
+      '<button class="ico" type="button" data-k="dup" data-i="' + i + '" aria-label="Duplicar" title="Duplicar">' + ic('share', 16) + '</button>' +
+      '<button class="ico red" type="button" data-k="del" data-i="' + i + '" aria-label="Eliminar" title="Eliminar">' + ic('trash', 16) + '</button></div></div>';
+  }).join('');
+}
+function renderList() {
+  var l = st.list;
+  show('<div class="barra"><div><h2>Mis fichas</h2><p>Se usan al registrar una atención. La favorita se elige primero.</p></div>' +
+    '<div class="acts"><button class="btn outline" type="button" data-k="sug">' + ic('star') + 'Plantillas sugeridas</button><button class="btn mint" type="button" data-k="nueva">' + ic('plus') + 'Nueva ficha</button></div></div>' +
+    (l.length ? '<div class="card fl-card"><div class="fl-tools"><label class="search"><span class="sr">Buscar fichas</span>' + ic('search') + '<input id="fq" type="search" placeholder="Buscar por nombre, especialidad o campo" value="' + esc(st.q || '') + '"></label>' +
+      '<div class="seg" role="group" aria-label="Filtrar por estado">' + [['todas', 'Todas'], ['Activa', 'Activas'], ['Borrador', 'Borradores']].map(function (f) { return '<button type="button" data-k="filtro" data-f="' + f[0] + '" aria-pressed="' + (st.filtro === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div>' +
+      '<span class="fl-n" id="fr-n"></span></div>' +
+      '<div class="fr fr-hd" aria-hidden="true"><div>Ficha</div><div>Especialidad</div><div>Campos</div><div>Atenciones</div><div>Estado</div><div></div></div><div id="fr-rows">' + filasHtml() + '</div></div>'
+    : '<div class="card"><div class="empty"><span class="em-ic">' + ic('clipboard', 24) + '</span><b>Aún no tienes fichas.</b><span>Crea una desde cero o parte de una plantilla sugerida para tu especialidad.</span><button class="btn mint" type="button" data-k="sug" style="margin-top:8px">' + ic('star') + 'Ver plantillas sugeridas</button></div></div>'));
+  repintarFilas();
+}
+function repintarFilas() { var e = document.getElementById('fr-rows'); if (e) e.innerHTML = filasHtml(); }
+
+// ---------- Editor ----------
+function campoEd(c, i, n) {
+  var b = '<div class="field"><label for="t' + i + '">Tipo de campo</label><select id="t' + i + '" data-k="tipo" data-i="' + i + '">' + Fichas.TIPOS.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === c.tipo ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></div>';
+  if (c.tipo !== 'titulo' && !MAPA[c.tipo]) {
+    b += '<div class="field"><label for="a' + i + '">Ancho</label><select id="a' + i + '" data-p="ancho" data-i="' + i + '"><option value="half"' + (c.ancho === 'half' ? ' selected' : '') + '>Media fila</option><option value="full"' + (c.ancho === 'full' ? ' selected' : '') + '>Fila completa</option></select></div>';
+  }
+  if (CON_UNIDAD[c.tipo]) b += '<div class="field"><label for="u' + i + '">Unidad (opcional)</label><input id="u' + i + '" data-p="unidad" data-i="' + i + '" placeholder="kg, mmHg, cm…" value="' + esc(c.unidad) + '"></div>';
+  if (c.tipo !== 'titulo') b += '<div class="field"><label for="h' + i + '">Texto de ayuda</label><input id="h' + i + '" data-p="ayuda" data-i="' + i + '" placeholder="Aparece como guía" value="' + esc(c.ayuda) + '"></div>';
+  if (CON_OPC[c.tipo]) b += '<div class="field full"><label for="o' + i + '">Opciones (una por línea)</label><textarea id="o' + i + '" data-p="opciones" data-i="' + i + '" placeholder="Opción 1&#10;Opción 2">' + esc(c.opciones.join('\n')) + '</textarea></div>';
+  if (c.tipo !== 'titulo') b += '<label class="check full"><input type="checkbox" data-p="req" data-i="' + i + '"' + (c.req ? ' checked' : '') + '>Obligatorio al registrar una atención</label>';
+  return '<div class="cam"><div class="cam-h"><div class="ord"><button type="button" data-k="up" data-i="' + i + '" aria-label="Subir campo"' + (i === 0 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>' +
+    '<button type="button" data-k="down" data-i="' + i + '" aria-label="Bajar campo"' + (i === n - 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>' +
+    '<input data-p="etiqueta" data-i="' + i + '" aria-label="Nombre del campo" placeholder="' + (c.tipo === 'titulo' ? 'Título de la sección' : 'Nombre del campo') + '" value="' + esc(c.etiqueta) + '">' +
+    '<button class="ico red" type="button" data-k="rm" data-i="' + i + '" aria-label="Quitar campo" title="Quitar campo">' + ic('trash', 16) + '</button></div><div class="cam-b">' + b + '</div></div>';
+}
+function vistaPrevia() {
+  var cs = st.edit.campos;
+  return cs.length ? Fichas.formHtml(cs, {}, 'pv') : '<p class="vacio">Agrega campos y aquí verás cómo se verá la ficha.</p>';
+}
+function renderEdit() {
+  var p = st.edit, n = p.campos.length;
+  show('<div class="crumb"><button type="button" data-k="volver" style="font-weight:600;color:var(--teal);display:inline-flex;align-items:center;gap:4px">' + ic('chev', 14).replace('<svg', '<svg style="transform:rotate(180deg)"') + 'Fichas de atención</button><span>/</span><span>' + (st.isNew ? 'Nueva ficha' : 'Editar ficha') + '</span></div>' +
+    '<div class="barra"><div><h2>' + (st.isNew ? 'Nueva ficha' : 'Editar ficha') + '</h2><p>Agrega, ordena y cambia los campos. A la derecha ves cómo se verá al registrar una atención.</p></div>' +
+    '<div class="acts"><button class="btn outline cancelar" type="button" data-k="volver">Cancelar</button><button class="btn mint" type="button" data-k="guardar">' + ic('check') + 'Guardar ficha</button></div></div>' +
+    '<div class="ed"><div class="ed-col"><div class="card pnl"><h2>Datos de la ficha</h2><div class="fg">' +
+    '<div class="field full"><label for="f-nom">Nombre de la ficha <span style="color:var(--teal)">*</span></label><input id="f-nom" data-ficha="nombre" placeholder="Ej: Consulta nutricional" value="' + esc(p.nombre) + '"></div>' +
+    '<div class="field"><label for="f-esp">Especialidad</label><select id="f-esp" data-ficha="especialidad">' + Fichas.ESPECIALIDADES.map(function (e) { return '<option' + (e === p.especialidad ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select></div>' +
+    '<div class="field"><label for="f-est">Estado</label><select id="f-est" data-ficha="estado"><option' + (p.estado === 'Activa' ? ' selected' : '') + '>Activa</option><option' + (p.estado === 'Borrador' ? ' selected' : '') + '>Borrador</option></select><small>Solo las activas aparecen al registrar una atención.</small></div></div></div>' +
+    '<div class="card pnl"><h2>Campos <span style="color:var(--mut);font-weight:400;font-size:14px">· ' + n + '</span></h2>' +
+    (n ? p.campos.map(function (c, i) { return campoEd(c, i, n); }).join('') : '<p style="color:var(--mut)">Todavía no hay campos. Agrega el primero:</p>') +
+    '<div class="addbox"><div class="addbox-h"><b>Agregar campo</b><small>Elige qué tipo de dato quieres pedir</small></div><div class="tipos">' + Fichas.TIPOS.map(function (t) { return '<button class="tipo" type="button" data-k="add" data-t="' + t[0] + '"><span class="tipo-ic">' + ic(ICONO_TIPO[t[0]], 18) + '</span><span class="tipo-t"><b>' + t[1] + '</b><small>' + HINT_TIPO[t[0]] + '</small></span><span class="tipo-mas" aria-hidden="true">' + ic('plus', 14) + '</span></button>'; }).join('') + '</div></div></div></div>' +
+    '<div class="card pnl prev"><h2>Vista previa</h2><div id="pv">' + vistaPrevia() + '</div></div></div>', st.isNew ? 'Nueva ficha' : 'Editar ficha');
+}
+function repintarPrevia() { var e = document.getElementById('pv'); if (e) e.innerHTML = vistaPrevia(); }
+
+function abrir(i) {
+  st.isNew = i == null;
+  st.edit = i == null ? { id: Fichas.nuevoId('p'), nombre: '', especialidad: 'Medicina general', estado: 'Activa', fav: false, campos: [] } : Fichas.copiar(st.list[i]);
+  st.editIdx = i;
+  renderEdit(); window.scrollTo(0, 0);
+}
+function sugeridas() {
+  var por = {};
+  Fichas.SUGERIDAS.forEach(function (s, i) { (por[s.especialidad] = por[s.especialidad] || []).push([s, i]); });
+  Kit.modal({ title: 'Plantillas sugeridas', body: '<p style="margin:0 0 14px;color:var(--mut)">Elige una como punto de partida. Se copia a tus fichas y la puedes cambiar como quieras.</p><div class="sg">' + Object.keys(por).map(function (e) {
+    return '<div class="sg-g"><b>' + esc(e) + '</b>' + por[e].map(function (x) {
+      return '<div class="sg-i"><div><b>' + esc(x[0].nombre) + '</b><small>' + x[0].campos.filter(function (c) { return c.tipo !== 'titulo'; }).length + ' campos</small></div><button class="btn mint sm" type="button" data-usar="' + x[1] + '">Usar</button></div>'; }).join('') + '</div>'; }).join('') + '</div>',
+    foot: [{ label: 'Cerrar' }] });
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-k],[data-usar]');
+  if (!t) return;
+  var k = t.dataset.k, i = +t.dataset.i;
+  if (t.dataset.usar != null) {
+    var p = Fichas.desdeSugerida(Fichas.SUGERIDAS[+t.dataset.usar]);
+    st.list.push(p); save(); Kit.closeModal(); renderList(); Kit.toast('«' + p.nombre + '» agregada a tus fichas'); return;
+  }
+  if (k === 'nueva') abrir(null);
+  else if (k === 'filtro') { st.filtro = t.dataset.f; renderList(); }
+  else if (k === 'sug') sugeridas();
+  else if (k === 'edit') abrir(i);
+  else if (k === 'fav') { var f = !st.list[i].fav; st.list.forEach(function (p) { p.fav = false; }); st.list[i].fav = f; save(); renderList(); Kit.toast(f ? 'Marcada como favorita' : 'Quitada de favoritas'); }
+  else if (k === 'dup') { var c = Fichas.copiar(st.list[i]); c.id = Fichas.nuevoId('p'); c.nombre += ' (copia)'; c.fav = false; c.campos.forEach(function (x) { x.id = Fichas.nuevoId('c'); }); st.list.splice(i + 1, 0, c); save(); renderList(); Kit.toast('Ficha duplicada'); }
+  else if (k === 'del') Kit.confirm({ title: '¿Eliminar la ficha «' + st.list[i].nombre + '»?', body: 'Las atenciones ya registradas con esta ficha no se borran: el paciente conserva su historial.', ok: 'Sí, eliminar', onOk: function () { st.list.splice(i, 1); save(); renderList(); Kit.toast('Ficha eliminada'); } });
+  else if (k === 'volver') { st.edit = null; renderList(); }
+  else if (k === 'add') { var tipo = t.dataset.t; st.edit.campos.push(Fichas.nuevoCampo(tipo, tipo === 'titulo' ? 'Nueva sección' : '', { opciones: CON_OPC[tipo] ? ['Opción 1', 'Opción 2'] : [] })); renderEdit(); var cs = document.querySelectorAll('.cam-h input'); if (cs.length) cs[cs.length - 1].focus(); }
+  else if (k === 'rm') { st.edit.campos.splice(i, 1); renderEdit(); }
+  else if (k === 'up' || k === 'down') { var j = k === 'up' ? i - 1 : i + 1, a = st.edit.campos; var tmp = a[i]; a[i] = a[j]; a[j] = tmp; renderEdit(); var b = document.querySelector('[data-k="' + k + '"][data-i="' + j + '"]'); if (b && !b.disabled) b.focus(); }
+  else if (k === 'guardar') {
+    var p2 = st.edit; p2.nombre = p2.nombre.trim();
+    if (!p2.nombre) { Kit.toast('Ponle un nombre a la ficha'); document.getElementById('f-nom').focus(); return; }
+    var sinNombre = p2.campos.filter(function (c) { return !c.etiqueta.trim(); }).length;
+    if (!p2.campos.length) { Kit.toast('Agrega al menos un campo'); return; }
+    if (sinNombre) { Kit.toast('Hay ' + sinNombre + (sinNombre === 1 ? ' campo sin nombre' : ' campos sin nombre')); return; }
+    p2.campos.forEach(function (c) { c.etiqueta = c.etiqueta.trim(); if (CON_OPC[c.tipo] && !c.opciones.length) c.opciones = ['Opción 1']; });
+    if (p2.fav) st.list.forEach(function (p) { p.fav = false; });
+    if (st.isNew) st.list.push(p2); else st.list[st.editIdx] = p2;
+    save(); st.edit = null; renderList(); Kit.toast('Ficha guardada');
+  }
+});
+// Cambios en el editor (sin redibujar para no perder el foco al escribir)
+document.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.id === 'fq') { st.q = t.value; repintarFilas(); return; }
+  if (!st.edit) return;
+  if (t.dataset.ficha) { st.edit[t.dataset.ficha] = t.value; return; }
+  if (t.dataset.p != null) {
+    var c = st.edit.campos[+t.dataset.i], p = t.dataset.p;
+    if (p === 'req') c.req = t.checked;
+    else if (p === 'opciones') c.opciones = t.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    else c[p] = t.value;
+    repintarPrevia();
+  }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.dataset.k === 'estado') { var pl = st.list[+t.dataset.i]; pl.estado = t.checked ? 'Activa' : 'Borrador'; save(); renderList(); Kit.toast(t.checked ? '«' + pl.nombre + '» activada' : '«' + pl.nombre + '» pasó a borrador'); return; }
+  if (st.edit && t.dataset.k === 'tipo') {
+    var c = st.edit.campos[+t.dataset.i];
+    c.tipo = t.value;
+    if (CON_OPC[c.tipo] && !c.opciones.length) c.opciones = ['Opción 1', 'Opción 2'];
+    if (c.tipo === 'parrafo' || c.tipo === 'casillas' || c.tipo === 'escala' || c.tipo === 'titulo' || MAPA[c.tipo]) c.ancho = 'full';
+    renderEdit();
+  } else if (st.edit && t.dataset.p === 'ancho') { st.edit.campos[+t.dataset.i].ancho = t.value; repintarPrevia(); }
+});
+// Desde "Nueva atención": ?editar=<id> abre esa ficha
+var q = /[?&]editar=([^&]+)/.exec(location.search), qi = q ? st.list.map(function (p) { return p.id; }).indexOf(decodeURIComponent(q[1])) : -1;
+if (qi > -1) abrir(qi); else renderList();
+</script>
+</body>
+</html>

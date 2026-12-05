@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Categorías de negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Categorías de negocio', active: 'negocios', group: 'negocios', tab: 'categorias',
+  subtitle: 'Tipos de negocio que aparecen como filtros en el directorio.',
+  search: 'Buscar por nombre…', newLabel: 'Nueva categoría', noun: 'categoría', fem: true, deleteTitle: '¿Eliminar categoría?',
+  deleteBody: function (r) { return 'Se eliminará <b>' + Kit.esc(r.nombre) + '</b>. ' + (r.negocios ? 'Hay ' + r.negocios + ' negocios con esta categoría.' : ''); },
+  views: true,
+  columns: [
+    { key: 'nombre', label: 'Categoría', type: 'icon', icon: 'icono' }, { key: 'negocios', label: 'Negocios' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  tile: function (r, ic, esc) {
+    return '<div class="top"><span class="bi">' + ic(r.icono, 20) + '</span>' + Kit.cell({ type: 'status', key: 'estado' }, r) + '</div><h3>' + esc(r.nombre) + '</h3>' +
+      '<p><b style="color:var(--navy)">' + esc(r.negocios) + '</b> negocios con esta categoría</p>';
+  },
+  defaults: { negocios: 0, estado: 'Activa' },
+  form: [
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: Farmacia', required: true, full: true },
+    { key: 'icono', label: 'Ícono', type: 'select', options: ['steth', 'heart', 'pulse', 'alert', 'store'], value: 'store' },
+    { key: 'estado', label: 'Estado', type: 'select', options: ['Activa', 'Inactiva'], value: 'Activa' }
+  ],
+  rows: [
+    { nombre: 'Clínica', negocios: 2, estado: 'Activa', icono: 'steth' }, { nombre: 'Farmacia', negocios: 2, estado: 'Activa', icono: 'heart' },
+    { nombre: 'Laboratorio', negocios: 1, estado: 'Activa', icono: 'pulse' }, { nombre: 'Urgencias', negocios: 1, estado: 'Activa', icono: 'alert' },
+    { nombre: 'Óptica', negocios: 0, estado: 'Inactiva', icono: 'eye' }
+  ]
+});
+</script>
+</body>
+</html>

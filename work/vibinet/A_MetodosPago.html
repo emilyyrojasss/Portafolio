@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Métodos de pago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Métodos de pago', active: 'config', group: 'config', tab: 'metodos',
+  subtitle: 'Cómo pagan los profesionales su suscripción en cada país.',
+  search: 'Buscar por nombre o código…', newLabel: 'Nuevo método', noun: 'método de pago', deleteTitle: '¿Eliminar método de pago?',
+  deleteBody: function (r) { return 'Se eliminará <b>' + Kit.esc(r.nombre) + '</b>. Los profesionales de ' + Kit.esc(r.pais) + ' ya no lo verán al pagar.'; },
+  filter: { key: 'pais', label: 'País', all: 'Todos los países' },
+  columns: [
+    { key: 'nombre', label: 'Nombre', type: 'icon', icon: 'ic', sub: 'descripcion' }, { key: 'codigo', label: 'Código', type: 'chip' },
+    { key: 'pais', label: 'País' }, { key: 'instrucciones', label: 'Instrucciones', type: 'muted' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  defaults: { estado: 'Activo', ic: 'card' },
+  form: [
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: SINPE Móvil', required: true }, { key: 'codigo', label: 'Código', placeholder: 'Ej: SINPE', required: true },
+    { key: 'pais', label: 'País', type: 'select', placeholder: 'Seleccionar país', options: ['Costa Rica', 'Nicaragua', 'Panamá'], required: true },
+    { key: 'estado', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], value: 'Activo' },
+    { key: 'descripcion', label: 'Descripción', placeholder: 'Descripción breve del método', full: true },
+    { key: 'instrucciones', label: 'Instrucciones para el usuario', type: 'textarea', placeholder: 'Pasos o datos necesarios para realizar el pago…', full: true },
+    { key: 'ref', label: 'Requiere número de referencia', type: 'check', value: true, full: true }
+  ],
+  rows: [
+    { nombre: 'SINPE Móvil', descripcion: 'Pago desde la app de tu banco', codigo: 'SINPE', pais: 'Costa Rica', instrucciones: 'Envía el monto al 8939-3939 a nombre de Vibinet S.A.', estado: 'Activo', ref: true, ic: 'phone' },
+    { nombre: 'Transferencia bancaria', descripcion: 'Cuenta IBAN en colones', codigo: 'TRANSF-CR', pais: 'Costa Rica', instrucciones: 'IBAN CR05 0152 0200 1026 2840 66', estado: 'Activo', ref: true, ic: 'card' },
+    { nombre: 'Transferencia bancaria', descripcion: 'Cuenta en córdobas', codigo: 'TRANSF-NI', pais: 'Nicaragua', instrucciones: 'BAC · Cuenta 3600 1234 5678', estado: 'Activo', ref: true, ic: 'card' },
+    { nombre: 'Depósito en ventanilla', descripcion: 'Efectivo en agencia bancaria', codigo: 'DEP-NI', pais: 'Nicaragua', instrucciones: 'Banpro · Cuenta 1001 2233 44', estado: 'Inactivo', ref: true, ic: 'wallet' }
+  ]
+});
+</script>
+</body>
+</html>

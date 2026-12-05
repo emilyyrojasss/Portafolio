@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Historial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+<style>
+.who-pick { display: flex; gap: 8px; flex-wrap: wrap; }
+.who-pick button { height: 48px; padding: 0 16px 0 5px; border-radius: 999px; border: 1px solid var(--br); background: #0D4963; color: var(--navy); font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.who-pick button .av { width: 38px; height: 38px; }
+.who-pick button[aria-pressed="true"] { background: #ACFEC0; color: #083048; border-color: #ACFEC0; }
+.tl { display: flex; flex-direction: column; gap: 14px; }
+.ent { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: 20px; align-items: start; background: #0D4963; border: 1px solid var(--br); border-radius: 22px; padding: 20px 22px; }
+.ent .dt { text-align: center; padding: 10px 0; border-radius: 16px; background: var(--bg); }
+.ent .dt b { display: block; font-size: 24px; color: var(--navy); line-height: 1; }
+.ent .dt small { font-size: 12px; color: var(--mut); font-weight: 700; text-transform: uppercase; --tracking: var(--tracking-mayus); }
+.ent h3 { font-size: 16px; }
+.ent p { margin: 6px 0 0; font-size: 14px; line-height: var(--interlineado-texto); color: var(--mut); }
+.ent .pro { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--navy); font-weight: 600; }
+.ent .pro img { width: 26px; height: 26px; border-radius: 999px; object-fit: cover; object-position: center 15%; }
+.grp-h { display: flex; align-items: center; gap: 12px; margin: 10px 0 2px; }
+.grp-h h2 { font-size: 16px; }
+@media (max-width: 680px) {
+  .ent { grid-template-columns: 64px minmax(0,1fr); gap: 14px; padding: 16px; }
+  .ent .dt b { font-size: 20px; }
+  .ent > .btn { grid-column: 1 / -1; width: 100%; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script src="fichas.js?v=2"></script>
+<script>
+var ic = Kit.ic, esc = Kit.esc;
+var PERS = [['mi', 'Mí', 'Mariana López'], ['sofia', 'Sofía', 'Sofía López'], ['roberto', 'Roberto', 'Roberto López']];
+var PRO = {};
+// Se abre con ?quien=sofia (o roberto) para ver directo el historial de un familiar
+var st = { who: (/[?&]quien=(\w+)/.exec(location.search) || [0, 'mi'])[1] };
+if (!PERS.some(function (p) { return p[0] === st.who; })) st.who = 'mi';
+// El expediente: fichas que llenaron los especialistas (las guardadas por los profesionales + las de ejemplo), más recientes primero
+var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+function lista(who) {
+  return Fichas.expediente(who).map(function (a) {
+    var key = 'f_' + a.profesional + '_' + a.especialidad;
+    if (!PRO[key]) PRO[key] = [a.profesional, a.especialidad, a.foto || 'img/pro-valeria-mora.jpg'];
+    var f = a.fecha.split('/');
+    return { d: f[0], m: MESES[+f[1] - 1], y: f[2], p: key, t: a.plantillaNombre, n: Fichas.resumen(a), v: [], ficha: a };
+  });
+}
+function render() {
+  var list = lista(st.who), pers = PERS.filter(function (p) { return p[0] === st.who; })[0];
+  var grupos = {};
+  list.forEach(function (e, i) { (grupos[e.p] = grupos[e.p] || []).push([e, i]); });
+  Kit.page({ portal: 'pac', active: 'historial', title: 'Historial', body:
+    '<div class="ph"><div><h1>Historial</h1><p>El registro de tus consultas y atenciones por especialista.</p></div>' +
+    '<div class="who-pick" role="group" aria-label="Ver historial de">' + PERS.map(function (p) {
+      return '<button type="button" data-who="' + p[0] + '" aria-pressed="' + (st.who === p[0]) + '"><span class="av">' + Kit.ini(p[2]) + '</span>' + p[1] + '</button>'; }).join('') + '</div></div>' +
+    (list.length ? '<div class="tl">' + Object.keys(grupos).map(function (k) {
+      var P = PRO[k];
+      return '<div class="grp-h"><span class="pi" style="width:40px;height:40px;border-radius:12px;background:var(--bg2);color:var(--teal);display:flex;align-items:center;justify-content:center">' + ic('steth', 18) + '</span><div><h2>' + P[1] + '</h2><small style="color:var(--mut)">' + grupos[k].length + (grupos[k].length === 1 ? ' atención' : ' atenciones') + '</small></div></div>' +
+        grupos[k].map(function (x) {
+          var e = x[0];
+          return '<article class="ent"><div class="dt"><b>' + e.d + '</b><small>' + e.m + ' ' + e.y + '</small></div>' +
+            '<div><h3>' + esc(e.t) + '</h3><p>' + esc(e.n) + '</p><div class="pro"><img src="' + P[2] + '" alt="">' + P[0] + '</div></div>' +
+            '<button class="btn outline sm" type="button" data-ver="' + x[1] + '">' + ic('eye') + 'Ver detalle</button></article>';
+        }).join('');
+    }).join('') + '</div>'
+    : '<div class="card"><div class="empty"><span class="em-ic">' + ic('history', 24) + '</span><b>Aún no tienes atenciones registradas.</b><span>Cuando un especialista deje una nota de ' + (st.who === 'mi' ? 'tu' : 'la') + ' consulta, aparecerá aquí.</span>' +
+      '<a class="btn mint" href="U_Agendar.dc.html" style="margin-top:8px">' + ic('calendar') + 'Agendar cita</a></div></div>')
+  });
+}
+render();
+document.addEventListener('click', function (e) {
+  var t;
+  if ((t = e.target.closest('[data-who]'))) { st.who = t.dataset.who; render(); return; }
+  if ((t = e.target.closest('[data-ver]'))) {
+    var x = lista(st.who)[+t.dataset.ver], P = PRO[x.p];
+    Kit.modal({ title: x.t, body:
+      '<div class="kv"><span>Fecha</span><span>' + x.d + ' ' + x.m + ' ' + x.y + (x.ficha && x.ficha.hora ? ' · ' + x.ficha.hora : '') + '</span></div><div class="kv"><span>Especialista</span><span>' + P[0] + '</span></div><div class="kv"><span>Especialidad</span><span>' + P[1] + '</span></div>' +
+      (x.ficha ? '<b style="color:var(--navy)">Ficha de atención</b>' + Fichas.detalleHtml(x.ficha) + (x.ficha.archivos.length ? '<div class="kv"><span>Archivos</span><span>' + x.ficha.archivos.map(esc).join(', ') + '</span></div>' : '') : '<div style="padding:14px 16px;border-radius:16px;background:var(--bg2);font-size:14px;line-height: var(--interlineado-texto)"><b style="color:var(--navy);display:block;margin-bottom:4px">Nota del especialista</b>' + esc(x.n) + '</div>') +
+      (x.v.length ? '<b style="color:var(--navy)">Signos vitales</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px">' + x.v.map(function (v) {
+        return '<div style="padding:12px 14px;border-radius:14px;background:#083048;color:#FFFFFF"><small style="color:#B8C9D0;font-size:12px">' + v[0] + '</small><b style="display:block;font-size:16px;margin-top:4px">' + v[1] + '</b></div>'; }).join('') + '</div>' : ''),
+      foot: [{ label: 'Cerrar', cls: 'navy' }] });
+  }
+});
+</script>
+</body>
+</html>

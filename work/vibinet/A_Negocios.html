@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Negocios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+var CATS = ['Clínica', 'Farmacia', 'Laboratorio', 'Urgencias'];
+Kit.crud({
+  title: 'Negocios', active: 'negocios', group: 'negocios', tab: 'negocios',
+  subtitle: function (r) { return r.length + ' negocios en el mapa del directorio.'; },
+  search: 'Buscar por nombre…', newLabel: 'Nuevo negocio', noun: 'negocio', deleteTitle: '¿Eliminar negocio?',
+  deleteBody: function (r) { return '<b>' + Kit.esc(r.nombre) + '</b> dejará de mostrarse en el mapa del directorio.'; },
+  filter: { key: 'categoria', label: 'Categoría', all: 'Todas las categorías' },
+  formNote: 'Este negocio se muestra en el mapa con su ubicación y horario.',
+  columns: [
+    { key: 'nombre', label: 'Negocio', type: 'icon', icon: 'ic', sub: 'direccion' }, { key: 'categoria', label: 'Categoría', type: 'chip' },
+    { key: 'pais', label: 'País' }, { key: 'horario', label: 'Horario', type: 'muted' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  defaults: { estado: 'Abierto', ic: 'store' },
+  form: [
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: Farmacia La Confianza', required: true, full: true },
+    { key: 'categoria', label: 'Categoría', type: 'select', placeholder: 'Seleccionar categoría…', options: CATS, required: true },
+    { key: 'pais', label: 'País', type: 'select', placeholder: 'Seleccionar país…', options: ['Costa Rica', 'Nicaragua'] },
+    { key: 'tel', label: 'Teléfono', placeholder: 'Ej: 2222-3333' }, { key: 'whatsapp', label: 'WhatsApp', placeholder: 'Ej: 88889999' },
+    { key: 'direccion', label: 'Indicaciones adicionales', placeholder: 'Ej. Frente al parque central', full: true },
+    { key: 'horario', label: 'Horario', placeholder: 'Lun a vie · 8:00 a. m. – 6:00 p. m.', full: true },
+    { key: 'estado', label: 'Estado', type: 'select', options: ['Abierto', 'Cerrado'], value: 'Abierto' }
+  ],
+  rows: [
+    { nombre: 'Clínica Bolonia', categoria: 'Clínica', pais: 'Nicaragua', direccion: 'Managua · Bolonia', horario: 'Lun a sáb · 7:00 a. m. – 7:00 p. m.', estado: 'Abierto', ic: 'steth' },
+    { nombre: 'Centro Médico Alameda', categoria: 'Clínica', pais: 'Nicaragua', direccion: 'Masaya · Frente al parque central', horario: 'Lun a vie · 8:00 a. m. – 6:00 p. m.', estado: 'Abierto', ic: 'steth' },
+    { nombre: 'Farmacia La Confianza', categoria: 'Farmacia', pais: 'Nicaragua', direccion: 'Managua · Altamira', horario: 'Todos los días · 24 horas', estado: 'Abierto', ic: 'heart' },
+    { nombre: 'Laboratorio Clínico Central', categoria: 'Laboratorio', pais: 'Costa Rica', direccion: 'San José · Barrio Escalante', horario: 'Lun a sáb · 6:00 a. m. – 4:00 p. m.', estado: 'Abierto', ic: 'pulse' },
+    { nombre: 'Urgencias Santa Ana', categoria: 'Urgencias', pais: 'Costa Rica', direccion: 'Santa Ana · Centro', horario: 'Todos los días · 24 horas', estado: 'Abierto', ic: 'alert' },
+    { nombre: 'Farmacia San Rafael', categoria: 'Farmacia', pais: 'Costa Rica', direccion: 'Heredia · Centro', horario: 'Lun a sáb · 8:00 a. m. – 8:00 p. m.', estado: 'Cerrado', ic: 'heart' }
+  ]
+});
+</script>
+</body>
+</html>

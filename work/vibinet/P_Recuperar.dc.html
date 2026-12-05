@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=7"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Recuperar contraseña</title>
+<!-- Recuperar contraseña (profesional): al enviar muestra "Revisa tu correo".
+     Página propia (no usa support.js): base de sitio.css, estructura en acceso.css y comportamiento en acceso.js.
+     Las seis pantallas de acceso son la misma tarjeta flotante: a la izquierda la persona en un círculo con el pulso de la V,
+     a la derecha la tarjeta del formulario con pestañas, y debajo redes y contacto. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<link rel="stylesheet" href="sitio.css?v=35">
+<link rel="stylesheet" href="acceso.css?v=14">
+<link rel="stylesheet" href="botones.css?v=4">
+</head>
+<body class="acceso con-constelacion">
+<!-- Fondo del landing: la V del isotipo hecha de puntos, latiendo (constelacion.js, modo latido), centrada en la mitad izquierda; los puntos se apartan del cursor -->
+<div class="lienzo" aria-hidden="true"><canvas id="lienzo" data-modo="latido" data-siempre-oscuro></canvas></div>
+<main class="marco" data-linea="0@arriba">
+  <!-- Escena: ventana a la V de puntos con el logo, volver al sitio y el lema -->
+  <section class="escena entra" aria-label="Portal profesional">
+    <span class="ancla-v hero-media" aria-hidden="true"></span>
+    <div class="escena-top">
+      <a href="Main.dc.html" aria-label="Vibinet, ir al inicio"><span class="escena-logo"></span></a>
+      <a class="volver" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Volver al sitio</span></a>
+    </div>
+    <div class="escena-lema">
+      <h2>Tu consulta, organizada en un solo lugar.</h2>
+    </div>
+  </section>
+
+  <!-- Panel: portal arriba, el formulario al centro y redes y contacto al pie -->
+  <section class="panel entra d1">
+    <span class="panel-portal">Portal profesional</span>
+    <div class="hd"><div class="acts"></div></div>
+    <div class="tarjeta">
+      <nav class="pestanas" aria-label="Iniciar sesión o crear cuenta">
+        <span aria-current="page">Recuperar contraseña</span>
+        <a class="volver-login" href="P_Login.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Iniciar sesión</a>
+      </nav>
+      <div class="tarjeta-cuerpo">
+        <div class="quien">
+          <span class="quien-t">Soy</span>
+          <nav class="rol-acceso" aria-label="Elige tu portal">
+            <a href="U_Recuperar.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Paciente</a>
+            <a href="P_Recuperar.dc.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2v2M11 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><span class="largo">Profesional de salud</span><span class="corto">Profesional</span></a>
+          </nav>
+        </div>
+        <form class="acceso-form" data-enviado="enviado" novalidate>
+          <div class="cab"><h1>¿Olvidaste tu contraseña?</h1><p>Escribe el correo con el que te registraste y te enviamos un enlace para crear una nueva.</p></div>
+          <div class="dato">
+            <label for="correo">Correo electrónico</label>
+            <div class="dato-caja"><input id="correo" type="email" autocomplete="email" placeholder="valeria.mora@correo.com"></div>
+          </div>
+          <button class="boton" type="submit" data-cargando="Enviando…"><span>Enviar enlace</span></button>
+        </form>
+        <!-- Después de enviar -->
+        <div class="listo-envio" id="enviado" hidden>
+          <span class="sello" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="cab"><h1 tabindex="-1">Revisa tu correo</h1><p>Enviamos un enlace a <b data-correo>valeria.mora@correo.com</b>. Vence en 30 minutos.</p></div>
+          <ol class="pasos-correo">
+            <li><span class="n">01</span>Abre el correo de Vibinet (si no lo ves, revisa spam).</li>
+            <li><span class="n">02</span>Toca “Crear nueva contraseña”.</li>
+            <li><span class="n">03</span>Elige tu contraseña nueva y entra.</li>
+          </ol>
+          <button class="boton suave" type="button" data-cargando="Enviando…" data-reenviar><span>Reenviar enlace</span></button>
+          <p class="nota"><button type="button" data-otro-correo>Usar otro correo</button></p>
+        </div>
+
+      </div>
+    </div>
+    <footer class="panel-pie">
+      <div class="redes-acceso">
+        <a href="https://www.facebook.com" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.instagram.com" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.tiktok.com" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.5 2.5 4.5 5 5"/></svg></a>
+        <a href="https://wa.me/50689393939" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
+      </div>
+      <div class="contacto-acceso">
+        <a href="tel:+50689393939"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+506 8939-3939</a>
+        <a href="mailto:hola@vibinet.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hola@vibinet.com</a>
+      </div>
+      <small>© 2026 Vibinet</small>
+    </footer>
+  </section>
+</main>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="acceso.js?v=4"></script>
+<script type="module" src="constelacion.js?v=18"></script>
+</body>
+</html>

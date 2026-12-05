@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Países</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Países', active: 'config', group: 'config', tab: 'paises',
+  subtitle: function (r) { return r.filter(function (x) { return x.estado === 'Activo'; }).length + ' países habilitados para registrarse.'; },
+  search: 'Buscar por nombre o código ISO…', newLabel: 'Nuevo país', noun: 'país', deleteTitle: '¿Eliminar país?',
+  deleteBody: function (r) { return 'Se eliminará <b>' + Kit.esc(r.nombre) + '</b>. Las cuentas registradas en este país no podrán recibir planes.'; },
+  columns: [
+    { key: 'nombre', label: 'País', type: 'icon', icon: 'ic' }, { key: 'iso', label: 'ISO', type: 'chip' },
+    { key: 'tel', label: 'Código tel.' }, { key: 'moneda', label: 'Moneda', type: 'muted' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  defaults: { estado: 'Activo', ic: 'globe' },
+  form: [
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: Costa Rica', required: true, full: true },
+    { key: 'iso', label: 'Código ISO', placeholder: 'Ej: CR', required: true }, { key: 'tel', label: 'Código telefónico', placeholder: 'Ej: +506' },
+    { key: 'moneda', label: 'Moneda', type: 'select', placeholder: 'Seleccionar moneda', options: ['CRC · Colón Costarricense', 'NIO · Córdoba Nicaragüense', 'USD · Dólar Estadounidense', 'PAB · Balboa Panameño'] },
+    { key: 'estado', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], value: 'Activo' }
+  ],
+  rows: [
+    { nombre: 'Costa Rica', iso: 'CR', tel: '+506', moneda: 'CRC · Colón Costarricense', estado: 'Activo', ic: 'globe' },
+    { nombre: 'Nicaragua', iso: 'NI', tel: '+505', moneda: 'NIO · Córdoba Nicaragüense', estado: 'Activo', ic: 'globe' },
+    { nombre: 'Panamá', iso: 'PA', tel: '+507', moneda: 'USD · Dólar Estadounidense', estado: 'Inactivo', ic: 'globe' }
+  ]
+});
+</script>
+</body>
+</html>

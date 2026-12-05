@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Inicio</title>
+<!-- Inicio del portal de paciente: página propia (no usa support.js). Toma el estilo de sitio.css;
+     sus estilos e interacciones están en este archivo. Sin animaciones de scroll (solo una entrada suave al cargar).
+     Debajo del saludo, cada paciente arma su inicio (botón "Personalizar"): elige qué bloques ver, en qué orden y de qué tamaño.
+     El expediente y los bloques que salen de él (controles, indicaciones, especialistas) leen las fichas de fichas.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="sitio.css?v=34">
+<style>
+/* ---------- Encabezado del portal ---------- */
+.portal .hd { position: sticky; background: rgba(8,48,72,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom-color: var(--line2); }
+.portal .hd nav { gap: 24px; }
+.portal .hd nav a { font-size: 14px; --tracking: initial; text-transform: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+.portal .hd nav a svg { color: var(--dim); transition: color .3s; }
+.portal .hd nav a[aria-current] svg, .portal .hd nav a:hover svg { color: var(--mint); }
+.usuario { position: relative; }
+.usuario > button { height: 48px; padding: 0 12px 0 5px; border-radius: 6px; border: 1px solid var(--line); display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--white); white-space: nowrap; transition: border-color .3s, background-color .3s; }
+.usuario > button:hover, .usuario.abierto > button { border-color: rgba(233,244,246,0.3); background: rgba(255,255,255,0.04); }
+.usuario > button svg { color: var(--muted); transition: transform .3s var(--ease); }
+.usuario.abierto > button svg { transform: rotate(180deg); }
+.av { width: 38px; height: 38px; border-radius: 6px; background: var(--mint); color: var(--navy); font-size: 14px; display: grid; place-items: center; flex-shrink: 0; }
+.menu-u { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; padding: 6px; border-radius: 10px; background: var(--deep); border: 1px solid var(--line); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .25s, transform .35s var(--ease); z-index: 60; }
+.usuario.abierto .menu-u { opacity: 1; transform: none; pointer-events: auto; }
+.menu-u a { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 6px; font-size: 14px; color: var(--text); }
+.menu-u a:hover { background: rgba(255,255,255,0.05); color: var(--mint); }
+.menu-u a.salir { color: #FF8A80; border-top: 1px solid var(--line2); border-radius: 0 0 6px 6px; margin-top: 4px; }
+.menu-u .quien { display: block; margin-top: 0; padding: 10px 12px 12px; border-bottom: 1px solid var(--line2); margin-bottom: 4px; }
+.menu-u .quien b { display: block; font-weight: 500; color: var(--white); font-size: 14px; }
+.menu-u .quien small { color: var(--dim); font-size: 12px; }
+
+/* ---------- Estructura ---------- */
+.inicio { padding-top: 56px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 56px; }
+.bloque-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.bloque-cab h2 { font-size: 22px; }
+.bloque-cab a { font-size: 14px; color: var(--cyan); display: inline-flex; align-items: center; gap: 6px; }
+.bloque-cab a:hover { color: var(--mint); }
+.caja { background: var(--card); border-radius: 16px; padding: 28px; }
+
+/* Entrada suave al cargar (no depende del scroll) */
+.sube { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.listo .sube { opacity: 1; transform: none; }
+
+/* ---------- Bienvenida ---------- */
+.bienvenida { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 48px; align-items: center; }
+.saludo { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 12px 0; }
+.saludo h1 { font-size: clamp(40px, 4.4vw, 64px); }
+.saludo h1 span { display: block; color: var(--mint); }
+.saludo .lead { max-width: 440px; }
+.saludo .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+/* Próxima cita */
+.cita { position: relative; overflow: hidden; background: var(--teal); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+.cita::after { content: ''; position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(172,254,192,0.22), rgba(172,254,192,0)); pointer-events: none; }
+.cita-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cita .tipo { font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--text); }
+.ok-chip { height: 28px; padding: 0 10px; border-radius: 6px; background: var(--mint); color: var(--navy); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.cita-cuerpo { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; }
+.fecha { height: 104px; border-radius: 12px; background: var(--deep); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.fecha small { font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--mint); }
+.fecha b { font-size: 44px; font-weight: 500; color: var(--white); margin: 6px 0 4px; }
+.fecha span { font-size: 12px; color: var(--muted); }
+.doc { display: flex; align-items: center; gap: 12px; }
+.doc img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; object-position: center 15%; }
+.doc b { display: block; font-weight: 500; color: var(--white); font-size: 16px; }
+.doc small { font-size: 14px; color: var(--text); opacity: .85; }
+.hora-cita { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--white); }
+.hora-cita span { display: inline-flex; align-items: center; gap: 7px; }
+.hora-cita svg { color: var(--mint); }
+.faltan { font-size: 14px; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.faltan i { flex: 1; height: 3px; border-radius: 3px; background: rgba(8,48,72,0.35); overflow: hidden; position: relative; }
+.faltan i::after { content: ''; position: absolute; inset: 0; width: 70%; background: var(--grad); border-radius: 3px; }
+.cita-acc { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+.cita-acc .btn { height: 44px; padding-left: 18px; }
+.cita-acc .btn .flecha { width: 30px; height: 30px; }
+.cita-acc .btn-line { border-color: rgba(233,244,246,0.35); }
+.cita-acc .solo-ic { padding: 0 6px; }
+
+/* ---------- Accesos rápidos ---------- */
+.accesos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.acceso { position: relative; padding: 22px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; gap: 28px; transition: background-color .35s, transform .45s var(--ease); }
+.acceso:hover { background: var(--card2); transform: translateY(-4px); }
+.acceso .ic { width: 44px; height: 44px; border-radius: 8px; background: rgba(8,48,72,0.45); color: var(--mint); display: grid; place-items: center; transition: background-color .35s, color .35s; }
+.acceso:hover .ic { background: var(--mint); color: var(--navy); }
+.acceso .ir { position: absolute; right: 20px; top: 22px; color: var(--dim); transition: transform .4s var(--ease), color .3s; }
+.acceso:hover .ir { color: var(--mint); } /* la flecha late (botones.css) */
+.acceso b { display: block; font-weight: 500; font-size: 16px; color: var(--white); }
+.acceso small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+/* ---------- Tablero personalizable ---------- */
+/* 12 columnas; cada bloque lleva su tamaño (s4 mediana, s6 grande, s8 ancha, s12 completa) y se adapta a su propio ancho (container queries) */
+.tablero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 24px; align-items: stretch; scroll-margin-top: 110px; transition: margin-right .45s var(--ease); }
+.bloque { position: relative; min-width: 0; display: flex; flex-direction: column; container-type: inline-size; border-radius: 16px; }
+.bloque[hidden] { display: none; }
+/* Los bloques de una fila tienen la misma altura: la caja se estira hasta abajo para que no queden huecos */
+.bloque > .caja { flex: 1; }
+.s4 { grid-column: span 4; } .s6 { grid-column: span 6; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+
+/* Piezas comunes de los bloques */
+.dia { text-align: center; line-height: 1; }
+.dia b { display: block; font-size: 24px; font-weight: 500; color: var(--white); }
+.dia small { font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--dim); }
+.mini { height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); font-size: 14px; color: var(--white); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: border-color .3s, color .3s; }
+.mini:hover { border-color: var(--mint); color: var(--mint); }
+.enlace { font-size: 14px; color: var(--cyan); text-decoration: underline; text-decoration-color: rgba(197,253,255,0.35); text-underline-offset: 3px; transition: color .3s; }
+.enlace:hover { color: var(--mint); }
+.foto-pro { width: 22px; height: 22px; border-radius: 4px; object-fit: cover; object-position: center 15%; flex-shrink: 0; }
+span.foto-pro { background: var(--card2); color: var(--cyan); font-size: 9px; display: inline-grid; place-items: center; }
+.vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; border-radius: 12px; border: 1px dashed rgba(197,253,255,0.25); font-size: 14px; color: var(--muted); }
+.vacio svg { color: var(--mint); }
+.vacio b { font-size: 16px; font-weight: 500; color: var(--white); }
+.vacio .mini { margin-top: 6px; }
+
+/* ---------- Actividad y salud ---------- */
+.actividad { list-style: none; margin: 0; padding: 0; }
+.act { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+.act:first-child { border-top: 0; padding-top: 0; }
+.act:last-child { padding-bottom: 0; }
+.act h3 { font-size: 16px; }
+.act p { font-size: 14px; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.estado { height: 22px; padding: 0 8px; border-radius: 5px; font-size: 12px; display: inline-flex; align-items: center; }
+.estado.hecha { background: rgba(172,254,192,0.14); color: var(--mint); }
+.estado.cancelada { background: rgba(255,138,128,0.14); color: #FF8A80; }
+
+.salud .vitales { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vital { padding: 16px; border-radius: 10px; background: rgba(8,48,72,0.4); }
+.vital small { display: block; font-size: 12px; color: var(--muted); }
+.vital b { display: inline-block; margin-top: 6px; font-size: 24px; font-weight: 500; color: var(--white); }
+.vital span { font-size: 12px; color: var(--dim); margin-left: 4px; }
+.salud .fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 0; margin-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.salud .fila b { font-weight: 500; color: var(--white); }
+.sangre { height: 34px; min-width: 52px; padding: 0 10px; border-radius: 6px; background: rgba(255,138,128,0.14); color: #FF8A80; font-size: 16px; display: inline-grid; place-items: center; }
+.alergias { display: flex; flex-wrap: wrap; gap: 6px; }
+.alergias span { height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid rgba(255,138,128,0.35); color: #FFB3AB; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.nota { margin-top: 14px; font-size: 12px; color: var(--dim); }
+
+/* ---------- Familia y facturas ---------- */
+.familia-lista { display: flex; flex-direction: column; gap: 10px; }
+.miembro { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 14px; border-radius: 12px; background: rgba(8,48,72,0.4); }
+.miembro .av { width: 44px; height: 44px; background: var(--card2); color: var(--cyan); }
+.miembro b { display: block; font-weight: 500; color: var(--white); }
+.miembro small { font-size: 14px; color: var(--muted); }
+.agregar { margin-top: 10px; width: 100%; height: 52px; border-radius: 6px; border: 1px dashed rgba(197,253,255,0.3); color: var(--muted); font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: border-color .3s, color .3s; }
+.agregar:hover { border-color: var(--mint); color: var(--mint); }
+.total small { display: block; font-size: 14px; color: var(--muted); }
+.total b { display: block; font-size: 48px; font-weight: 500; color: var(--mint); line-height: var(--interlineado-titular); margin-top: 6px; }
+.resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.resumen div { padding: 14px 16px; border-radius: 10px; background: rgba(8,48,72,0.4); }
+.resumen small { display: block; font-size: 12px; color: var(--muted); }
+.resumen b { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: var(--white); }
+.ultima { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.ultima b { font-weight: 500; color: var(--white); }
+
+.pie-portal { border-top: 1px solid var(--line2); padding: 28px 0; font-size: 14px; color: var(--dim); }
+.pie-portal .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pie-portal img { height: 22px; width: auto; }
+.aviso { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 18px; border-radius: 8px; background: var(--mint); color: var(--navy); font-size: 14px; transition: opacity .35s, transform .45s var(--ease); }
+.aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Mi expediente: fichas que llenan los especialistas ---------- */
+.exp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 6px; background: rgba(8,48,72,0.45); }
+.seg button { height: 34px; padding: 0 14px; border-radius: 4px; font-size: 14px; color: var(--muted); transition: background-color .3s, color .3s; }
+.seg button:hover { color: var(--white); }
+.seg button[aria-pressed="true"] { background: var(--card2); color: var(--white); }
+.exp-cuenta { font-size: 14px; color: var(--muted); }
+.exp-cuenta b { font-weight: 500; color: var(--mint); }
+.fichas { list-style: none; margin: 0; padding: 0; }
+.ficha { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); }
+.ficha:first-child { border-top: 0; }
+.ficha:last-child { padding-bottom: 4px; }
+.ficha .dia { padding-top: 2px; }
+.ficha h3 { font-size: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.nueva { height: 20px; padding: 0 7px; border-radius: 4px; background: #ACFEC0; color: #083048; font-family: 'Corporative', 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 10px; font-weight: 500; --tracking: var(--tracking-etiqueta); text-transform: uppercase; display: inline-flex; align-items: center; }
+.quien { margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); min-width: 0; }
+.quien span { min-width: 0; }
+.ficha .res { margin-top: 8px; font-size: 14px; color: var(--text); line-height: var(--interlineado-texto); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.datos { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.datos > span { height: 26px; padding: 0 9px; border-radius: 5px; background: rgba(8,48,72,0.45); font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.datos b { font-weight: 500; color: var(--white); }
+.datos svg { color: var(--mint); }
+.ficha .mini { margin-top: 2px; }
+.exp-pie { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; font-size: 12px; color: var(--dim); }
+.exp-pie p { display: flex; align-items: flex-start; gap: 8px; max-width: 460px; }
+.exp-pie p svg { flex-shrink: 0; margin-top: 1px; color: var(--muted); }
+.exp-pie a { font-size: 14px; color: var(--cyan); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.exp-pie a:hover { color: var(--mint); }
+
+/* ---------- Próximos controles, indicaciones y especialistas (salen del expediente) ---------- */
+.prox { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.prox li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(8,48,72,0.4); }
+.prox .fe { height: 56px; border-radius: 8px; background: var(--card2); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.prox .fe b { font-size: 20px; font-weight: 500; color: var(--white); }
+.prox .fe small { margin-top: 5px; font-size: 10px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--mint); }
+.prox h3 { font-size: 16px; }
+.prox p { margin-top: 3px; font-size: 14px; color: var(--muted); }
+.prox .ok-chip, .esp-acc .ok-chip { background: #ACFEC0; color: #083048; white-space: nowrap; }
+.indic { display: flex; flex-direction: column; gap: 10px; }
+.indic article { padding: 16px 18px; border-radius: 12px; background: rgba(8,48,72,0.4); }
+.indic .quien { margin-top: 0; }
+/* Jerarquía por tamaño y peso (sin mayúsculas): el tipo de indicación manda, quién y cuándo va de apoyo */
+.indic .quien { font-size: 13px; }
+.indic .quien b { font-weight: 500; color: var(--text); }
+.indic h3 { margin-top: 14px; font-size: 17px; font-weight: 500; color: var(--white); }
+.indic p { margin-top: 6px; font-size: 15px; color: var(--text); line-height: var(--interlineado-texto); }
+.esp-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.esp { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 16px; border-radius: 12px; background: rgba(8,48,72,0.4); }
+.esp .foto-pro { width: 48px; height: 48px; border-radius: 8px; font-size: 14px; }
+.esp b { display: block; font-weight: 500; color: var(--white); }
+.esp small { display: block; font-size: 14px; color: var(--muted); }
+.esp p { grid-column: 1 / -1; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.esp-acc { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* ---------- Ficha completa (hoja lateral) ---------- */
+.hoja { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(640px, 100vw); max-width: 100vw; height: 100%; max-height: 100%; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--card); color: var(--text); }
+.hoja[open] { display: flex; flex-direction: column; animation: hoja-entra .5s var(--ease); }
+.hoja::backdrop { background: rgba(8,48,72,0.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+@keyframes hoja-entra { from { transform: translateX(48px); opacity: 0; } }
+body:has(.hoja[open]) { overflow: hidden; }
+.hoja-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 28px 32px 22px; border-bottom: 1px solid var(--line); }
+.hoja-cab h2 { margin-top: 10px; font-size: 28px; }
+.cerrar { width: 40px; height: 40px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--white); transition: border-color .3s, color .3s; }
+.cerrar:hover { border-color: var(--mint); color: var(--mint); }
+.hoja-cuerpo { flex: 1; overflow: auto; padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
+.hoja-pro { display: flex; align-items: center; gap: 14px; }
+.hoja-pro .foto-pro { width: 52px; height: 52px; border-radius: 8px; font-size: 16px; }
+.hoja-pro b { display: block; font-size: 16px; font-weight: 500; color: var(--white); }
+.hoja-pro small { font-size: 14px; color: var(--muted); }
+.hoja-meta, .datos-f { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.hoja-meta { margin-bottom: 6px; }
+.hoja-meta div, .dato, .texto-f { padding: 14px 16px; border-radius: 10px; background: rgba(8,48,72,0.4); }
+.hoja-meta small, .dato small, .texto-f small { display: block; font-size: 12px; color: var(--muted); }
+.hoja-meta b, .dato b { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: var(--white); }
+.dato.ancho { grid-column: 1 / -1; }
+.escala { display: block; position: relative; height: 4px; margin-top: 10px; border-radius: 4px; background: rgba(8,48,72,0.6); overflow: hidden; }
+.escala i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--grad); }
+.texto-f p { margin-top: 4px; font-size: 16px; color: var(--white); line-height: var(--interlineado-texto); }
+.hoja .sec { margin-top: 12px; font-size: 15px; font-weight: 500; color: var(--white); }
+.archivos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.archivos li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px; color: var(--white); }
+.archivos li span { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.archivos li svg { color: var(--mint); flex-shrink: 0; }
+.hoja .nota { margin-top: 8px; }
+.hoja-pie { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; padding: 16px 32px; border-top: 1px solid var(--line); }
+.hoja-pie .btn { height: 44px; padding-left: 18px; }
+.hoja-pie .btn .flecha { width: 30px; height: 30px; }
+
+/* ---------- Personalizar el inicio ---------- */
+.personalizar { position: fixed; z-index: 55; right: 24px; bottom: 24px; }
+.personalizar[hidden] { display: none; }
+/* Mientras se edita: el tablero se corre para que el panel no lo tape, y cada bloque se puede arrastrar */
+@media (min-width: 1181px) {
+  .personalizando .tablero { margin-right: calc(464px - var(--gut) - max(0px, (100vw - var(--max) - 2 * var(--gut)) / 2)); }
+}
+.tablero.editando .bloque { outline: 1px dashed rgba(172,254,192,0.5); outline-offset: 10px; cursor: grab; }
+.tablero.editando .bloque > * { pointer-events: none; }
+.tablero.editando .bloque.marcado { outline: 2px solid var(--mint); }
+:root[data-tema="claro"] .tablero.editando .bloque { outline-color: #146F8B; }
+
+.panel-inicio { position: fixed; z-index: 65; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--card); border-left: 1px solid var(--line); transform: translateX(100%); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
+.panel-inicio.abierto { transform: none; visibility: visible; transition: transform .45s var(--ease); }
+.pn-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 24px 0; }
+.pn-cab h2 { font-size: 22px; }
+.pn-txt { margin: 10px 24px 14px; font-size: 14px; color: var(--muted); line-height: var(--interlineado-texto); }
+.pn-cuerpo { flex: 1; overflow: auto; padding: 0 12px 16px; }
+/* Igual que el panel del dashboard del profesional: agarre · interruptor · nombre · tamaño. El orden se cambia arrastrando (ordenar.js) */
+.pn-col { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 8px; padding: 0 20px 6px 96px; font-size: 12px; color: var(--dim); }
+.pn-col b { font-weight: 500; }
+.pn-fila { display: grid; grid-template-columns: 20px 40px minmax(0, 1fr) 112px; gap: 8px; align-items: center; min-height: 48px; padding: 8px; border-radius: 10px; border-top: 1px solid var(--line2); cursor: grab; transition: background-color .2s; }
+.pn-fila:hover { background: var(--card2); }
+.pn-fila.off .pn-nombre { opacity: .5; }
+.pn-agarre { width: 20px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--dim); cursor: grab; display: grid; place-items: center; }
+.pn-agarre:hover { color: var(--mint); }
+.pn-agarre:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+.pn-nombre { font-size: 14px; color: var(--white); line-height: 1.3; }
+.pn-sw { position: relative; width: 36px; height: 20px; display: block; cursor: pointer; }
+.pn-sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pn-sw i { position: absolute; inset: 0; border-radius: 99px; background: #2A5F76; transition: background-color .15s; }
+.pn-sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; transition: left .15s, background-color .15s; }
+.pn-sw input:checked + i { background: #ACFEC0; }
+.pn-sw input:checked + i::after { left: 18px; background: #083048; }
+.pn-sw input:focus-visible + i { box-shadow: 0 0 0 3px rgba(172,254,192,0.5); }
+:root[data-tema="claro"] .pn-sw i { background: #BCC6C8; }
+:root[data-tema="claro"] .pn-sw input:checked + i { background: #146F8B; }
+:root[data-tema="claro"] .pn-sw input:checked + i::after { background: #FFFFFF; }
+.pn-fila select { cursor: pointer; width: 100%; height: 34px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--navy); color: var(--white); font: inherit; font-size: 14px; cursor: pointer; }
+.pn-fila select:disabled { opacity: .5; cursor: default; }
+.pn-pie { display: flex; justify-content: space-between; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--line); }
+.pn-pie .btn { height: 44px; padding: 0 20px; }
+
+/* ---------- Cada bloque se acomoda a su ancho ---------- */
+@container (max-width: 860px) {
+  /* 5 accesos en un bloque angosto: 2 arriba y 3 abajo, sin huecos */
+  .accesos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .acceso { grid-column: span 2; }
+  .acceso:nth-child(-n+2) { grid-column: span 3; }
+}
+@container (max-width: 600px) {
+  .accesos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acceso, .acceso:nth-child(-n+2) { grid-column: auto; }
+  .acceso:first-child { grid-column: 1 / -1; }
+  .acceso { gap: 20px; padding: 18px; }
+}
+@container (min-width: 620px) { .salud .vitales { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (max-width: 560px) {
+  .act, .ficha { grid-template-columns: 52px minmax(0, 1fr); }
+  .act .mini, .ficha .mini { grid-column: 2; justify-self: start; }
+  .total b { font-size: 40px; }
+}
+@container (max-width: 380px) {
+  .caja { padding: 22px; }
+  .act, .ficha { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+  .dia b { font-size: 22px; }
+  .vital b { font-size: 22px; }
+  .prox li { grid-template-columns: 48px minmax(0, 1fr); }
+  .prox li > :last-child { grid-column: 2; justify-self: start; }
+  .miembro { grid-template-columns: 44px 1fr; }
+  .miembro > .btn { grid-column: 1 / -1; justify-content: space-between; }
+  .ultima { flex-wrap: wrap; }
+}
+
+/* ---------- Tablet y celular ---------- */
+@media (max-width: 1360px) { .portal .hd nav a svg { display: none; } .portal .hd nav { gap: 20px; } }
+@media (max-width: 1180px) {
+  .portal .hd nav { display: none; }
+  .portal .burger { display: grid; }
+  .usuario > button span.nombre { display: none; }
+}
+@media (max-width: 1080px) {
+  .bienvenida { grid-template-columns: 1fr; }
+  /* En tablet y celular los bloques van uno debajo de otro: solo se elige qué ver y en qué orden */
+  .tablero .bloque { grid-column: 1 / -1; }
+  .pn-fila { grid-template-columns: 20px 40px minmax(0, 1fr); }
+  .pn-fila select, .pn-col b + b, .solo-pc { display: none; }
+}
+@media (max-width: 640px) {
+  .inicio { padding-top: 36px; gap: 44px; }
+  .tablero { gap: 44px 0; }
+  .caja, .cita { padding: 22px; }
+  .cita-cuerpo { grid-template-columns: 80px 1fr; gap: 16px; }
+  .fecha { height: 92px; } .fecha b { font-size: 36px; }
+  .personalizar { right: 16px; bottom: 16px; padding: 0 8px; }
+  .personalizar > span:first-child { display: none; }
+  .hoja-cab { padding: 22px 20px 18px; } .hoja-cab h2 { font-size: 24px; }
+  .hoja-cuerpo { padding: 20px 20px 28px; }
+  .hoja-pie { padding: 14px 20px; }
+  .hoja-pie .btn { flex: 1; justify-content: space-between; }
+  /* Celular (20 oct): botones del saludo uno debajo del otro y del mismo ancho; en la próxima cita, "Ver detalle"
+     a lo ancho y debajo "Cómo llegar" con la campana; el botón de personalizar ya no tapa el pie */
+  .saludo .acciones { flex-direction: column; align-items: stretch; gap: 10px; }
+  .saludo .acciones .btn { justify-content: space-between; }
+  .cita-acc { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; }
+  .cita-acc .btn-mint { grid-column: 1 / -1; justify-content: space-between; }
+  .cita-acc .btn-line:not(.solo-ic) { justify-content: space-between; }
+  .cita-acc .solo-ic { width: 44px; justify-content: center; }
+  .usuario > button { height: 44px; padding: 0 8px 0 4px; gap: 6px; }
+  .usuario > button .av { width: 34px; height: 34px; }
+  .pie-portal { padding-bottom: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sube { opacity: 1; transform: none; transition: none; }
+  .hoja[open] { animation: none; }
+  .panel-inicio, .panel-inicio.abierto, .tablero { transition: none; }
+}
+</style>
+<link rel="stylesheet" href="botones.css?v=4">
+</head>
+<body class="portal">
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="U_Inicio.dc.html" aria-label="Vibinet, inicio"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet"></a>
+    <nav aria-label="Principal">
+      <a href="U_Inicio.dc.html" aria-current="page">Inicio</a>
+      <a href="U_Agendar.dc.html">Agendar cita</a>
+      <a href="U_Citas.dc.html">Mis citas</a>
+      <a href="U_Historial.html">Historial</a>
+    </nav>
+    <div class="acts">
+      <div class="usuario">
+        <button type="button" aria-expanded="false" aria-haspopup="true"><span class="av">ML</span><span class="nombre">Mariana López</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu-u" role="menu">
+          <div class="quien"><b>Mariana López Ruiz</b><small>mariana.lopez@correo.com</small></div>
+          <a href="U_Perfil.dc.html" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>Mi perfil</a>
+          <a href="U_Info.dc.html" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Mi información</a>
+          <a href="U_Familia.dc.html" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Mi familia</a>
+          <a href="U_Facturas.dc.html" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M14 8h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3M12 7v1M12 14v1"/></svg>Mis facturas</a>
+          <a class="salir" href="Main.dc.html" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Cerrar sesión</a>
+        </div>
+      </div>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="menu-movil" aria-label="Menú">
+  <a href="U_Inicio.dc.html">Inicio</a><a href="U_Agendar.dc.html">Agendar cita</a><a href="U_Citas.dc.html">Mis citas</a><a href="U_Facturas.dc.html">Mis facturas</a><a href="U_Familia.dc.html">Mi familia</a><a href="U_Info.dc.html">Mi información</a><a href="U_Historial.html">Historial</a>
+</nav>
+
+<main class="wrap inicio">
+  <!-- Bienvenida y próxima cita -->
+  <section class="bienvenida">
+    <div class="saludo">
+      <span class="eyebrow sube">Lunes 28 de septiembre</span>
+      <h1 class="sube" style="--d:.05s">Hola, Mariana.<span>¿Cómo te sientes hoy?</span></h1>
+      <p class="lead sube" style="--d:.12s">Tu próxima cita es este miércoles. Todo lo que necesitas para cuidarte está aquí.</p>
+      <div class="acciones sube" style="--d:.18s">
+        <a class="btn btn-mint" href="U_Agendar.dc.html"><span>Agendar una cita</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-line" href="U_Citas.dc.html"><span>Ver mis citas</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+
+    <article class="cita sube" style="--d:.15s" aria-label="Tu próxima cita">
+      <div class="cita-top">
+        <span class="tipo">Tu próxima cita</span>
+        <span class="ok-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Confirmada</span>
+      </div>
+      <div class="cita-cuerpo">
+        <div class="fecha"><small>Mié</small><b>30</b><span>sept</span></div>
+        <div>
+          <div class="doc"><img src="img/avatar-lh.jpg" alt=""><div><b>Dra. Lucía Herrera Solís</b><small>Cardiología · Clínica Bolonia</small></div></div>
+          <div class="hora-cita">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8:30 a. m.</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Bolonia, Managua</span>
+          </div>
+        </div>
+      </div>
+      <div class="faltan">Faltan 2 días<i aria-hidden="true"></i></div>
+      <div class="cita-acc">
+        <a class="btn btn-mint" href="U_CitaDetalle.dc.html"><span>Ver detalle</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Bolonia%20Managua"><span>Cómo llegar</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></svg></span></a>
+        <button class="btn btn-line solo-ic" type="button" aria-label="Recordarme un día antes" title="Recordarme un día antes" data-avisar="Te enviaremos un recordatorio el día anterior"><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span></button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tablero: bloques que cada paciente ordena, cambia de tamaño, quita o agrega (botón "Personalizar").
+       data-id identifica el bloque; data-oculto = no aparece hasta que la persona lo agregue; s4/s6/s8/s12 = tamaño inicial.
+       La preferencia se guarda en el navegador (localStorage, "vibinet-inicio-paciente"). -->
+  <div class="tablero" id="tablero">
+  <section class="bloque s12" data-id="accesos" data-titulo="Accesos rápidos" data-desc="Atajos para agendar, tus citas, tu familia, tu información y tus facturas" aria-label="Accesos rápidos">
+    <div class="accesos">
+      <a class="acceso sube" style="--d:.2s" href="U_Agendar.dc.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg></span><span class="ir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><b>Agendar cita</b><small>Reserva en minutos</small></span></a>
+      <a class="acceso sube" style="--d:.24s" href="U_Citas.dc.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><b>Mis citas</b><small>1 próxima</small></span></a>
+      <a class="acceso sube" style="--d:.28s" href="U_Familia.dc.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg></span><span class="ir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><b>Mi familia</b><small>2 familiares</small></span></a>
+      <a class="acceso sube" style="--d:.32s" href="U_Info.dc.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span class="ir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><b>Mi información</b><small>Datos de salud</small></span></a>
+      <a class="acceso sube" style="--d:.36s" href="U_Facturas.dc.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9.5 14.5h4a1.5 1.5 0 0 0 0-3h-3a1.5 1.5 0 0 1 0-3h4"/></svg></span><span class="ir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><b>Mis facturas</b><small>2 comprobantes</small></span></a>
+    </div>
+  </section>
+
+  <!-- Mi expediente: cada ficha que llenaron sus especialistas (la dibuja el script con los datos de fichas.js) -->
+  <section class="bloque s8 sube" data-id="expediente" data-desc="Las fichas que llenan tus especialistas en cada cita">
+    <div class="bloque-cab"><h2>Mi expediente</h2><a href="U_Historial.html">Ver historial completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="caja" id="expediente"></div>
+  </section>
+
+  <section class="bloque s4 sube" data-id="salud" data-desc="Tus signos vitales, tipo de sangre y alergias">
+      <div class="bloque-cab"><h2>Tu salud</h2><a href="U_Info.dc.html">Mi información <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="caja salud">
+        <div class="vitales">
+          <div class="vital"><small>Presión</small><b>118/76</b><span>mmHg</span></div>
+          <div class="vital"><small>Frec. cardíaca</small><b>72</b><span>lpm</span></div>
+          <div class="vital"><small>Peso</small><b>61</b><span>kg</span></div>
+          <div class="vital"><small>IMC</small><b>22.4</b><span>normal</span></div>
+        </div>
+        <div class="fila"><span>Tipo de sangre</span><span class="sangre">O+</span></div>
+        <div class="fila"><span>Alergias</span><span class="alergias"><span>Penicilina</span><span>Polen</span></span></div>
+        <p class="nota">Último registro: 23 sept 2026 · <button type="button" class="enlace" data-ficha="ej-mi-4">Control cardiológico</button></p>
+      </div>
+  </section>
+
+  <section class="bloque s8 sube" data-id="actividad" data-desc="Tus últimas citas y su estado">
+      <div class="bloque-cab"><h2>Actividad reciente</h2><a href="U_Historial.html">Ver historial <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="caja">
+        <ol class="actividad">
+          <li class="act"><span class="dia"><b>23</b><small>sept</small></span><div><h3>Fisioterapia Deportiva</h3><p>Lic. Andrés Vargas Rojas · 9:00 a. m. <span class="estado hecha">Completada</span><button type="button" class="enlace" data-ficha="ej-mi-5">Ver ficha</button></p></div><a class="mini" href="U_Citas.dc.html">Dejar reseña</a></li>
+          <li class="act"><span class="dia"><b>15</b><small>sept</small></span><div><h3>Fisioterapia Deportiva</h3><p>Lic. Andrés Vargas Rojas · 8:00 a. m. <span class="estado cancelada">Cancelada</span></p></div><a class="mini" href="U_Agendar.dc.html">Agendar otra</a></li>
+          <li class="act"><span class="dia"><b>11</b><small>sept</small></span><div><h3>Consulta de fisioterapia</h3><p>Lic. Andrés Vargas Rojas · 9:00 a. m. <span class="estado hecha">Completada</span><button type="button" class="enlace" data-ficha="ej-mi-3">Ver ficha</button></p></div><a class="mini" href="U_FacturaDetalle.dc.html">Ver factura</a></li>
+        </ol>
+      </div>
+  </section>
+
+  <!-- Próximos controles: las fechas que los especialistas anotaron en las fichas -->
+  <section class="bloque s4 sube" data-id="controles" data-desc="Las fechas de control que te indicaron tus especialistas">
+    <div class="bloque-cab"><h2>Próximos controles</h2><a href="U_Agendar.dc.html">Agendar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="caja" id="controles"></div>
+  </section>
+
+  <!-- Bloques que el paciente puede agregar desde "Personalizar" -->
+  <section class="bloque s6 sube" data-id="indicaciones" data-oculto data-desc="Lo último que te indicó cada especialista">
+    <div class="bloque-cab"><h2>Indicaciones de tus médicos</h2><a href="U_Historial.html">Ver historial <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="caja" id="indicaciones"></div>
+  </section>
+  <section class="bloque s6 sube" data-id="especialistas" data-oculto data-desc="Los profesionales que te atienden a ti y a tu familia">
+    <div class="bloque-cab"><h2>Mis especialistas</h2><a href="Directorio.dc.html">Buscar otro <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="caja" id="especialistas"></div>
+  </section>
+
+  <section class="bloque s6 sube" data-id="familia" data-desc="Tus familiares y sus citas">
+      <div class="bloque-cab"><h2>Mi familia</h2><a href="U_Familia.dc.html">Ver todos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="caja">
+        <div class="familia-lista">
+          <div class="miembro"><span class="av">SL</span><div><b>Sofía López</b><small>Hija · 8 años</small></div><a class="btn btn-line" style="height:40px;padding-left:16px" href="U_Agendar.dc.html"><span>Agendar</span><span class="flecha" style="width:28px;height:28px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+          <div class="miembro"><span class="av">RL</span><div><b>Roberto López</b><small>Padre · 64 años</small></div><a class="btn btn-line" style="height:40px;padding-left:16px" href="U_Agendar.dc.html"><span>Agendar</span><span class="flecha" style="width:28px;height:28px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+        </div>
+        <a class="agregar" href="U_Familia.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar familiar</a>
+      </div>
+  </section>
+
+  <section class="bloque s6 sube" data-id="facturas" data-desc="Lo que has pagado este año">
+      <div class="bloque-cab"><h2>Mis facturas</h2><a href="U_Facturas.dc.html">Ver facturas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="caja">
+        <div class="total"><small>Total pagado este año</small><b>US$90.00</b></div>
+        <div class="resumen"><div><small>Comprobantes</small><b>2</b></div><div><small>Último pago</small><b>11 sept</b></div></div>
+        <div class="ultima"><span>N° 1000 · Consulta<br><b>US$50.00</b> · Transferencia</span><a class="btn btn-line" style="height:40px;padding-left:16px" href="U_FacturaDetalle.dc.html"><span>Ver</span><span class="flecha" style="width:28px;height:28px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      </div>
+  </section>
+  </div>
+</main>
+
+<footer class="pie-portal">
+  <div class="wrap"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet"><span>2026 © Vibinet · Todos los derechos reservados</span></div>
+</footer>
+
+<!-- Personalizar el inicio: botón flotante y panel (la lista de bloques la dibuja el script) -->
+<button class="btn btn-mint personalizar" type="button" id="personalizar" aria-controls="panel-inicio" aria-expanded="false"><span>Personalizar inicio</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.4 3.6a2 2 0 0 1 2.8 2.8L7 18.6 3 20l1.4-4z"/></svg></span></button>
+<aside class="panel-inicio" id="panel-inicio" aria-labelledby="pn-titulo" inert>
+  <div class="pn-cab"><h2 id="pn-titulo">Personalizar inicio</h2><button type="button" class="cerrar" data-listo aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <p class="pn-txt">Elige qué tarjetas ver<span class="solo-pc"> y de qué tamaño</span>. Para cambiar el orden, arrástralas aquí<span class="solo-pc"> o directamente en tu inicio</span>.<span class="solo-pc"> Se acomodan solas para que no queden huecos.</span> Los cambios se guardan solos. Tu saludo y tu próxima cita siempre quedan arriba.</p>
+  <div class="pn-col" aria-hidden="true"><b>Tarjeta</b><b>Tamaño</b></div>
+  <div class="pn-cuerpo" id="pn-lista"></div>
+  <div class="pn-pie"><button type="button" class="btn btn-line" data-restablecer>Restablecer</button><button type="button" class="btn btn-mint" data-listo>Listo</button></div>
+</aside>
+
+<!-- Ficha completa de una atención -->
+<dialog class="hoja" id="hoja-ficha" aria-labelledby="hoja-titulo"></dialog>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script src="fichas.js?v=2"></script>
+<script src="ordenar.js?v=1"></script>
+
+<script>
+(function () {
+  requestAnimationFrame(function () { document.body.classList.add('listo'); });
+
+  // Menú del usuario
+  var u = document.querySelector('.usuario'), ub = u.querySelector('button');
+  ub.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var a = u.classList.toggle('abierto'); ub.setAttribute('aria-expanded', a);
+  });
+  document.addEventListener('click', function (e) { if (!u.contains(e.target)) { u.classList.remove('abierto'); ub.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { u.classList.remove('abierto'); ub.setAttribute('aria-expanded', 'false'); } });
+
+  // Menú del celular
+  var burger = document.querySelector('.burger');
+  burger.addEventListener('click', function () { var a = document.body.classList.toggle('menu-abierto'); burger.setAttribute('aria-expanded', a); });
+
+  // Avisos (si hay una hoja abierta, el aviso se muestra encima de ella)
+  var aviso = document.getElementById('aviso'), t;
+  function avisar(txt) {
+    var capa = document.querySelector('dialog[open]') || document.body;
+    if (aviso.parentNode !== capa) capa.appendChild(aviso);
+    aviso.textContent = txt; aviso.classList.add('ver');
+    clearTimeout(t); t = setTimeout(function () { aviso.classList.remove('ver'); }, 2600);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-avisar]'); if (b) avisar(b.getAttribute('data-avisar')); });
+
+  var esc = Fichas.esc;
+  var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+  var HOY = new Date(2026, 8, 28); // fecha del prototipo: lunes 28 de septiembre
+  var PERS = [['mi', 'Yo', 'Mariana López'], ['sofia', 'Sofía', 'Sofía López'], ['roberto', 'Roberto', 'Roberto López']];
+  // Controles que ya tienen cita reservada (la próxima cita del encabezado)
+  var AGENDADAS = { '2026-09-30|Dra. Lucía Herrera Solís': true };
+  var ICO = {
+    flecha: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    flecha16: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>',
+    x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    clip: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15.5 7"/></svg>',
+    candado: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    doc: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+    archivo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+    bajar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+    agarre: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>'
+  };
+  function $(s) { return document.querySelector(s); }
+  function fechaDe(a) { var f = a.fecha.split('/'); return { d: +f[0], m: MES[+f[1] - 1], y: f[2] }; }
+  function isoAFecha(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function iniciales(n) { return n.replace(/^(Dra?|Lic|Licda)\.\s*/, '').split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0); }).join('').toUpperCase(); }
+  function foto(a) { return a.foto ? '<img class="foto-pro" src="' + a.foto + '" alt="">' : '<span class="foto-pro" aria-hidden="true">' + iniciales(a.profesional) + '</span>'; }
+  function nombreCorto(a) { return a.pacienteKey === 'mi' ? '' : (a.pacienteNombre || '').split(' ')[0]; }
+
+  // ---------- Mi expediente ----------
+  // Una ficha es "nueva" hasta que el paciente la abre (las que guarda un profesional llegan como nuevas)
+  var K_VISTAS = 'vibinet-expediente-vistas', st = { quien: 'mi' };
+  function vistas() { try { return JSON.parse(localStorage.getItem(K_VISTAS)) || []; } catch (e) { return []; } }
+  function marcarVista(id) { var v = vistas(); if (v.indexOf(id) < 0) { v.push(id); try { localStorage.setItem(K_VISTAS, JSON.stringify(v)); } catch (e) {} } }
+  function esNueva(a) { return (a.nueva || !a.ejemplo) && vistas().indexOf(a.id) < 0; }
+  // Resumen de una línea: el diagnóstico si lo hay; si no, el primer texto largo de la ficha
+  function resumenDe(a) {
+    var d = Fichas.filas(a).filter(function (x) { return x.c && /diagn/i.test(x.c.etiqueta); })[0];
+    return d ? 'Diagnóstico: ' + d.t : Fichas.resumen(a);
+  }
+  // Hasta 3 datos cortos de la ficha (escalas, próximos controles, medidas) + los archivos adjuntos
+  function datosClave(a) {
+    var peso = function (x) { return x.c.tipo === 'escala' ? 0 : x.c.tipo === 'fecha' && /^pr[oó]xim/i.test(x.c.etiqueta) ? 1 : x.c.unidad ? 2 : 3; };
+    var l = Fichas.filas(a).filter(function (x) { return x.c && ['texto', 'numero', 'escala', 'opciones', 'si_no', 'fecha'].indexOf(x.c.tipo) >= 0 && x.t.length <= 24 && !/diagn/i.test(x.c.etiqueta); });
+    l.sort(function (p, q) { return peso(p) - peso(q); });
+    return l.slice(0, 3).map(function (x) {
+      var f = x.c.tipo === 'fecha' && isoAFecha(a.valores[x.c.id]), v = f ? f.getDate() + ' ' + MES[f.getMonth()] : x.t;
+      return '<span>' + esc(x.c.etiqueta) + ' <b>' + esc(v) + '</b></span>';
+    }).join('') + (a.archivos && a.archivos.length ? '<span>' + ICO.clip + '<b>' + a.archivos.length + '</b>' + (a.archivos.length === 1 ? 'archivo' : 'archivos') + '</span>' : '');
+  }
+  function filaFicha(a) {
+    var f = fechaDe(a);
+    return '<li class="ficha"><span class="dia"><b>' + f.d + '</b><small>' + f.m + '</small></span><div>' +
+      '<h3>' + esc(a.plantillaNombre) + (esNueva(a) ? '<span class="nueva">Nueva</span>' : '') + '</h3>' +
+      '<p class="quien">' + foto(a) + '<span>' + esc(a.profesional) + ' · ' + esc(a.especialidad) + (a.hora ? ' · ' + esc(a.hora) : '') + '</span></p>' +
+      '<p class="res">' + esc(resumenDe(a)) + '</p><div class="datos">' + datosClave(a) + '</div></div>' +
+      '<button type="button" class="mini" data-ficha="' + esc(a.id) + '">Ver ficha ' + ICO.flecha + '</button></li>';
+  }
+  function pintarExpediente() {
+    var l = Fichas.expediente(st.quien), per = PERS.filter(function (p) { return p[0] === st.quien; })[0];
+    var pros = {}; l.forEach(function (a) { pros[a.profesional] = 1; });
+    var np = Object.keys(pros).length, nn = l.filter(esNueva).length, MAX = 3;
+    var historial = 'U_Historial.html' + (st.quien !== 'mi' ? '?quien=' + st.quien : '');
+    var h = '<div class="exp-top"><div class="seg" role="group" aria-label="Ver el expediente de">' + PERS.map(function (p) {
+      return '<button type="button" data-quien="' + p[0] + '" aria-pressed="' + (p[0] === st.quien) + '">' + p[1] + '</button>'; }).join('') + '</div>' +
+      (l.length ? '<span class="exp-cuenta">' + l.length + (l.length === 1 ? ' ficha' : ' fichas') + ' · ' + np + (np === 1 ? ' especialista' : ' especialistas') + (nn ? ' · <b>' + nn + (nn === 1 ? ' nueva' : ' nuevas') + '</b>' : '') + '</span>' : '') + '</div>';
+    h += l.length ? '<ol class="fichas">' + l.slice(0, MAX).map(filaFicha).join('') + '</ol>'
+      : '<div class="vacio">' + ICO.doc + '<b>Aún no hay fichas de ' + per[2].split(' ')[0] + '.</b><span>Cuando un especialista complete la ficha de su cita, va a aparecer aquí.</span><a class="mini" href="U_Agendar.dc.html">Agendar una cita ' + ICO.flecha + '</a></div>';
+    h += '<div class="exp-pie"><p>' + ICO.candado + 'Las completa tu especialista al terminar cada cita. Solo tú y quienes te atienden pueden verlas.</p>' +
+      (l.length > MAX ? '<a href="' + historial + '">Ver ' + (l.length - MAX === 1 ? 'la anterior' : 'las ' + (l.length - MAX) + ' anteriores') + ' ' + ICO.flecha + '</a>' : '') + '</div>';
+    $('#expediente').innerHTML = h;
+    $('[data-id="expediente"] .bloque-cab a').href = historial;
+  }
+
+  // Ficha completa en una hoja lateral
+  var hoja = $('#hoja-ficha');
+  function abrirFicha(id) {
+    var a = Fichas.expediente().filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    var f = fechaDe(a), cuerpo = '', grupo = [];
+    function cerrarGrupo() { if (grupo.length) cuerpo += '<div class="datos-f">' + grupo.join('') + '</div>'; grupo = []; }
+    Fichas.filas(a).forEach(function (x) {
+      if (x.titulo) { cerrarGrupo(); cuerpo += '<h3 class="sec">' + esc(x.titulo) + '</h3>'; return; }
+      var tipo = x.c.tipo;
+      if (tipo === 'parrafo' || tipo === 'cuerpo' || tipo === 'odontograma' || tipo === 'casillas' || x.t.length > 40) {
+        cerrarGrupo(); cuerpo += '<div class="texto-f"><small>' + esc(x.c.etiqueta) + '</small><p>' + esc(x.t) + '</p></div>'; return;
+      }
+      grupo.push('<div class="dato' + (x.t.length > 20 ? ' ancho' : '') + '"><small>' + esc(x.c.etiqueta) + '</small><b>' + esc(x.t) + '</b>' +
+        (tipo === 'escala' ? '<span class="escala" aria-hidden="true"><i style="width:' + (+a.valores[x.c.id] * 10) + '%"></i></span>' : '') + '</div>');
+    });
+    cerrarGrupo();
+    if (!cuerpo) cuerpo = '<p class="nota">Esta ficha no tiene campos completados.</p>';
+    var archivos = (a.archivos || []).length ? '<h3 class="sec">Archivos adjuntos</h3><ul class="archivos">' + a.archivos.map(function (n) {
+      return '<li><span>' + ICO.archivo + esc(n) + '</span><button type="button" class="mini" data-avisar="Descargando ' + esc(n) + '">Descargar</button></li>'; }).join('') + '</ul>' : '';
+    hoja.innerHTML = '<div class="hoja-cab"><div><span class="eyebrow">Ficha de atención</span><h2 id="hoja-titulo">' + esc(a.plantillaNombre) + '</h2></div>' +
+      '<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">' + ICO.x + '</button></div>' +
+      '<div class="hoja-cuerpo"><div class="hoja-pro">' + foto(a) + '<div><b>' + esc(a.profesional) + '</b><small>' + esc(a.especialidad) + (a.lugar ? ' · ' + esc(a.lugar.split(' · ')[0]) : '') + '</small></div></div>' +
+      '<div class="hoja-meta"><div><small>Fecha</small><b>' + f.d + ' ' + f.m + ' ' + f.y + '</b></div><div><small>Hora</small><b>' + esc(a.hora || '—') + '</b></div><div><small>Paciente</small><b>' + esc(a.pacienteNombre || '') + '</b></div></div>' +
+      cuerpo + archivos +
+      '<p class="nota">Registrada por ' + esc(a.profesional) + ' el ' + esc(a.fecha) + '. Si algo no coincide con lo que hablaron en la cita, escríbele desde el detalle de la cita.</p></div>' +
+      '<div class="hoja-pie"><button type="button" class="btn btn-line" data-avisar="Preparando el PDF de tu ficha…"><span>Descargar PDF</span><span class="flecha">' + ICO.bajar + '</span></button>' +
+      '<a class="btn btn-mint" href="U_Agendar.dc.html"><span>Agendar control</span><span class="flecha">' + ICO.flecha16 + '</span></a></div>';
+    hoja.showModal();
+    hoja.querySelector('.hoja-cuerpo').scrollTop = 0;
+    marcarVista(a.id);
+  }
+  hoja.addEventListener('close', function () { pintarExpediente(); });
+  hoja.addEventListener('click', function (e) { if (e.target === hoja || e.target.closest('[data-cerrar]')) hoja.close(); });
+
+  // ---------- Bloques que salen del expediente ----------
+  // Solo cuenta la ficha más reciente de cada especialista por persona
+  function ultimas() {
+    var vistos = {};
+    return Fichas.expediente().filter(function (a) { var k = a.pacienteKey + '|' + a.profesional; if (vistos[k]) return false; return (vistos[k] = true); });
+  }
+  function pintarControles() {
+    var l = [];
+    ultimas().forEach(function (a) {
+      Fichas.filas(a).forEach(function (x) {
+        if (!x.c || x.c.tipo !== 'fecha' || !/^pr[oó]xim/i.test(x.c.etiqueta)) return;
+        var v = a.valores[x.c.id], fe = isoAFecha(v);
+        if (fe && fe >= HOY) l.push({ a: a, f: fe, etq: x.c.etiqueta, agendada: !!AGENDADAS[v + '|' + a.profesional] });
+      });
+    });
+    l.sort(function (p, q) { return p.f - q.f; });
+    $('#controles').innerHTML = (l.length ? '<ul class="prox">' + l.map(function (c) {
+      var dias = Math.round((c.f - HOY) / 864e5), cuando = dias === 0 ? 'hoy' : dias === 1 ? 'mañana' : 'en ' + dias + ' días', para = nombreCorto(c.a);
+      return '<li><span class="fe"><b>' + c.f.getDate() + '</b><small>' + MES[c.f.getMonth()] + '</small></span>' +
+        '<div><h3>' + esc(c.etq) + ' · ' + esc(c.a.especialidad) + '</h3><p>' + esc(c.a.profesional) + (para ? ' · para ' + esc(para) : '') + ' · ' + cuando + '</p></div>' +
+        (c.agendada ? '<span class="ok-chip">' + ICO.check + 'Agendada</span>' : '<a class="mini" href="U_Agendar.dc.html">Agendar</a>') + '</li>';
+    }).join('') + '</ul>' : '<div class="vacio">' + ICO.doc + '<b>No tienes controles pendientes.</b><span>Cuando un especialista te indique volver, la fecha va a aparecer aquí.</span></div>') +
+      '<p class="nota">Fechas que tus especialistas anotaron en tus fichas.</p>';
+  }
+  function pintarIndicaciones() {
+    var l = [];
+    ultimas().forEach(function (a) {
+      Fichas.filas(a).forEach(function (x) { if (x.c && x.c.tipo === 'parrafo' && /indicaci|plan|para la casa|tareas/i.test(x.c.etiqueta)) l.push({ a: a, etq: x.c.etiqueta, t: x.t }); });
+    });
+    $('#indicaciones').innerHTML = l.length ? '<div class="indic">' + l.slice(0, 3).map(function (i) {
+      var f = fechaDe(i.a), para = nombreCorto(i.a);
+      return '<article><p class="quien">' + foto(i.a) + '<span><b>' + esc(i.a.profesional) + '</b> · ' + f.d + ' ' + f.m + (para ? ' · para ' + esc(para) : '') + '</span></p>' +
+        '<h3>' + esc(i.etq) + '</h3><p>' + esc(i.t) + '</p></article>';
+    }).join('') + '</div>' : '<div class="vacio">' + ICO.doc + '<b>Sin indicaciones por ahora.</b><span>Lo que te indique cada especialista en su ficha va a aparecer aquí.</span></div>';
+  }
+  function pintarEspecialistas() {
+    var m = {}, orden = [];
+    Fichas.expediente().forEach(function (a) {
+      var e = m[a.profesional];
+      if (!e) { e = m[a.profesional] = { a: a, n: 0, para: {} }; orden.push(e); }
+      e.n++; if (a.pacienteKey !== 'mi') e.para[nombreCorto(a)] = 1;
+    });
+    $('#especialistas').innerHTML = '<div class="esp-lista">' + orden.map(function (e) {
+      var f = fechaDe(e.a), para = Object.keys(e.para);
+      return '<div class="esp">' + foto(e.a) + '<div><b>' + esc(e.a.profesional) + '</b><small>' + esc(e.a.especialidad) + '</small></div>' +
+        '<p>' + e.n + (e.n === 1 ? ' ficha' : ' fichas') + ' · última el ' + f.d + ' ' + f.m + (para.length ? ' · atiende a ' + esc(para.join(' y ')) : '') + '</p>' +
+        '<div class="esp-acc"><a class="mini" href="U_Agendar.dc.html">Agendar</a><a class="mini" href="Directorio_Perfil.html">Ver perfil</a></div></div>';
+    }).join('') + '</div>';
+  }
+  function pintarTodo() { pintarExpediente(); pintarControles(); pintarIndicaciones(); pintarEspecialistas(); }
+  pintarTodo();
+  // Si un profesional guarda una ficha en otra pestaña, aparece sin recargar
+  window.addEventListener('storage', function (e) { if (e.key === 'vibinet-atenciones') pintarTodo(); });
+
+  // ---------- Personalizar el inicio ----------
+  // Preferencia: { orden: [ids], ocultas: [ids], tam: { id: 's6' } }. Sin preferencia se usa lo que dice el HTML.
+  var K = 'vibinet-inicio-paciente';
+  var TAM = [['s4', 'Mediana'], ['s6', 'Grande'], ['s8', 'Ancha'], ['s12', 'Completa']];
+  var tablero = $('#tablero'), panel = $('#panel-inicio'), btnPers = $('#personalizar');
+  var pref = (function () { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } })();
+  function guardarPref() { try { localStorage.setItem(K, JSON.stringify(pref)); } catch (e) {} }
+  var bloques = Array.prototype.map.call(tablero.querySelectorAll('.bloque'), function (el, i) {
+    var h = el.querySelector('h2');
+    return { el: el, id: el.getAttribute('data-id'), titulo: el.getAttribute('data-titulo') || (h ? h.textContent.trim() : ''), desc: el.getAttribute('data-desc') || '',
+      base: (el.className.match(/\bs(4|6|8|12)\b/) || ['s6'])[0], oculto: el.hasAttribute('data-oculto'), i: i };
+  });
+  function porId(id) { return bloques.filter(function (b) { return b.id === id; })[0]; }
+  function oculto(b) { return pref.ocultas ? pref.ocultas.indexOf(b.id) >= 0 : b.oculto; }
+  function tam(b) { return (pref.tam || {})[b.id] || b.base; }
+  function opciones(b) { return TAM.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === tam(b) ? ' selected' : '') + '>' + x[1] + '</option>'; }).join(''); }
+  function aplicar() {
+    var o = pref.orden || [], n = 0;
+    bloques.sort(function (a, b) { var ia = o.indexOf(a.id), ib = o.indexOf(b.id); return (ia < 0 ? 100 + a.i : ia) - (ib < 0 ? 100 + b.i : ib); });
+    bloques.forEach(function (b) {
+      tablero.appendChild(b.el); // el orden del HTML sigue al que se ve (lectores de pantalla y tabulación)
+      b.el.hidden = oculto(b);
+      TAM.forEach(function (x) { b.el.classList.remove(x[0]); });
+      b.el.classList.add(tam(b));
+      if (!b.el.hidden && b.id !== 'accesos') b.el.style.setProperty('--d', (0.22 + 0.06 * n++) + 's');
+    });
+    acomodar();
+    pintarPanel();
+  }
+  // Acomodo automático: el tamaño elegido es el preferido. Si el siguiente bloque no cabe en la fila,
+  // los de esa fila se estiran (en proporción a su tamaño) hasta llenar las 12 columnas, así no quedan huecos.
+  var COLS = 12;
+  function acomodar() {
+    var filas = [], fila = [], usadas = 0;
+    bloques.forEach(function (b) { b.el.style.gridColumn = ''; });
+    bloques.forEach(function (b) {
+      var cs = getComputedStyle(b.el); if (cs.display === 'none') return;
+      var m = /span (\d+)/.exec(cs.gridColumnStart + ' ' + cs.gridColumnEnd), n = Math.min(m ? +m[1] : COLS, COLS);
+      if (usadas + n > COLS) { filas.push(fila); fila = []; usadas = 0; }
+      fila.push({ el: b.el, n: n }); usadas += n;
+    });
+    filas.push(fila);
+    filas.forEach(function (f) {
+      var t = f.reduce(function (s, x) { return s + x.n; }, 0), resto = COLS;
+      if (!t || t === COLS) return;
+      f.forEach(function (x) { var v = x.n * COLS / t; x.m = Math.floor(v); x.r = v - x.m; resto -= x.m; });
+      f.slice().sort(function (a, b) { return b.r - a.r; }).slice(0, resto).forEach(function (x) { x.m++; });
+      f.forEach(function (x) { if (x.m !== x.n) x.el.style.gridColumn = 'span ' + x.m; });
+    });
+  }
+  var rszTmr = null;
+  window.addEventListener('resize', function () { clearTimeout(rszTmr); rszTmr = setTimeout(acomodar, 100); });
+  function ids() { return bloques.map(function (b) { return b.id; }); }
+  // Pone el bloque id antes (o después) de destino
+  function mover(id, dest, despues) {
+    var l = ids();
+    if (id === dest || l.indexOf(id) < 0 || l.indexOf(dest) < 0) return;
+    l.splice(l.indexOf(id), 1); l.splice(l.indexOf(dest) + (despues ? 1 : 0), 0, id);
+    pref.orden = l; guardarPref(); aplicar();
+  }
+  function setOculto(id, si) {
+    var o = pref.ocultas || bloques.filter(function (b) { return b.oculto; }).map(function (b) { return b.id; });
+    o = o.filter(function (x) { return x !== id; });
+    if (si) o.push(id);
+    pref.ocultas = o; guardarPref(); aplicar();
+  }
+  function marcar(id, si) { var b = porId(id); if (b) b.el.classList.toggle('marcado', si); }
+  // Misma lista que el panel del profesional: todas las tarjetas en su orden, con interruptor para mostrarlas u ocultarlas
+  function pintarPanel() {
+    $('#pn-lista').innerHTML = bloques.map(function (b) {
+      var t = esc(b.titulo), vis = !oculto(b);
+      return '<div class="pn-fila' + (vis ? '' : ' off') + '" data-fila="' + b.id + '" title="' + esc(b.desc) + '">' +
+        '<button type="button" class="pn-agarre" title="Arrastra para cambiar el orden" aria-label="Mover ' + t + ' (flechas arriba y abajo)">' + ICO.agarre + '</button>' +
+        '<label class="pn-sw" title="' + (vis ? 'Visible' : 'Oculta') + '"><input type="checkbox" data-vis="' + b.id + '" aria-label="Mostrar ' + t + '"' + (vis ? ' checked' : '') + '><i></i></label>' +
+        '<span class="pn-nombre">' + t + '</span>' +
+        '<select data-tam="' + b.id + '" aria-label="Tamaño de ' + t + '"' + (vis ? '' : ' disabled') + '>' + opciones(b) + '</select></div>';
+    }).join('');
+  }
+  function modo(on) {
+    document.body.classList.toggle('personalizando', on);
+    tablero.classList.toggle('editando', on);
+    panel.classList.toggle('abierto', on); panel.inert = !on;
+    btnPers.hidden = on; btnPers.setAttribute('aria-expanded', on);
+    bloques.forEach(function (b) { b.el.classList.remove('marcado'); });
+    if (on) {
+      var r = tablero.getBoundingClientRect();
+      if (r.top > innerHeight * 0.6 || r.bottom < 0) tablero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { panel.querySelector('.cerrar').focus(); }, 60);
+    } else btnPers.focus();
+  }
+  // Tras redibujar el panel, el foco vuelve al mismo control (o al más cercano)
+  function enfocar(sel, alterno) { var e = panel.querySelector(sel); if (!e || e.disabled) e = panel.querySelector(alterno); if (e) e.focus(); }
+
+  btnPers.addEventListener('click', function () { modo(true); });
+  document.addEventListener('click', function (e) {
+    var t = e.target, x;
+    // En modo edición, las tarjetas no navegan
+    if (tablero.classList.contains('editando') && t.closest('.bloque')) { e.preventDefault(); return; }
+    if ((x = t.closest('[data-ficha]'))) { abrirFicha(x.getAttribute('data-ficha')); return; }
+    if ((x = t.closest('[data-quien]'))) { st.quien = x.getAttribute('data-quien'); pintarExpediente(); $('[data-quien="' + st.quien + '"]').focus(); return; }
+    if ((x = t.closest('[data-listo]'))) { modo(false); return; }
+    if ((x = t.closest('[data-restablecer]'))) { pref = {}; guardarPref(); aplicar(); avisar('Tu inicio volvió a como venía'); return; }
+  }, true);
+  document.addEventListener('change', function (e) {
+    var v = e.target.closest && e.target.closest('[data-vis]');
+    if (v) {
+      var g = porId(v.getAttribute('data-vis'));
+      setOculto(g.id, !v.checked); enfocar('[data-vis="' + g.id + '"]');
+      if (v.checked) { g.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); destacar(g.id); }
+      else avisar(g.titulo + ' se quitó de tu inicio');
+      return;
+    }
+    var s = e.target.closest && e.target.closest('[data-tam]');
+    if (!s) return;
+    pref.tam = pref.tam || {}; pref.tam[s.getAttribute('data-tam')] = s.value; guardarPref(); aplicar();
+    if (panel.contains(s)) enfocar('select[data-tam="' + s.getAttribute('data-tam') + '"]');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && tablero.classList.contains('editando') && !hoja.open) modo(false);
+  });
+  // Al pasar por una fila del panel se resalta su tarjeta
+  panel.addEventListener('mouseover', function (e) { var f = e.target.closest('[data-fila]'); bloques.forEach(function (b) { b.el.classList.toggle('marcado', !!f && f.getAttribute('data-fila') === b.id); }); });
+  panel.addEventListener('mouseleave', function () { bloques.forEach(function (b) { b.el.classList.remove('marcado'); }); });
+
+  // Ordenar arrastrando (ordenar.js, el mismo del dashboard del profesional): filas del panel y tarjetas del tablero
+  function destacar(id) { marcar(id, true); setTimeout(function () { marcar(id, false); }, 1200); }
+  VibOrdenar({
+    raiz: function () { return $('#pn-lista'); }, scroll: function () { return $('#pn-lista'); },
+    item: '.pn-fila', asa: '.pn-agarre', eje: 'y',
+    id: function (el) { return el.getAttribute('data-fila'); }, etiqueta: function (el) { return porId(el.getAttribute('data-fila')).titulo; },
+    soltar: function (id, dest, despues) { mover(id, dest, despues); destacar(id); },
+    teclado: function (id, d) {
+      var l = ids(), o = l[l.indexOf(id) + d]; if (!o) return;
+      mover(id, o, d > 0); destacar(id); enfocar('[data-fila="' + id + '"] .pn-agarre');
+    }
+  });
+  VibOrdenar({
+    raiz: function () { return tablero; }, activo: function () { return tablero.classList.contains('editando'); },
+    item: '.bloque', libre: true, eje: 'auto',
+    id: function (el) { return el.getAttribute('data-id'); }, etiqueta: function (el) { return porId(el.getAttribute('data-id')).titulo; },
+    soltar: function (id, dest, despues) { mover(id, dest, despues); destacar(id); }
+  });
+
+  aplicar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* Sobre mí (rediseño Canva 2026-12-04): entradas suaves al hacer scroll. Sin GSAP o con movimiento reducido, todo queda visible. */
+document.addEventListener("DOMContentLoaded", () => {
+  const D = window.ER || {};
+
+  /* ---------- Cortina: tocar (o pasar el mouse por) una franja la abre y cierra la anterior ---------- */
+  const curts = [...document.querySelectorAll(".cv-curt")];
+  const openCurt = (it) => {
+    if (it.classList.contains("is-open")) return;
+    curts.forEach((x) => { x.classList.toggle("is-open", x === it); x.querySelector(".cv-curt__tab").setAttribute("aria-expanded", String(x === it)); });
+    // el contenido del panel entra en cascada y el certificado "cae" girando a su lugar
+    if (window.gsap && !(D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      gsap.fromTo(it.querySelectorAll(".cv-curt__txt > *"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: "power3.out", stagger: .07, delay: .55, overwrite: true });
+      gsap.fromTo(it.querySelector(".cv-curt__pic"), { y: 40, rotation: 5, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .9, ease: "back.out(1.4)", delay: .6, overwrite: true });
+    }
+  };
+  let curtT;
+  curts.forEach((it) => {
+    const tab = it.querySelector(".cv-curt__tab");
+    tab.addEventListener("click", () => openCurt(it));
+    if (matchMedia("(hover: hover) and (min-width: 861px)").matches) {
+      it.addEventListener("pointerenter", () => { clearTimeout(curtT); curtT = setTimeout(() => openCurt(it), 160); });
+      it.addEventListener("pointerleave", () => clearTimeout(curtT));
+    }
+  });
+
+  /* ---------- Reconocimientos y certificaciones: click abre el certificado en grande ---------- */
+  const zoom = document.getElementById("certZoom");
+  const certRows = [...document.querySelectorAll(".cv-curt__pic")];
+  if (zoom) {
+    const zImg = zoom.querySelector("img"), zCred = zoom.querySelector(".zoom__cred");
+    certRows.forEach((b) => b.addEventListener("click", () => {
+      zImg.src = b.dataset.zoom; zImg.alt = b.dataset.alt || "";
+      zCred.hidden = !b.dataset.cred; if (b.dataset.cred) zCred.href = b.dataset.cred;
+      zoom.showModal();
+    }));
+    zoom.querySelector(".zoom__close").addEventListener("click", () => zoom.close());
+    zoom.addEventListener("click", (e) => { if (e.target !== zImg && !zCred.contains(e.target)) zoom.close(); });
+  }
+  if (!window.gsap || D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  const st = (trigger, start = "top 80%") => ({ trigger, start, once: true });
+  const up = { y: 40, opacity: 0, duration: 1, ease: "power3.out" };
+
+  // Hero: el texto entra y Emily sube desde abajo
+  gsap.timeline({ delay: .15 })
+    .from(".cv-hero__copy > *", { ...up, stagger: .1 })
+    .from(".cv-hero__img", { opacity: 0, duration: 1.2, ease: "power2.out" }, 0);
+
+  // Tarjetas con fotos (imagen de Canva): entran girando un poquito
+  gsap.from(".cv-cards", { y: 60, rotate: -4, opacity: 0, duration: 1.1, ease: "back.out(1.3)", scrollTrigger: st(".cv-intro") });
+  gsap.from(".cv-intro__text", { ...up, scrollTrigger: st(".cv-intro") });
+
+  // Bloques de texto
+  [".cv-story", ".cv-ai"].forEach((s) => gsap.from(`${s} > :not(.cv-flor)`, { ...up, stagger: .12, scrollTrigger: st(s) }));
+  /* ---------- "lo que me representa": carrusel con zoom, una tarjeta a la vez ---------- */
+  const vSec = document.querySelector(".cv-values"), rail = vSec && vSec.querySelector(".cv-values__rail");
+  const cards = rail ? [...rail.querySelectorAll(".cv-val")] : [];
+  // El título sube línea por línea (máscara)
+  gsap.from(".cv-values__title .cv-line > span", { yPercent: 110, duration: 1, ease: "power4.out", stagger: .12, scrollTrigger: st(".cv-values", "top 70%") });
+
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 861px)", () => {
+    vSec.classList.add("is-auto");
+    /* Carrusel en línea: el primer lugar siempre tiene la tarjeta grande. Avanza solo (la barrita de la tarjeta
+       activa se va llenando para mostrar cuándo cambia) y también a mano: flechas, barritas, click en una tarjeta,
+       arrastrar la fila o las flechas del teclado. Al tocar algo, el contador vuelve a empezar. */
+    const logos = cards.map((c) => c.querySelector(".cv-amp"));
+    const dots = [...vSec.querySelectorAll(".cv-values__dot")];
+    const ON = { scale: 1.1, opacity: 1, zIndex: 5, boxShadow: "0 30px 60px -22px rgba(81, 42, 21, .55)" };
+    const OFF = { scale: .94, opacity: .85, zIndex: 1, boxShadow: "0 18px 34px -18px rgba(81, 42, 21, .4)" };
+    const n = cards.length, DELAY = 4;
+    let base = [], extra = 0, pos = cards.map((_, i) => i), timer = null, hover = false, inView = false, started = false, busyUntil = 0;
+    vSec.style.setProperty("--dur", DELAY + "s");
+
+    const measure = () => { gsap.set(cards, { x: 0 }); base = cards.map((c) => c.offsetLeft); extra = cards[0].offsetWidth * .05; };
+    const slotX = (sl) => base[sl] + (sl > 0 ? extra : 0);
+    const layout = () => cards.forEach((c, i) => gsap.set(c, { x: slotX(pos[i]) - base[i], ...(pos[i] === 0 ? ON : OFF) }));
+    const front = () => pos.indexOf(0);
+    const sync = () => {
+      const f = front();
+      dots.forEach((d, i) => { d.classList.toggle("is-on", i === f); d.setAttribute("aria-current", String(i === f)); });
+      cards.forEach((c, i) => c.classList.toggle("is-front", i === f));
+    };
+    measure(); gsap.set(cards, { transformOrigin: "50% 50%" }); layout(); sync();
+
+    // k > 0: avanza k lugares (las de adelante salen y vuelven al final); k < 0: retrocede
+    const shift = (k) => {
+      if (!k || performance.now() < busyUntil) return false;
+      busyUntil = performance.now() + 750;
+      cards.forEach((c, i) => {
+        const sl = pos[i], to = ((sl - k) % n + n) % n, wraps = k > 0 ? sl < k : sl - k >= n;
+        pos[i] = to;
+        const look = to === 0 ? ON : OFF;
+        gsap.killTweensOf(c);
+        if (wraps) {
+          const dy = k > 0 ? -1 : 1;
+          gsap.timeline()
+            .to(c, { y: 26 * dy, opacity: 0, scale: .9, duration: .28, ease: "power2.in" })
+            .set(c, { x: slotX(to) - base[i], y: -26 * dy, zIndex: look.zIndex, boxShadow: look.boxShadow })
+            .to(c, { y: 0, opacity: look.opacity, scale: look.scale, duration: .5, ease: "power3.out" }, "+=.08");
+        } else {
+          gsap.to(c, { x: slotX(to) - base[i], y: 0, ...look, duration: .75, ease: "power3.inOut" });
+        }
+        if (to === 0) gsap.fromTo(logos[i], { rotation: 0 }, { rotation: 360, duration: .9, ease: "power3.inOut", delay: .15 });
+      });
+      sync();
+      return true;
+    };
+    // la barrita activa se llena en DELAY segundos; al reiniciar vuelve a cero
+    const runBar = (on) => { vSec.classList.remove("is-running"); if (on) { void vSec.offsetWidth; vSec.classList.add("is-running"); } };
+    const tick = () => {
+      clearTimeout(timer);
+      const go = !hover && inView;
+      runBar(go);
+      if (go) timer = setTimeout(() => { shift(1); tick(); }, DELAY * 1000);
+    };
+    const manual = (k) => { if (shift(k)) tick(); };
+
+    const ac = new AbortController(), on = { signal: ac.signal };
+    vSec.querySelectorAll(".cv-values__btn").forEach((b) => b.addEventListener("click", () => manual(+b.dataset.dir), on));
+    dots.forEach((d, i) => d.addEventListener("click", () => manual(pos[i]), on));
+    // click en una tarjeta de atrás = la trae adelante (si no se arrastró)
+    let downX = null, dragged = false;
+    rail.addEventListener("pointerdown", (e) => { downX = e.clientX; dragged = false; }, on);
+    rail.addEventListener("pointerup", (e) => {
+      if (downX === null) return;
+      const dx = e.clientX - downX; downX = null;
+      if (Math.abs(dx) > 40) { dragged = true; manual(dx < 0 ? 1 : -1); }
+    }, on);
+    cards.forEach((c, i) => c.addEventListener("click", () => { if (!dragged && pos[i] !== 0) manual(pos[i]); }, on));
+    rail.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); manual(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); manual(-1); }
+    }, on);
+    // con el mouse encima de la fila se pausa (la barrita vuelve a cero)
+    rail.addEventListener("pointerenter", () => { hover = true; tick(); }, on);
+    rail.addEventListener("pointerleave", () => { hover = false; downX = null; tick(); }, on);
+    window.addEventListener("resize", () => { measure(); layout(); }, on);
+
+    // arranca cuando la sección se ve; se detiene cuando sale de pantalla
+    const trig = ScrollTrigger.create({ trigger: vSec, start: "top 65%", end: "bottom 20%",
+      onToggle: (self) => { inView = self.isActive; if (inView && !started) { started = true; gsap.fromTo(logos[front()], { rotation: 0 }, { rotation: 360, duration: 1, ease: "power3.inOut" }); } tick(); } });
+
+    return () => { clearTimeout(timer); trig.kill(); ac.abort(); runBar(false);
+      vSec.classList.remove("is-auto"); gsap.set([...cards, ...logos], { clearProps: "all" }); };
+  });
+  mm.add("(max-width: 860px)", () => {
+    gsap.from(cards, { x: 80, opacity: 0, duration: .9, ease: "power3.out", stagger: .1, scrollTrigger: st(".cv-values") });
+  });
+
+  // Hover: la tarjeta se inclina hacia el cursor y el brillo la sigue
+  if (matchMedia("(hover: hover)").matches) cards.forEach((c) => {
+    const rx = gsap.quickTo(c, "rotationX", { duration: .5, ease: "power3.out" });
+    const ry = gsap.quickTo(c, "rotationY", { duration: .5, ease: "power3.out" });
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      rx((.5 - py) * 12); ry((px - .5) * 14);
+      c.style.setProperty("--mx", px * 100 + "%"); c.style.setProperty("--my", py * 100 + "%");
+    });
+    c.addEventListener("pointerleave", () => { rx(0); ry(0); });
+  });
+
+  // Las flores giran lentito con el scroll
+  document.querySelectorAll(".cv-flor").forEach((f) => {
+    const sec = f.closest("section, figure");
+    gsap.to(f, { rotate: "+=25", ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  /* ---------- Cortina: las franjas bajan una por una, como una cortina que se corre ---------- */
+  gsap.from(".cv-certs__title .cv-line > span", { yPercent: 110, duration: 1, ease: "power4.out", stagger: .12, scrollTrigger: st(".cv-certs", "top 75%") });
+  gsap.timeline({ scrollTrigger: st(".cv-curtain", "top 80%") })
+    .from(".cv-curt", { scaleY: 0, duration: 1.1, ease: "power4.inOut", stagger: .08, clearProps: "transform" })
+    .from(".cv-curt__tab", { y: -20, opacity: 0, duration: .6, ease: "power3.out", stagger: .06 }, "-=.6")
+    .from(".cv-curt.is-open .cv-curt__panel > *", { x: 30, opacity: 0, duration: .7, ease: "power3.out", stagger: .1 }, "-=.4");
+
+  // "Portafolio" sube al llegar al pie
+  // Hay una sección fijada en el medio: reordenar y recalcular los demás disparadores
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+});

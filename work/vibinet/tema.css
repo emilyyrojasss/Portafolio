@@ -1,0 +1,260 @@
+/* Tema oscuro con estructura "Auros" y la paleta oficial de Vibinet: navy #083048, teal #146F8B,
+   cian #C5FDFF, menta #ACFEC0, hielo #E9F4F6 (y blanco). Todo tono intermedio es una mezcla de esos
+   colores: las superficies van de navy hacia teal y los textos secundarios de hielo hacia navy.
+   Sin sombras: la profundidad la da el color de la superficie. Botón principal menta con texto navy;
+   el degradado oficial (teal → menta) se usa en acentos: barras de progreso, subrayados, líneas.
+   Se carga al final de todo. Tracking e interlineado: tipografia.css. */
+@import url('tipografia.css?v=2');
+:root {
+  --abyss: #083048; --deep: #083048; --kelp: #0D4963; --kelp2: #105974; --reef: #146F8B;
+  --mist: #E9F4F6; --plat: #FFFFFF; --silver: #B8C9D0; --slate: #6D8896; --lav: #ACFEC0;
+  --glow: #C5FDFF; --line: rgba(255,255,255,0.12); --line2: rgba(255,255,255,0.07);
+  --arrow-bg: rgba(20,111,139,0.5);
+  --aurora: linear-gradient(90deg, #146F8B 0%, #ACFEC0 100%); /* degradado oficial de la marca: teal → menta */
+  --biolum: linear-gradient(90deg, #146F8B 0%, #ACFEC0 100%);
+  /* Tipografía de la marca: Neue Montreal (títulos) y Corporative (texto). Son de licencia: si no están
+     instaladas o en la carpeta fonts/, se usa Inter. */
+  --font-titulos: 'Neue Montreal', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: 'Corporative', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* ---------- Lienzo y tipografía ---------- */
+html, body { background: var(--abyss) !important; color: var(--mist); }
+body, body * { font-family: var(--font) !important; }
+h1, h2, h3, h1 *, h2 *, h3 * { font-family: var(--font-titulos) !important; }
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: #146F8B; color: #fff; }
+
+/* Solo dos pesos: 500 para títulos y énfasis, 400 para texto */
+[style*="font-weight: 600"], [style*="font-weight: 700"], [style*="font-weight: 800"],
+[style*="font-weight:600"], [style*="font-weight:700"], [style*="font-weight:800"],
+b, strong, h1, h2, h3, h4, th, .btn, .chip, .av { font-weight: 500 !important; }
+
+h1, h2, h3 { color: var(--plat); font-weight: 500 !important; }
+p { color: inherit; }
+a { color: var(--glow); }
+
+/* Cifras grandes en menta (estadísticas) */
+[style*="font-size: 64px"][style*="line-height: 1"], .stat b, .stat strong, .stats .n { color: var(--lav) !important; }
+
+/* ---------- Sin sombras: la profundidad la da el color ---------- */
+*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: none; box-shadow: 0 0 0 3px rgba(197,253,255,0.35) !important;
+}
+
+/* ---------- Encabezado ---------- */
+header, .hd {
+  background: rgba(8,48,72,0.86) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line2) !important;
+}
+/* Menú de los portales: tiene hasta 7 opciones, así que va en minúsculas y en una sola línea
+   (las mayúsculas espaciadas son solo del landing, que tiene 4) */
+header nav a, .hd nav a {
+  font-size: 14px !important; white-space: nowrap; color: var(--silver) !important; font-weight: 500 !important;
+}
+header nav, .hd nav { gap: 22px !important; }
+/* En pantallas angostas el menú se queda solo con texto para que quepa */
+@media (max-width: 1400px) {
+  header nav a > svg, .hd nav a > svg { display: none !important; }
+  header nav, .hd nav { gap: 18px !important; }
+}
+/* La cápsula del usuario no va en mayúsculas ni se parte */
+header a.outline, header .pill-user, .hd .pill-user { text-transform: none !important; --tracking: initial !important; font-size: 14px !important; white-space: nowrap; }
+header a.outline *, header .pill-user * { white-space: nowrap; }
+header nav a:hover, .hd nav a:hover, header nav a[aria-current], .hd nav a[aria-current] { color: var(--plat) !important; }
+.hd nav a[aria-current]::after, header nav a[aria-current] > span[aria-hidden] { background: var(--biolum) !important; }
+
+/* ---------- Formas: 16 px tarjetas, 6 px controles ---------- */
+.card, .panel, .stat, .tbl, .dlg, .tile,
+[style*="border-radius: 18px"], [style*="border-radius: 20px"], [style*="border-radius: 22px"],
+[style*="border-radius: 24px"], [style*="border-radius: 26px"], [style*="border-radius: 28px"],
+[style*="border-radius: 30px"], [style*="border-radius: 32px"] { border-radius: 16px !important; }
+[style*="border-radius: 0 32px 32px 0"] { border-radius: 0 16px 16px 0 !important; }
+[style*="border-radius: 18px 18px 0 0"] { border-radius: 12px 12px 0 0 !important; }
+[style*="border-radius: 0 22px 22px 22px"] { border-radius: 0 16px 16px 16px !important; }
+
+button, .btn, .ico, .chip, .tag, .pill-user, .burger, .tabs, .views,
+a[style*="border-radius: 999px"], button[style*="border-radius: 999px"],
+a[style*="border-radius: 16px"][style*="height"], label[style*="border-radius: 999px"],
+span[style*="border-radius: 999px"][style*="padding"], div[style*="border-radius: 999px"][style*="padding"],
+nav[style*="border-radius: 999px"], [role="tablist"][style*="border-radius: 999px"] { border-radius: 6px !important; }
+input, select, textarea { border-radius: 6px !important; }
+
+/* ---------- Botón principal: menta sólido, texto navy en mayúsculas ----------
+   (support.js escribe los estilos en línea como rgb(), por eso cada color va en hex y en rgb) */
+.btn.mint, .mint,
+a[style*="background: #ACFEC0"], a[style*="background: rgb(172, 254, 192)"],
+button[style*="background: #ACFEC0"], button[style*="background: rgb(172, 254, 192)"],
+span[style*="background: #ACFEC0"][style*="height: 50px"], span[style*="background: rgb(172, 254, 192)"][style*="height: 50px"],
+span[style*="background: #ACFEC0"][style*="height: 46px"], span[style*="background: rgb(172, 254, 192)"][style*="height: 46px"] {
+  background: #ACFEC0 !important; color: #083048 !important; border-color: transparent !important;
+  text-transform: uppercase; --tracking: var(--tracking-mayus); font-size: 14px !important;
+}
+.btn.mint *, .mint *,
+a[style*="background: #ACFEC0"] *, a[style*="background: rgb(172, 254, 192)"] *,
+button[style*="background: #ACFEC0"] *, button[style*="background: rgb(172, 254, 192)"] * { color: #083048 !important; }
+.mint:hover, .btn.mint:hover { filter: brightness(1.04) saturate(1.1); }
+
+/* Cualquier otra superficie clara (chips, avisos, botones redondos) lleva texto oscuro */
+[style*="background: #ACFEC0"]:not(a):not(button), [style*="background: rgb(172, 254, 192)"]:not(a):not(button),
+[style*="background: #E9F4F6"], [style*="background: rgb(233, 244, 246)"], .chip.ok { color: #083048 !important; }
+[style*="background: #ACFEC0"]:not(a):not(button) *, [style*="background: rgb(172, 254, 192)"]:not(a):not(button) *,
+[style*="background: #E9F4F6"] *, [style*="background: rgb(233, 244, 246)"] * { color: #083048 !important; }
+
+/* Etiqueta de sección (eyebrow): mayúsculas espaciadas, sin fondo */
+.tag,
+span[style*="height: 24px"][style*="background: #ACFEC0"],
+span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"] {
+  background: transparent !important; color: var(--silver) !important; padding: 0 !important;
+  text-transform: uppercase; --tracking: var(--tracking-etiqueta) !important; font-size: 12px !important;
+}
+.tag *,
+span[style*="height: 24px"][style*="background: #ACFEC0"] *,
+span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"] * { color: var(--glow) !important; }
+
+/* Botones oscuros y secundarios */
+.btn.navy { background: var(--kelp2) !important; color: #fff !important; border: 1px solid var(--line) !important; }
+.btn.navy:hover { background: var(--reef) !important; }
+/* Botón secundario de línea (como en el inicio) */
+.navyb, .btn.outline, a.outline { background: transparent !important; color: #fff !important; border: 1px solid rgba(233,244,246,0.25) !important; }
+.navyb:hover, .btn.outline:hover, a.outline:hover { background: rgba(255,255,255,0.05) !important; }
+.btn.outline { background: transparent; color: var(--plat); border-color: rgba(233,244,246,0.3); }
+.btn.danger { background: #B42318; border-color: #B42318; }
+.btn, a.navyb, a.outline, a.mint { text-transform: uppercase; --tracking: var(--tracking-mayus); font-size: 14px !important; }
+
+/* Botón cuadrado con flecha ↗ */
+.ico { background: var(--arrow-bg); color: #fff; }
+.ico:hover { background: var(--reef); }
+.ico.red { background: rgba(255,138,128,0.12); }
+
+/* ---------- Chips ---------- */
+.chip { background: var(--kelp2); color: var(--mist); text-transform: uppercase; --tracking: var(--tracking-mayus); font-size: 12px; }
+.chip.ok { background: rgba(172,254,192,0.14) !important; color: #ACFEC0 !important; }
+.chip.info { background: var(--reef); color: var(--mist); }
+
+/* ---------- Tarjetas y tablas ---------- */
+.card, .panel, .tbl, .dlg { background: var(--kelp) !important; border: none !important; }
+.stat { background: var(--kelp) !important; border: none !important; }
+.stat.dark { background: var(--deep) !important; }
+.tbl th {
+  background: var(--deep) !important; color: var(--silver) !important; text-transform: uppercase;
+  --tracking: var(--tracking-mayus); font-size: 12px !important;
+}
+.tbl tbody tr:hover, .row:hover { background: var(--kelp2) !important; }
+.tile:hover, .card-h:hover, .lift:hover { transform: translateY(-3px); }
+.av { background: var(--reef) !important; color: var(--lav) !important; }
+
+/* ---------- Campos ---------- */
+input, select, textarea { background-color: var(--deep); color: var(--mist) !important; }
+input[type=text], input[type=search], input[type=email], input[type=password], input[type=tel],
+input[type=number], input[type=date], input[type=time], select, textarea { border-color: var(--line) !important; }
+/* Campos sin borde dentro de un contenedor (buscadores) heredan el fondo */
+input[style*="border: none"], input[style*="border: 0"], input[style*="border: medium"] { background-color: transparent !important; }
+input::placeholder, textarea::placeholder { color: #8BA2AD !important; }
+option { background: var(--abyss); color: var(--mist); }
+.check input, input[type=checkbox], input[type=radio] { accent-color: #146F8B; }
+.switch input:checked + span { background: #146F8B !important; }
+
+/* ---------- Modales ---------- */
+.ov { background: rgba(8,48,72,0.8) !important; backdrop-filter: blur(6px); }
+
+/* ---------- Pie: pozo profundo ---------- */
+footer, .ft-pub, .ft-portal { background: var(--deep) !important; border-top: 1px solid var(--line2) !important; color: var(--silver); }
+
+/* ---------- Orbe de partículas (Main) ---------- */
+.orbe { position: absolute; pointer-events: none; }
+.orbe canvas { width: 100%; height: 100%; display: block; }
+
+/* Las bandas de sección nunca usan el teal: bajan a la superficie profunda */
+section[style*="background: #146F8B"], section[style*="background: rgb(20, 111, 139)"] { background: var(--deep) !important; }
+
+/* Círculo oscuro con flecha dentro de cualquier superficie clara: la flecha va en blanco */
+[style*="background: rgb(172, 254, 192)"] [style*="background: rgb(8, 48, 72)"],
+[style*="background: rgb(172, 254, 192)"] [style*="background: rgb(8, 48, 72)"] *,
+[style*="background: #ACFEC0"] [style*="background: #083048"],
+[style*="background: #ACFEC0"] [style*="background: #083048"] * { color: #fff !important; }
+[style*="background: rgb(172, 254, 192)"] [style*="background: rgb(8, 48, 72)"],
+[style*="background: #ACFEC0"] [style*="background: #083048"] { background: #083048 !important; }
+
+/* =====================================================================
+   Movimiento (animaciones.js agrega las clases; con "reducir movimiento" no hay nada de esto)
+   ===================================================================== */
+:root { --ease: cubic-bezier(.2, .7, .1, 1); }
+
+/* Entrada al hacer scroll */
+
+/* Luz que sigue al cursor */
+.luz-rel { position: relative; }
+.luz::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(197,253,255,0.10), transparent 45%);
+  opacity: 0; transition: opacity .35s;
+}
+.luz:hover::after { opacity: 1; }
+
+
+/* Botón magnético con brillo que cruza */
+.iman { transform: translate(var(--ix, 0px), var(--iy, 0px)); transition: transform .35s var(--ease), filter .2s !important; position: relative; overflow: hidden; }
+.iman::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent); transform: skewX(-18deg);
+}
+.iman:hover::before { animation: brillo .9s var(--ease); }
+@keyframes brillo { to { left: 130%; } }
+/* Las flechas de los botones laten al pasar el mouse: está en botones.css (los demás íconos no se mueven) */
+
+/* Encabezado: más compacto y con línea de luz al bajar */
+header, .hd { transition: background-color .3s, border-color .3s; }
+.scroll-on header, .scroll-on .hd { background: rgba(8,48,72,0.92) !important; border-bottom-color: rgba(197,253,255,0.14) !important; }
+
+/* Hero: pulso que recorre la línea de electrocardiograma */
+.ecg-pulso { stroke-dasharray: 90 1900; stroke-dashoffset: 90; filter: drop-shadow(0 0 6px #ACFEC0); animation: pulso 5.5s linear infinite; }
+@keyframes pulso { from { stroke-dashoffset: 90; } to { stroke-dashoffset: -1900; } }
+
+/* Orbe con parallax suave */
+.orbe-px canvas { transform: translate(var(--ox, 0px), var(--oy, 0px)); transition: transform 1.2s var(--ease); }
+
+/* Franja de especialidades en movimiento continuo */
+.franja-pista { flex-shrink: 0; animation: franja 48s linear infinite; }
+.franja:hover .franja-pista { animation-play-state: paused; }
+@keyframes franja { to { transform: translateX(-50%); } }
+.anim-off .franja-pista { animation: none; }
+
+/* Aparición del menú de usuario, modales y avisos */
+.menu-user.open, .dlg, .toast { animation: aparecer .35s var(--ease); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+
+/* =====================================================================
+   Detalles del estilo del sitio público aplicados a todas las pantallas
+   ===================================================================== */
+.lift, .tile, .card-h { transition: transform .45s var(--ease), border-color .3s, background-color .3s !important; }
+.lift:hover, .tile:hover, .card-h:hover { transform: translateY(-4px); }
+
+/* Las flechas dentro de botones van en un cuadro (ya no giran: laten, ver botones.css) */
+a span[style*="border-radius: 999px"]:has(> svg):not(:only-child),
+button span[style*="border-radius: 999px"]:has(> svg):not(:only-child) { border-radius: 4px !important; }
+
+/* Etiqueta de sección con punto menta, sin ícono */
+.tag::before,
+span[style*="height: 24px"][style*="background: #ACFEC0"]::before,
+span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"]::before {
+  content: ''; width: 6px; height: 6px; border-radius: 99px; background: #ACFEC0; flex-shrink: 0;
+}
+.tag svg, span[style*="height: 24px"][style*="background: #ACFEC0"] svg,
+span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"] svg { display: none !important; }
+.tag, span[style*="height: 24px"][style*="background: #ACFEC0"],
+span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"] { gap: 10px !important; --tracking: var(--tracking-etiqueta) !important; }
+
+/* Menú: subrayado menta que entra al pasar el mouse */
+header nav a, .hd nav a { position: relative; }
+header nav a::after, .hd nav a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: #ACFEC0;
+  transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease);
+}
+header nav a:hover::after, .hd nav a:hover::after, header nav a[aria-current]::after, .hd nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+header nav a[aria-current] > span[aria-hidden] { display: none !important; }
+.hd nav a[aria-current]::after { background: #ACFEC0 !important; }
+

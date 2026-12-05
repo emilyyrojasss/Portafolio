@@ -1,0 +1,174 @@
+/* Sin mayúsculas y jerarquía de etiquetas en toda la web: va primero, porque @import tiene que ir al inicio */
+@import url('textos.css?v=3');
+/* Diagramación en celular (20 oct 2026): también aquí, porque este archivo se carga al final de todas las pantallas */
+@import url('movil.css?v=1');
+
+/* Estándar de botones de Vibinet: el mismo en el sitio público, el acceso, los portales y la administración.
+   Se carga al final de todo (después de sitio.css, acceso.css, tema.css y los <style> de cada pantalla), así que
+   corrige lo que cada pantalla trae escrito en línea. Lo cargan: prototipo.js (pantallas .dc.html de los portales),
+   kit.js (pantallas .html) y un <link> al final del <head> en las páginas que usan sitio.css.
+   En modo claro, tema-claro.js traduce estos colores solo (el rojo se queda rojo; el principal pasa a petróleo).
+
+   Tipos de botón y qué hacen al pasar el mouse:
+   0. Texto: en tipo oración, como el sitio público (guía de Apple, 19 oct). Sin mayúsculas espaciadas ni brillo.
+   1. Principal (menta; en modo claro, petróleo): se aclara un paso. Hay uno solo: los .primary
+      y .btn.navy de los portales y del kit también se pintan así.
+   2. Secundario (con relleno: blanco en el sitio, superficie en los portales): la superficie sube un paso.
+   3. Rojo. Todo lo que cancela o borra va en rojo:
+      - .cancelar  "Cancelar", Eliminar, Quitar, Suspender, Rechazar. Relleno rojo suave y texto rojo.
+      - .peligro   El "Sí" de una confirmación que no se puede deshacer ("Sí, eliminar", "Sí, cancelar").
+                   Rojo sólido con texto blanco. En esos diálogos el botón para salir dice "Volver".
+   4. Ícono (cuadro de 6 px): sube un paso; el de eliminar va en rojo.
+   5. Pestañas, vistas y opciones (días, horarios, modalidad, forma de pago): la que no está elegida se ilumina.
+   7. Enlaces de texto: pasan a menta (petróleo en modo claro). El logo se atenúa apenas.
+   6. Flechas: nunca giran ni suben. Al pasar el mouse por su botón o tarjeta laten dos veces hacia donde
+      apuntan, como el pulso del logo, y vuelven a su lugar. Las de "volver" laten hacia atrás.
+
+   Algunas reglas llevan :not(#_) para pesar más que los :hover de cada pantalla y que las reglas del modo claro. */
+
+:root { --flecha-latido: .8s; }
+
+/* ---------- 6. Flechas que laten ---------- */
+/* Se reconocen por su trazo: → del sitio, del kit y de los portales, › siguiente; ← y ‹ para volver */
+svg:is(:has(> path[d^="M19 12H5"]), :has(> path[d^="m15 18-6-6"])) { --flecha-dir: -1; }
+
+:is(a, button, [role="button"], .row, .tile, .card-h, .lift, .slot):hover svg:is(
+  :has(> path[d^="M5 12h14M13 6"]), :has(> path[d^="M5 12h14M12 5l"]), :has(> path[d^="M5 12h14m-6-6"]),
+  :has(> path[d="m12 5 7 7-7 7"]), :has(> path[d^="m9 18 6-6"]),
+  :has(> path[d^="M19 12H5"]), :has(> path[d^="m15 18-6-6"])
+) { animation: flecha-latido var(--flecha-latido) both; }
+
+@keyframes flecha-latido {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  16%  { transform: translateX(calc(var(--flecha-dir, 1) * 5px)); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  30%  { transform: translateX(calc(var(--flecha-dir, 1) * 1.5px)); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  46%  { transform: translateX(calc(var(--flecha-dir, 1) * 5px)); animation-timing-function: cubic-bezier(.2, .7, .1, 1); }
+  100% { transform: translateX(0); }
+}
+
+/* ---------- 0. Texto de los botones: tipo oración en toda la web ---------- */
+/* tema.css y sitio.css los ponían en mayúsculas espaciadas. Ahora van como el sitio público: tipo oración, con el
+   tracking del texto. En los portales, 14 px; el sitio público conserva su tamaño (sitio.css, "estilo Apple"). */
+:is(.btn, .boton, a.mint, button.mint, a.outline, button.outline, a.navyb, .primary, .dbtn, .cancelar, .peligro):not(#_) {
+  text-transform: none !important; --tracking: initial;
+}
+:is(.btn:not(.btn-mint, .btn-line, .btn-borde), a.mint, button.mint, a.outline, button.outline, a.navyb, .primary, .dbtn):not(:is(header, .hd) *):not(#_) {
+  font-size: 14px !important;
+}
+
+/* ---------- 1. Principal ---------- */
+.btn-mint:hover, :is(a, button).mint:hover, .btn.mint:hover, .dbtn:not([style*="transparent"]):hover {
+  background: #C2FECF !important; border-color: #C2FECF !important; filter: none !important;
+}
+/* Un solo principal en toda la web: los .primary navy o petróleo de los portales (Guardar, Crear cita, Confirmar…)
+   y los .btn.navy del kit (Crear, Guardar cambios) se ven y se comportan como el menta */
+:is(a, button).primary:not(.peligro):not(#_), .btn.navy:not(#_) {
+  background: #ACFEC0 !important; color: #083048 !important; border: 1px solid #ACFEC0 !important;
+}
+:is(a, button).primary:not(.peligro):not(#_) *, .btn.navy:not(#_) * { color: inherit !important; }
+:is(a, button).primary:not(.peligro):not(#_):hover, .btn.navy:not(#_):hover {
+  background: #C2FECF !important; border-color: #C2FECF !important; color: #083048 !important;
+}
+/* En modo claro, petróleo con texto blanco, igual que tema-claro.js hace con el menta */
+:root[data-tema="claro"] :is(a, button).primary:not(.peligro):not(:where(.cita, .unete) *):not(#_),
+:root[data-tema="claro"] .btn.navy:not(#_) { background: #146F8B !important; color: #FFFFFF !important; border-color: #146F8B !important; }
+:root[data-tema="claro"] :is(a, button).primary:not(.peligro):not(:where(.cita, .unete) *):not(#_):hover,
+:root[data-tema="claro"] .btn.navy:not(#_):hover { background: #065870 !important; border-color: #065870 !important; } /* el blanco viene del reposo: escrito aquí, el modo claro lo pasaría a navy */
+
+/* Sin brillo que cruza (el sitio público ya lo quitó): el hover es el cambio de color y la flecha */
+.iman::before, .btn-mint::after { display: none !important; }
+.iman { transform: none !important; } /* el botón tampoco se mueve hacia el mouse */
+
+/* ---------- 3. Rojo ---------- */
+/* Relleno rojo oscuro (sobre navy y sobre las tarjetas se lee rojo, no gris) */
+:is(a, button, .btn).cancelar:not(#_) {
+  background: rgba(180,35,24,0.28) !important; color: #FFB3AB !important; border: 1px solid rgba(255,138,128,0.5) !important;
+}
+:is(a, button, .btn).cancelar:not(#_) * { color: inherit !important; }
+:is(a, button, .btn).cancelar:not(#_):hover {
+  background: rgba(180,35,24,0.5) !important; color: #FFD3CE !important; border-color: rgba(255,138,128,0.85) !important;
+}
+/* Íconos sueltos de eliminar (sin cuadro): solo el ícono en rojo; al pasar, el relleno */
+:is(a, button).ghost.cancelar:not(#_) { background: transparent !important; border-color: transparent !important; color: #FF8A80 !important; }
+:is(a, button).ghost.cancelar:not(#_):hover { background: rgba(180,35,24,0.32) !important; border-color: transparent !important; color: #FFB3AB !important; }
+
+:is(a, button, .btn).peligro:not(#_), .btn.danger:not(#_) {
+  background: #B42318 !important; color: #FFFFFF !important; border: 1px solid #B42318 !important; background-image: none !important;
+}
+/* Los hijos heredan el blanco (escrito como color, el modo claro lo pasaría a navy) */
+:is(a, button, .btn).peligro:not(#_) *, .btn.danger:not(#_) * { color: inherit !important; }
+:is(a, button, .btn).peligro:not(#_):hover, .btn.danger:not(#_):hover {
+  background: #D92D20 !important; color: #FFFFFF !important; border-color: #D92D20 !important;
+}
+
+/* ---------- 4. Íconos ---------- */
+.ico.red:not(#_) { background: rgba(180,35,24,0.28); color: #FFB3AB; }
+.ico.red:not(#_):hover { background: rgba(180,35,24,0.5); color: #FFD3CE; }
+
+/* ---------- Rojo en modo claro (portales): tinte rojo suave con texto rojo #B42318 ---------- */
+:root[data-tema="claro"] :is(a, button, .btn).cancelar:not(#_) {
+  background: rgba(180,35,24,0.07) !important; color: #B42318 !important; border-color: rgba(180,35,24,0.4) !important;
+}
+:root[data-tema="claro"] :is(a, button, .btn).cancelar:not(#_):hover {
+  background: rgba(180,35,24,0.14) !important; color: #912018 !important; border-color: rgba(180,35,24,0.7) !important;
+}
+/* Ícono de eliminar en modo claro: rojo sólido con ícono blanco, como los demás botones de ícono (petróleo sólido, en
+   tema-claro.js). La usuaria pidió el 19 oct que se vean intensos, no translúcidos. Al pasar, navy. */
+:root[data-tema="claro"] .ico.red:not(#_) { background: #B42318 !important; color: #FFFFFF !important; border-color: #B42318 !important; }
+:root[data-tema="claro"] .ico.red:not(#_):hover { background: #083048 !important; color: #FFFFFF !important; border-color: #083048 !important; }
+:root[data-tema="claro"] :is(a, button).ghost.cancelar:not(#_) { background: transparent !important; border-color: transparent !important; }
+:root[data-tema="claro"] :is(a, button).ghost.cancelar:not(#_):hover { background: rgba(180,35,24,0.1) !important; border-color: transparent !important; }
+
+/* ---------- 2. Secundario ---------- */
+/* En modo claro el :hover de cada pantalla (#105974) se traduce a blanco y no cambiaba nada: un velo navy */
+:root[data-tema="claro"] :is(a, button):is(.outline, .navyb, .gdark, .btn-line):not(.cancelar):hover,
+:root[data-tema="claro"] .mapa-lim:hover {
+  background-image: linear-gradient(rgba(8,48,72,0.07), rgba(8,48,72,0.07)) !important;
+}
+
+/* ---------- 5. Pestañas, vistas y opciones ---------- */
+/* Botones sin clase de los portales (pestañas, días, horarios, modalidad, forma de pago) y del kit (pestañas, vistas):
+   un velo claro encima de su color, sin importar cuál sea. En modo claro el velo es navy. */
+div[role="button"]:hover,
+button:not([class]):not([id]):not(:disabled):not([aria-pressed="true"]):not([style*="background: #ACFEC0"]):not([style*="background: rgb(172, 254, 192)"]):hover,
+.tabs a:not([aria-current]):hover, .views button:not([aria-pressed="true"]):hover,
+.dseg span:not(.on):hover, .dbtn[style*="transparent"]:hover,
+.btn:not(:is(.mint, .navy, .outline, .ghost, .danger, .cancelar, .peligro, .btn-mint, .btn-line, .btn-borde)):not(:disabled):hover {
+  background-image: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)) !important; color: #FFFFFF !important;
+}
+.dseg span, .dcmp { cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+.dcmp:hover { color: #FFFFFF !important; border-color: rgba(255,255,255,0.35) !important; }
+/* Las preguntas frecuentes y los enlaces de texto no llevan velo: se encienden su recuadro o su texto */
+.acc button:hover, .legal button:hover { background-image: none !important; }
+.acc button .q { transition: color .3s; }
+.acc button:hover .mas { border-color: rgba(172,254,192,0.6); color: #ACFEC0; background: rgba(172,254,192,0.06); }
+.acc.abierta button:hover .mas { background: #C2FECF; border-color: #C2FECF; color: #083048; }
+.legal button:hover { color: #FFFFFF !important; }
+
+/* En celular, si dos botones no caben lado a lado (Cancelar + Guardar disponibilidad), el segundo baja de renglón
+   en vez de apretarse: el texto nunca se sale del botón. Los botones de ícono (el "+" de Mi información, de 32 a 44 px)
+   se quedan de su tamaño al lado de su título */
+@media (max-width: 600px) {
+  :has(> :is(a, button):is(.primary, .btn.navy, .cancelar, .peligro):not(.ghost, [style*="width: 32px"], [style*="width: 36px"], [style*="width: 40px"], [style*="width: 44px"])) { flex-wrap: wrap; }
+  :is(a, button):is(.primary, .btn.navy, .cancelar, .peligro):not(.ghost, [style*="width: 32px"], [style*="width: 36px"], [style*="width: 40px"], [style*="width: 44px"]) { flex: 1 1 auto; min-width: fit-content; }
+}
+
+/* ---------- 7. Enlaces y logos ---------- */
+/* Enlaces de texto (Ver todos, ¿Olvidaste tu contraseña?, Términos, pies de página): pasan a menta, como en el sitio.
+   En modo claro el menta de texto se vuelve petróleo. El menú del encabezado conserva su subrayado. */
+a:not([class]):not([aria-current]):not([style*="height"]):not(:is(header nav, .hd nav) a) { transition: color .25s; }
+a:not([class]):not([aria-current]):not([style*="height"]):not(:is(header nav, .hd nav) a):hover,
+a.login:hover { color: #ACFEC0 !important; }
+a:not([class]):not([aria-current]):not([style*="height"]):not(:is(header nav, .hd nav, footer, .pie, .ft-pub) a):hover,
+.enlace:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+/* Enlaces con forma de pestaña (submenú de Configuración): como las pestañas */
+a:not([class]):not([aria-current])[style*="height"]:hover {
+  background-image: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)) !important; color: #FFFFFF !important;
+}
+/* Logo: se atenúa apenas */
+a.logo, a[aria-label^="Vibinet"] { transition: opacity .25s; }
+a.logo:hover, a[aria-label^="Vibinet"]:hover { opacity: .78; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button, [role="button"], .row, .tile, .card-h, .lift, .slot):hover svg { animation: none !important; }
+}

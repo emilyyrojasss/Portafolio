@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Suscripciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+var HIST = {
+  'Dra. Valeria Mora Quesada': [['Profesional NI', '28 sept 2026', '28 oct 2026', 'Activa'], ['Profesional NI', '28 ago 2026', '28 sept 2026', 'Vencida'], ['Prueba', '02 jul 2026', '17 jul 2026', 'Vencida']],
+  'Lic. Andrés Vargas Rojas': [['Profesional CR', '30 sept 2026', '30 oct 2026', 'Activa'], ['Básico CR', '05 ago 2026', '04 sept 2026', 'Vencida']]
+};
+var PLANES = ['Básico CR', 'Profesional CR', 'Anual CR', 'Básico NI', 'Profesional NI'];
+Kit.crud({
+  title: 'Suscripciones', active: 'suscripciones',
+  subtitle: function (r) { return r.filter(function (x) { return x.estado === 'Activa'; }).length + ' suscripciones activas · ' + r.filter(function (x) { return x.estado === 'Por vencer'; }).length + ' por vencer esta semana.'; },
+  search: 'Buscar por nombre o correo…', noun: 'suscripción', fem: true, canEdit: false, canDelete: false,
+  filter: { key: 'estado', label: 'Estado', all: 'Todos los estados' },
+  columns: [
+    { key: 'nombre', label: 'Nombre', type: 'who', sub: 'correo' }, { key: 'rol', label: 'Rol', type: 'chip' }, { key: 'plan', label: 'Plan actual', type: 'strong' },
+    { key: 'estado', label: 'Estado', type: 'status' }, { key: 'vence', label: 'Vence' }
+  ],
+  actions: [
+    { id: 'hist', label: 'Ver historial', icon: 'history', run: function (r, i, api) {
+      var h = HIST[r.nombre] || (r.plan ? [[r.plan, '—', r.vence, r.estado]] : []);
+      api.modal({ title: 'Historial de suscripciones', body: '<p style="font-size:14px;color:var(--mut)">' + api.esc(r.nombre) + '</p>' +
+        (h.length ? '<div class="card tbl"><table><thead><tr><th>Plan</th><th>Inicio</th><th>Vence</th><th>Estado</th></tr></thead><tbody>' + h.map(function (x) {
+          return '<tr><td class="b first" data-l="Plan">' + x[0] + '</td><td data-l="Inicio">' + x[1] + '</td><td data-l="Vence">' + x[2] + '</td><td data-l="Estado">' + Kit.cell({ type: 'status', key: 's' }, { s: x[3] }) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+          : '<div class="empty"><b>Sin registros.</b></div>'), foot: [{ label: 'Cerrar', cls: 'navy' }] });
+    } },
+    { id: 'plan', label: 'Cambiar o renovar plan', icon: 'repeat', run: function (r, i, api) {
+      if (!r.pais) {
+        api.modal({ title: 'Cambiar o renovar plan', size: 'sm', body: '<p>Esta cuenta no tiene un país registrado en su perfil, así que no se le puede asignar un plan (los planes son específicos por país).</p>', foot: [{ label: 'Entendido', cls: 'navy' }] });
+        return;
+      }
+      var ops = PLANES.filter(function (p) { return p.slice(-2) === r.pais; });
+      api.modal({ title: 'Cambiar o renovar plan', size: 'sm',
+        body: (r.estado === 'Suspendida' ? '<p style="padding:12px 14px;border-radius:14px;background:var(--amber-bg);color:var(--amber);font-size:14px">Si la cuenta está Suspendida, seguirá Suspendida aunque se actualice la suscripción.</p>' : '') +
+          api.field({ key: 'plan', label: 'Plan', type: 'select', options: ops, value: r.plan }) + api.field({ key: 'desde', label: 'Inicia', type: 'date', value: '2026-10-06' }),
+        foot: [{ label: 'Cancelar' }, { label: 'Guardar plan', cls: 'navy', onClick: function (ov) {
+          var d = api.read(ov); api.update(i, { plan: d.plan, estado: r.estado === 'Suspendida' ? 'Suspendida' : 'Activa', vence: '05 nov 2026' }); api.toast('Plan actualizado'); } }] });
+    } },
+    { id: 'cancel', label: 'Cancelar suscripción', icon: 'ban', cls: 'red', when: function (r) { return r.estado === 'Activa' || r.estado === 'Por vencer'; }, run: function (r, i, api) {
+      api.confirm({ title: '¿Cancelar esta suscripción?', body: '<b>' + api.esc(r.nombre) + '</b> mantendrá el plan hasta el ' + api.esc(r.vence) + ' y luego su perfil dejará de mostrarse.', ok: 'Sí, cancelar',
+        onOk: function () { api.update(i, { estado: 'Cancelada' }); api.toast('Suscripción cancelada'); } });
+    } }
+  ],
+  rows: [
+    { nombre: 'Dra. Valeria Mora Quesada', correo: 'valeria.mora@vibinet.com', rol: 'Profesional', plan: 'Profesional NI', estado: 'Activa', vence: '28 oct 2026', pais: 'NI' },
+    { nombre: 'Lic. Andrés Vargas Rojas', correo: 'andres.vargas@vibinet.com', rol: 'Profesional', plan: 'Profesional CR', estado: 'Activa', vence: '30 oct 2026', pais: 'CR' },
+    { nombre: 'Dra. Lucía Herrera Solís', correo: 'lucia.herrera@vibinet.com', rol: 'Profesional', plan: 'Básico NI', estado: 'Por vencer', vence: '08 oct 2026', pais: 'NI' },
+    { nombre: 'Lic. Gabriela Núñez', correo: 'gabriela.nunez@correo.com', rol: 'Profesional', plan: 'Básico NI', estado: 'Suspendida', vence: '10 sept 2026', pais: 'NI' },
+    { nombre: 'Dr. Ricardo Pineda', correo: 'ricardo.pineda@correo.com', rol: 'Profesional', plan: '', estado: 'Pendiente', vence: '—', pais: '' }
+  ]
+});
+</script>
+</body>
+</html>

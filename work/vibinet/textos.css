@@ -1,0 +1,53 @@
+/* Sin mayúsculas en toda la web (20 oct 2026). Ningún título, etiqueta, botón ni encabezado va en mayúsculas ni con
+   letras separadas: todo en tipo oración, y la jerarquía se hace con tamaño, peso y color.
+   Lo importa botones.css, que se carga al final de todas las pantallas, así que corrige lo que traen sitio.css,
+   tema.css, kit.css, acceso.css y los estilos en línea. Las siglas escritas así (PDF, IBAN, SINPE) se quedan.
+
+   Escala de las etiquetas que antes eran mayúsculas de 12 px:
+   - Título de tarjeta o bloque ("Antes de tu cita", "Resumen", "Tipos de cita"): 16 px, 500, color del texto principal.
+   - Etiqueta de sección ("Lunes 28 de septiembre", "Legal", "Portal de paciente"): 16 px, 500, menta (petróleo en claro), sin punto.
+   - Rótulo de una cifra o de un dato ("Profesionales activos", "Contenido"): 14 px, 500, gris.
+   - Encabezado de tabla: 13 px, 500, gris.
+   - Estado (chip "Activa", "Pendiente"): 13 px, 500.
+   - Fechas chicas de calendario ("Mié", "sept"): igual que antes, solo en tipo oración. */
+
+*, *::before, *::after { text-transform: none !important; }
+/* Las variables de mayúsculas quedan con el tracking del texto (las usaban botones, chips, tablas y etiquetas) */
+*, *::before, *::after { --tracking-mayus: var(--tracking-texto) !important; --tracking-etiqueta: var(--tracking-texto) !important; }
+
+/* Títulos de tarjeta escritos en línea en los portales (span o div en mayúsculas y peso 700 en su style; las fechas
+   chicas, como "Lun", no llevan ese peso y se quedan como están) */
+:is(span, div)[style*="text-transform: uppercase"][style*="font-weight: 700"]:not(:has(> span ~ span)):not(#_) {
+  font-size: 16px !important; font-weight: 500 !important; color: #FFFFFF !important;
+}
+
+/* Encabezados de tabla, de listas con forma de tabla y la fila de títulos de los conceptos de una factura */
+:is(th, .fr-hd):not(#_),
+:is(span, div)[style*="text-transform: uppercase"]:has(> span ~ span):not(#_),
+.fr-c:not(#_)::before, .tbl td:not(#_)::before { font-size: 13px !important; font-weight: 500 !important; }
+
+/* Estados */
+:is(.chip, .nueva):not(#_) { font-size: 13px !important; font-weight: 500 !important; }
+.nueva:not(#_) { font-size: 12px !important; }
+
+/* Rótulos de una cifra o un dato */
+:is(.stat .lb, .tc-lb, .sg-g > b, .ent .dt small):not(#_) { font-size: 14px !important; font-weight: 500 !important; }
+.ent .dt small:not(#_) { font-size: 13px !important; }
+
+/* Etiquetas de sección: como en el sitio público, texto simple en menta, sin el punto */
+:is(.eyebrow, .tag, span[style*="height: 24px"][style*="background: #ACFEC0"], span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"]):not(#_) {
+  font-size: 16px !important; font-weight: 500 !important; color: #ACFEC0 !important; gap: 0 !important;
+}
+:is(.eyebrow, .tag, span[style*="height: 24px"][style*="background: #ACFEC0"], span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"]) * { color: inherit !important; }
+:is(.eyebrow, .tag, span[style*="height: 24px"][style*="background: #ACFEC0"], span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"])::before { display: none !important; }
+/* En el acceso, la etiqueta del portal (abajo, sobre la foto) y la del panel */
+:is(.etiqueta, .cab .portal):not(#_) { font-size: 14px !important; font-weight: 500 !important; }
+.etiqueta::before { display: none !important; }
+
+/* Inicio del paciente: el tipo de cita sobre la tarjeta de próxima cita es su título */
+.cita .tipo:not(#_) { font-size: 16px !important; font-weight: 500 !important; }
+
+/* Modo claro: tema-claro.js no traduce las hojas que llegan por @import (como esta), así que sus colores van escritos:
+   títulos en navy, etiquetas de sección en petróleo */
+:root[data-tema="claro"] :is(span, div)[style*="text-transform: uppercase"][style*="font-weight: 700"]:not(:has(> span ~ span)):not(#_) { color: #083048 !important; }
+:root[data-tema="claro"] :is(.eyebrow, .tag, span[style*="height: 24px"][style*="background: #ACFEC0"], span[style*="height: 24px"][style*="background: rgb(172, 254, 192)"]):not(#_) { color: #146F8B !important; }

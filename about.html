@@ -3,190 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Acerca de mí — Así pienso, Emily Rojas Solórzano</title>
-<meta name="description" content="Emily Rojas Solórzano (Mimi), diseñadora UX/UI y estudiante de Diseño Publicitario en Costa Rica. Del Pilot y el papel de colores a Figma.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,500&family=Inter+Tight:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=Shrikhand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261027">
+<title>Sobre mí — Emily Rojas</title>
+<meta name="description" content="Soy Emily, aunque muchos me conocen como Emi o Mimi. Diseñadora publicitaria de carrera, curiosa por naturaleza.">
+<meta name="theme-color" content="#C20158">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sobre mí — Emily Rojas">
+<meta property="og:description" content="Soy Emily, aunque muchos me conocen como Emi o Mimi. Diseñadora publicitaria de carrera, curiosa por naturaleza.">
+<link rel="icon" href="assets/img/brand/isotipo-e.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://use.typekit.net/lbt4amb.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261204cmp3">
 </head>
-<body>
+<body class="page-about cv">
 
-<header class="site-header">
-  <a href="index.html" class="logo" aria-label="Emily Rojas S."><svg viewBox="0 0 283.46 283.46" aria-hidden="true"><path d="M110.64,125.06l-9.43-3.48c-45.6-22.75-40.53-82.48,8.46-98.26,20.86-6.72,56.74-5.03,73.32,11,2.62,2.53,2.39,5.07,2.73,8.52,1.24,12.48,2.24,26.76,3.05,39.2.07,1.07.2,2.72.24,3.53.25,4.52-4.36,4.74-4.98.3-.3-2.13-.69-6.42-1.13-8.9-4.27-24.02-16.74-50.27-44.43-51.93-56.91-3.4-52.13,97.39-5.19,99.12,4.91.18,9.55.48,11.86.61,3.94.22,3.8,4.61-.03,4.55-5.06-.08-12.42-.06-19.41,0-58.48.54-57.34,87.36-14.23,111.49,33.96,19.01,86.61.78,93.01-40,1.46-9.26.93-26.52-5.83-33.81-3.39-3.66-7.44-1.98-11.66-1-18.45,4.29-48.11,14.23-41.45,37.28.63,2.18,1.48,8-1.34,8.09-3.31.1-4.08-6.32-4.54-8.79-4.92-26.54,4.18-42.95,28.22-53.86,15.4-6.99,36.05-10.24,46.36-24.77,7.74-10.92,7.44-25.56,5.88-38.17-.38-4.19,3.96-4.38,4.76-.95.95,4.06,4.07,16.71,4.57,21.27,2.13,19.67-.84,37.68-17.5,49.91-1.76,1.29-5.53,3.15-6.79,4.45-2.39,2.46.72,6.85,1.67,9.6,10.06,29.09-1.12,58.53-27.71,73.48-23.43,13.18-58.56,13.04-82.97,2.54-29.54-12.7-48.27-41.88-41.29-74.53,5.6-26.21,30.18-43.29,55.78-46.51Z"/></svg></a>
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="index.html" aria-label="Emily Rojas, volver al inicio"><i data-iso class="iso"></i></a>
+    <nav class="nav__links label" aria-label="Principal">
+      <a class="hide-m" href="index.html">Inicio</a>
+      <a class="hide-m" href="services.html">Proyectos</a>
+      <a class="hide-m" href="about.html" aria-current="page">Sobre mí</a>
+      <a class="btn" href="contact.html" data-talk><span class="btn__roll"><span>Hablemos</span><span aria-hidden="true">Hablemos</span></span></a>
+    </nav>
+  </header>
 
-  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-
-  <nav class="main-nav">
-    <a href="index.html">Inicio</a>
-    <a href="about.html" aria-current="page">Acerca de mí</a>
-    <a href="services.html">Proyectos</a>
-    <a href="contact.html">Contacto</a>
-  </nav>
-</header>
-
-<main class="page-main">
-
-  <!-- ABOUT HERO -->
-  <section class="ab-hero">
-    <div class="ab-copy">
-      <h1 class="ab-title">Hola, soy <em>Mimi!</em></h1>
-      <p class="ab-text">Soy Emily, pero me dicen Mimi. Desde chiquitita andaba con un lápiz en la mano, y hoy diseño productos digitales y estudio Diseño Publicitario. Acá te cuento cómo llegué hasta aquí.</p>
-    </div>
-
-    <div class="ab-marquee" aria-hidden="true"><div class="ab-track"><span>Mimi</span><span>Mimi</span><span>Mimi</span><span>Mimi</span></div></div>
-
-    <div class="ab-portrait" role="img" aria-label="Video de Emily">
-      <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
-        <source src="assets/img/me/hero-video.mp4" type="video/mp4">
-        <source src="assets/img/me/69a96829-111f-48e3-b0cc-e322db4fdada.mov" type="video/quicktime">
-      </video>
-    </div>
-    <a href="services.html" class="pill ab-pill"><span>Ver proyectos</span><i class="pill-icon pill-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5 20 5.5M12.8 4.6 20 5.5l-2.6 7"/></svg></i></a>
-  </section>
-
-  <!-- STATEMENT -->
-  <section class="intro ab-statement">
-    <h2 class="intro-title">Todo empezó con unos <br>lápices de <em>colores</em> y <br>muchos Pilots. Después, <br>las ganas de dibujar se <br>volvieron ganas de <em>entender.</em></h2>
-    <p class="intro-copy">En Navidad eso era lo que siempre me regalaban, junto con hojas de colores y cosas para pintar y dibujar. Todavía no sabía que quería dedicarme a esto; solo me gustaba crear. Cuando empecé a estudiar diseño me di cuenta de que detrás de una pieza bonita también hay una idea, una intención, una estrategia y alguien del otro lado que la tiene que entender.</p>
-  </section>
-
-  <!-- STORY -->
-  <section class="ab-story">
-    <div class="ab-story-copy">
-      <p class="why-sub">Y ahí me empezó a interesar <br>otra cosa: ese alguien. Qué <br>piensa, qué le cuesta, por qué <br>hace lo que hace. Por esas <br>preguntas, casi sin darme <br>cuenta, terminé en el <br>mundo del UX/UI.</p>
-      <p class="why-text">Ahí encontré cómo juntar lo que me gusta: investigar, preguntar, ordenar un problema y convertirlo en algo que se vea bien y que se use sin esfuerzo. Suelo empezar escuchando y buscando qué se repite en lo que la gente dice y hace; después lo aterrizo con la estrategia, diseño, lo pruebo y lo vuelvo a ajustar. No siempre sale a la primera, y la verdad es que ahí es donde más aprendo.</p>
-      <p class="why-text">Después llegó la inteligencia artificial. En vez de preocuparme por lo que podía reemplazar, me puse a ver qué podía aprender con ella: explorar ideas, probar otras formas de trabajar y optimizar mis procesos. Hoy es parte de mi día a día, pero tengo algo claro: no me interesa usar tecnología solo por usarla, sino cuando de verdad le hace la vida más fácil a alguien.</p>
-    </div>
-    <div class="ab-story-photo" role="img" aria-label="Mockup de la app de Yellowmaps en un celular"></div>
-  </section>
-
-  <!-- VALUES -->
-  <section class="ab-values">
-    <h2 class="ab-values-title">Mi <em>Camino</em></h2>
-
-    <div class="ab-values-cols">
-      <p class="ab-vtext">Hoy trabajo como UX/UI Designer, de la mano con front-end, en productos digitales y apps móviles. En Yellowmaps me tocó estar en casi todo: el análisis de competencia, las pruebas de usabilidad, el prototipo y la marca. Mientras tanto, saqué certificaciones en UX/UI Design y Project Management.</p>
-      <p class="ab-vtext">Y la publicidad nunca la dejé: me enseñó a pensar qué se dice y cómo se siente. Con El Lagar ganamos Bronce en Effie College y obtuvimos el primer lugar en el Reto Gerencial LATAM, los dos en equipo. Ahí aprendí a decidir en equipo y a sostener una idea, algo que también llevo a cada pantalla.</p>
-    </div>
-
-    <div class="ab-values-main">
-      <div class="ab-values-photo" role="img" aria-label="Emily con su laptop"></div>
-      <ul class="ab-values-list">
-        <li>Curiosidad <em>siempre</em></li>
-        <li>Preguntar <em>primero</em></li>
-        <li>Tecnología <em>útil</em></li>
-        <li>Probar <em>otra vez</em></li>
-      </ul>
-      <a href="services.html" class="pill ab-vpill ab-vpill--a"><span>Mis proyectos</span><i class="pill-icon pill-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5 20 5.5M12.8 4.6 20 5.5l-2.6 7"/></svg></i></a>
-      <a href="https://wa.me/50683122993?text=Hola%20Emily%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener" class="pill ab-vpill ab-vpill--b"><span>Escribime</span><i class="pill-icon pill-butter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5 20 5.5M12.8 4.6 20 5.5l-2.6 7"/></svg></i></a>
-    </div>
-  </section>
-
-  <!-- GET TO KNOW ME -->
-  <section class="know" id="know">
-    <div class="know-stage">
-      <div class="know-cards">
-        <article class="know-card know-card--orange" style="--i:0">
-          <h3>Crear por <br><em>curiosidad</em></h3>
-          <p>Me gusta probar ideas y aprender cosas nuevas. Muchas veces lo mejor sale después de equivocarme, ajustar y volver a intentar.</p>
-        </article>
-        <article class="know-card know-card--lavender" style="--i:1">
-          <h3>Escuchar <br>de <em>verdad</em></h3>
-          <p>Me fijo en lo que la gente dice, pero también en lo que hace sin darse cuenta. Ahí casi siempre está la pista de lo que hay que diseñar.</p>
-        </article>
-        <article class="know-card know-card--butter" style="--i:2">
-          <h3>Explorar la <br><em>tecnología</em></h3>
-          <p>Cada herramienta nueva me da ganas de abrirla y ver qué se puede hacer. Me quedo con las que hacen el trabajo más claro, más rápido o más cercano.</p>
-        </article>
+  <main>
+    <!-- 1 · Hero: frambuesa + panel baya con la foto -->
+    <section class="cv-hero">
+      <div class="cv-hero__copy">
+        <i data-iso class="cv-amp"></i>
+        <h1 class="cv-hero__title">ahoraaa,<br><span class="cv-xb">conozcamonos</span></h1>
+        <p>Y para que conozcas un poquito sobre mí, primero que todo, me presento.</p>
+        <p>Soy Emily, aunque muchos me conocen como Emi o Mimi, y realmente creo que soy <b>creativa de nacimiento…</b></p>
       </div>
-    </div>
+      <img class="cv-hero__img" src="assets/img/sobre-mi/hero.png" alt="Emily Rojas con chaqueta de cuero">
+    </section>
 
-    <div class="know-spacer" aria-hidden="true"></div>
+    <!-- 2 · Intro: dos fotos en tarjetas + texto -->
+    <section class="cv-intro">
+      <img class="cv-cards" src="assets/img/sobre-mi/tarjetas.png" alt="Emily con su laptop y Emily con las manos en la cabeza, sonriendo" loading="lazy">
+      <p class="cv-intro__text">Soy diseñadora publicitaria de carrera, pero curiosa por naturaleza. Amo el mundo creativo y todo lo que me permite explorar, aprender y experimentar. Más allá de logos, marcas y mundos digitales, encuentro inspiración en algo que tenemos mucho más presente, <b>la naturaleza.</b> Para mí, es una de las mayores referencias de creatividad y diseño que existen. Creo que parte de diseñar también está en <b>aprender a observar, y aún más es estar presente;</b> es la única forma en que podemos conectar con aquello que buscamos, usualmente esa inspiración.</p>
+    </section>
 
-    <article class="approach">
-      <div class="approach-photo" role="img" aria-label="Retrato de Emily"></div>
-      <h2 class="approach-title">¿Creatividad, <br>humanidad y <br><em>tecnología?</em></h2>
-      <p class="approach-sub">Suena a mucho junto, pero <br>para mí van de la mano.</p>
-      <p class="approach-text">Lo creativo me da las ideas, la tecnología me ayuda a llevarlas más lejos y lo humano me dice si valen la pena. Al final busco algo sencillo: que se entienda, que conecte y que se sienta.</p>
-      <div class="ribbon ribbon--tilt ribbon--ocean approach-ribbon" aria-hidden="true">
-        <ul class="ribbon-track"><li class="ribbon-item"><span>“La tecnología por sí sola no es suficiente. Es la tecnología unida a las humanidades lo que hace cantar a nuestro corazón” — Steve Jobs</span></li><li class="ribbon-dot" aria-hidden="true">•</li><li class="ribbon-item"><span>“La tecnología por sí sola no es suficiente. Es la tecnología unida a las humanidades lo que hace cantar a nuestro corazón” — Steve Jobs</span></li><li class="ribbon-dot" aria-hidden="true">•</li></ul>
-        <ul class="ribbon-track"><li class="ribbon-item"><span>“La tecnología por sí sola no es suficiente. Es la tecnología unida a las humanidades lo que hace cantar a nuestro corazón” — Steve Jobs</span></li><li class="ribbon-dot" aria-hidden="true">•</li><li class="ribbon-item"><span>“La tecnología por sí sola no es suficiente. Es la tecnología unida a las humanidades lo que hace cantar a nuestro corazón” — Steve Jobs</span></li><li class="ribbon-dot" aria-hidden="true">•</li></ul>
-      </div>
-    </article>
-  </section>
+    <!-- 3 · Historia: oliva -->
+    <section class="cv-story">
+      <i class="cv-flor cv-flor--story" aria-hidden="true"></i>
+      <h2 class="cv-story__title">y bueno… ¿cómo llegué hasta aquí?</h2>
+      <p>Nunca he sido de quedarme con una sola cosa. Siempre me ha gustado explorar, aprender y meterme en todo un poquito. Antes de llegar al mundo creativo, muchas cosas me llamaron la atención, pero había algo que todas tenían en común y eran esas ganas de <b>ayudar y entender a las personas.</b></p>
+      <p>Y bueno, mi camino en el diseño terminó enfocándose <b>justo en eso.</b> Más allá de hacer cosas lindas, me encanta pensar en cómo puedo ayudar a las personas, hacerles la vida un poquito más fácil o simplemente <b>mejorar sus experiencias en el día a día.</b> Porque para mí, no se trata solamente de crear cosas bonitas, sino de <b>encontrarles un propósito y hacer que realmente aporten algo.</b></p>
+      <p>Y si algo he aprendido en el camino, es que <b>aún me queda muchísimo por aprender.</b></p>
+    </section>
 
-  <!-- CTA -->
-  <section class="ab-cta">
-    <div class="feel-cta">
-      <h2 class="feel-cta-title">Mejor que contarlo, <em>mostrarlo</em>: <br>acá están los proyectos y <br>lo que aprendí en cada uno</h2>
-      <a href="services.html" class="btn-learn btn-orange">Ver proyectos</a>
-    </div>
-  </section>
-
-  <div class="dark-block dark-block--solo">
-    <!-- FREEBIE -->
-  <section class="freebie" id="freebie">
-
-    <div class="freebie-card freebie-card--contact">
-      <h2 class="freebie-title">¿Tenés una idea? <br><em>Hablemos.</em></h2>
-      <p class="freebie-text">Si tenés una idea, un problema o simplemente <br>querés hablar de diseño, escribime. Contame qué <br>te frena o qué querés lograr y lo pensamos juntos.</p>
-
-      <form class="freebie-form">
-        <input type="text" name="first" placeholder="Nombre" aria-label="Nombre" class="f-first" required>
-        <input type="text" name="last" placeholder="Apellido" aria-label="Apellido" class="f-last">
-        <input type="email" name="email" placeholder="Correo electrónico" aria-label="Correo electrónico" class="f-email" required>
-        <textarea name="message" placeholder="Contame qué tenés en mente" aria-label="Contame qué tenés en mente" class="f-message" required></textarea>
-        <button type="submit" class="f-submit">Hablemos</button>
-      </form>
-    </div>
-  </section>
-  </div>
-
-  <!-- ABOUT sections go here, one at a time -->
-
-  <!-- FINAL CTA -->
-  <section class="cta cta--compact">
-    <p class="cta-eyebrow">Y ahora, ¿qué sigue?</p>
-    <h2 class="cta-title">¿Y si hacemos <br>algo <em>juntos?</em></h2>
-    <p class="cta-text">Si buscás a alguien para tu equipo, tenés una app a medio pensar o una marca que todavía no tiene cara, escribime. No hace falta tenerlo todo claro: casi todo lo que he hecho empezó con una conversación y una pregunta. Contame qué tenés en mente y lo vamos armando juntos.</p>
-    <img class="cta-sloth" src="assets/img/perezoso/perezoso-02-blanco-animado.svg" alt="" aria-hidden="true">
-  </section>
-
-</main>
-
-<footer class="site-footer">
-    <div class="foot-card">
-      <div class="foot-top">
-        <p class="foot-tag">Las mejores ideas nacen de conversaciones <em>reales.</em></p>
-        <div class="foot-write">
-          <a href="mailto:contact.emilyrojas@gmail.com" class="foot-mail">contact.emilyrojas@gmail.com</a>
-          <a href="https://wa.me/50683122993?text=Hola%20Emily%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener" class="foot-go">Escribime</a>
+    <!-- 4 · Valores: tarjetas en fila con scroll horizontal -->
+    <section class="cv-values" aria-labelledby="cvValTitle">
+      <div class="cv-values__head">
+        <h2 class="cv-values__title" id="cvValTitle"><span class="cv-line"><span>lo que me</span></span><span class="cv-line"><span class="cv-xb">representa</span></span></h2>
+        <div class="cv-values__ctrl" aria-label="Controles del carrusel">
+          <button class="cv-values__btn" type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="cv-values__dots">
+            <button type="button" class="cv-values__dot" aria-label="Valor 1"><i></i></button><button type="button" class="cv-values__dot" aria-label="Valor 2"><i></i></button><button type="button" class="cv-values__dot" aria-label="Valor 3"><i></i></button><button type="button" class="cv-values__dot" aria-label="Valor 4"><i></i></button>
+          </div>
+          <button class="cv-values__btn" type="button" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
-
-      <a href="index.html" class="foot-mark">Emily Rojas Solórzano</a>
-
-      <div class="foot-bottom">
-        <p class="foot-credit">&copy; 2026 Emily Rojas <span aria-hidden="true">•</span> Hecho en Costa Rica</p>
-        <nav class="foot-nav" aria-label="Pie de página">
-          <a href="index.html">Inicio</a>
-          <a href="about.html">Acerca de mí</a>
-          <a href="services.html">Proyectos</a>
-          <a href="contact.html">Contacto</a>
-        </nav>
-        <div class="foot-social">
-          <a href="https://www.linkedin.com/in/emilyyrojasss/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.5V17"/></svg></a>
-          <a href="https://www.instagram.com/emilyrojas.ptf/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M16 8v.01"/></svg></a>
-          <a href="https://wa.me/50683122993?text=Hola%20Emily%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5 6.6 15A7 7 0 1 1 9 17.4z"/><path d="M9.7 9.6c.3 1.8 2.6 4.1 4.6 4.6l.9-1.1-1.5-.8-.6.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.6-.8-1.5z"/></svg></a>
-          <a href="mailto:contact.emilyrojas@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6.5" width="15" height="11" rx="2"/><path d="m5 7.5 7 5.5 7-5.5"/></svg></a>
-        </div>
+      <div class="cv-values__rail" tabindex="0" aria-label="Valores, deslizá para ver más">
+        <article class="cv-val" style="--c: var(--turquesa)">
+          <i data-iso class="cv-amp"></i>
+          <h3>Trabajo en equipo</h3>
+          <p>Creo que nadie es dueño de la verdad absoluta. Me encanta escuchar otras perspectivas y combinar ideas, porque juntos podemos llegar mucho más lejos.</p>
+        </article>
+        <article class="cv-val" style="--c: var(--fucsia)">
+          <i data-iso class="cv-amp"></i>
+          <h3>Transparencia</h3>
+          <p>Me gusta hablar claro y dejar las cosas sobre la mesa. Creo que la honestidad y la comunicación son la base para construir confianza.</p>
+        </article>
+        <article class="cv-val" style="--c: var(--coral)">
+          <i data-iso class="cv-amp"></i>
+          <h3>Proactividad</h3>
+          <p>Me gusta ir un poquito más allá, proponer, explorar y buscar nuevas formas de hacer las cosas. A veces, ese extra hace toda la diferencia.</p>
+        </article>
+        <article class="cv-val" style="--c: var(--naranja)">
+          <i data-iso class="cv-amp"></i>
+          <h3>Empatía</h3>
+          <p>Me interesa entender a las personas y ponerme en sus zapatos. Creo que escuchar y comprender nos ayuda a tomar mejores decisiones y ser más conscientes de nuestro impacto.</p>
+        </article>
       </div>
-    </div>
-  </footer>
+    </section>
 
-<script src="assets/js/main.js?v=20261027"></script>
+    <!-- 4b · Skills: banda frambuesa con los logos de las herramientas -->
+    <section class="cv-skills" aria-labelledby="cvSkTitle">
+      <h2 class="cv-skills__title" id="cvSkTitle">skills:</h2>
+      <div class="band cv-band" aria-label="Herramientas que uso">
+        <div class="band__track" data-band></div>
+      </div>
+    </section>
+
+    <!-- 5 · AI & Beyond -->
+    <section class="cv-ai">
+      <h2 class="cv-ai__title">AI &amp; Beyond</h2>
+      <p class="cv-ai__left">Durante mi camino como diseñadora descubrí otra pasión, <b>la tecnología.</b><br>Y vaya que las cosas han cambiado con la llegada de la IA.</p>
+      <p class="cv-ai__right">Lejos de verla como un reemplazo, creo que es uno de los mejores complementos que podemos tener si sabemos aprovecharla. No se trata de que haga todo por mí, sino de <b>encontrar en ella ese impulso para explorar nuevas posibilidades,</b> avanzar más rápido y hacer realidad proyectos que antes veía muy lejanos.</p>
+    </section>
+
+    <!-- 5b · Reconocimientos y certificaciones -->
+    <section class="cv-certs" aria-labelledby="cvCertTitle">
+      <h2 class="cv-certs__title" id="cvCertTitle"><span class="cv-line"><span>Reconocimientos <i data-iso class="cv-amp cv-amp--inline" role="img" aria-label="y"></i> Certificaciones</span></span></h2>
+      <div class="cv-curtain">
+        <article class="cv-curt" style="--c: #D2A8DA">
+          <button class="cv-curt__tab" type="button" aria-expanded="false" aria-controls="cvCurt1">
+            <span class="cv-curt__n">01</span><span class="cv-curt__label">Effie College 2025</span>
+          </button>
+          <div class="cv-curt__panel" id="cvCurt1">
+            <button class="cv-curt__pic" type="button" data-zoom="assets/img/certificados/cert-effie-bronce.jpg" data-alt="Certificado Effie College, Bronce" aria-label="Ver en grande: Certificado Effie College, Bronce"><img src="assets/img/certificados/cert-effie-bronce.jpg" alt="Certificado Effie College, Bronce" loading="lazy"></button>
+            <div class="cv-curt__txt">
+              <p class="cv-curt__meta"><b>Reconocimiento</b> · Dic 2025</p>
+              <h3 class="cv-curt__name">Effie College 2025 (Bronce)</h3>
+              <p class="cv-curt__org">Bronce · El Lagar</p>
+            </div>
+          </div>
+        </article>
+        <article class="cv-curt" style="--c: #800244">
+          <button class="cv-curt__tab" type="button" aria-expanded="false" aria-controls="cvCurt2">
+            <span class="cv-curt__n">02</span><span class="cv-curt__label">Effie College 2026</span>
+          </button>
+          <div class="cv-curt__panel" id="cvCurt2">
+            <button class="cv-curt__pic" type="button" data-zoom="assets/img/certificados/effie-college-costa-rica.png" data-alt="Logo de Effie College Costa Rica" aria-label="Ver en grande: Logo de Effie College Costa Rica"><img class="is-logo" src="assets/img/certificados/effie-college-costa-rica.png" alt="Logo de Effie College Costa Rica" loading="lazy"></button>
+            <div class="cv-curt__txt">
+              <p class="cv-curt__meta"><b>Reconocimiento</b> · 2026</p>
+              <h3 class="cv-curt__name">Effie College 2026 (FACO)</h3>
+              <p class="cv-curt__org">Participación · FACO</p>
+            </div>
+          </div>
+        </article>
+        <article class="cv-curt" style="--c: #C20158">
+          <button class="cv-curt__tab" type="button" aria-expanded="false" aria-controls="cvCurt3">
+            <span class="cv-curt__n">03</span><span class="cv-curt__label">Reto Gerencial LATAM</span>
+          </button>
+          <div class="cv-curt__panel" id="cvCurt3">
+            <button class="cv-curt__pic" type="button" data-zoom="assets/img/certificados/cert-reto-gerencial-latam.jpg" data-alt="Certificado Reto Gerencial LATAM, primer lugar" aria-label="Ver en grande: Certificado Reto Gerencial LATAM, primer lugar"><img src="assets/img/certificados/cert-reto-gerencial-latam.jpg" alt="Certificado Reto Gerencial LATAM, primer lugar" loading="lazy"></button>
+            <div class="cv-curt__txt">
+              <p class="cv-curt__meta"><b>Reconocimiento</b> · Sep 2026</p>
+              <h3 class="cv-curt__name">Reto Gerencial LATAM (1.er lugar)</h3>
+              <p class="cv-curt__org">1.er lugar · Gestión de proyectos</p>
+            </div>
+          </div>
+        </article>
+        <article class="cv-curt" style="--c: #E35602">
+          <button class="cv-curt__tab" type="button" aria-expanded="false" aria-controls="cvCurt4">
+            <span class="cv-curt__n">04</span><span class="cv-curt__label">UX/UI Design</span>
+          </button>
+          <div class="cv-curt__panel" id="cvCurt4">
+            <button class="cv-curt__pic" type="button" data-zoom="assets/img/certificados/cert-lci-ux-ui.png" data-alt="Certificación UX/UI Design de LCI Education" data-cred="https://www.credential.net/profile/emilyvivianarojassolorzano163634/wallet" aria-label="Ver en grande: Certificación UX/UI Design de LCI Education"><img src="assets/img/certificados/cert-lci-ux-ui.png" alt="Certificación UX/UI Design de LCI Education" loading="lazy"></button>
+            <div class="cv-curt__txt">
+              <p class="cv-curt__meta"><b>Certificación</b> · Dic 2025</p>
+              <h3 class="cv-curt__name">UX/UI Design (LCI Education)</h3>
+              <p class="cv-curt__org">LCI Education · 114 horas</p>
+                <a class="cv-curt__cred" href="https://www.credential.net/profile/emilyvivianarojassolorzano163634/wallet" target="_blank" rel="noopener">Ver la credencial <span class="cv-curt__arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="cv-curt" style="--c: #E3A73E">
+          <button class="cv-curt__tab" type="button" aria-expanded="false" aria-controls="cvCurt5">
+            <span class="cv-curt__n">05</span><span class="cv-curt__label">Project Management</span>
+          </button>
+          <div class="cv-curt__panel" id="cvCurt5">
+            <button class="cv-curt__pic" type="button" data-zoom="assets/img/certificados/cert-lci-project-management.png" data-alt="Certificación Project Management de LCI Education" data-cred="https://www.credential.net/profile/emilyvivianarojassolorzano163634/wallet" aria-label="Ver en grande: Certificación Project Management de LCI Education"><img src="assets/img/certificados/cert-lci-project-management.png" alt="Certificación Project Management de LCI Education" loading="lazy"></button>
+            <div class="cv-curt__txt">
+              <p class="cv-curt__meta"><b>Certificación</b> · Ago 2026</p>
+              <h3 class="cv-curt__name">Project Management (LCI Education)</h3>
+              <p class="cv-curt__org">LCI Education · 72 horas</p>
+                <a class="cv-curt__cred" href="https://www.credential.net/profile/emilyvivianarojassolorzano163634/wallet" target="_blank" rel="noopener">Ver la credencial <span class="cv-curt__arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="cv-curt is-open" style="--c: #D4C10F">
+          <button class="cv-curt__tab" type="button" aria-expanded="true" aria-controls="cvCurt6">
+            <span class="cv-curt__n">06</span><span class="cv-curt__label">Project Management Ready</span>
+          </button>
+          <div class="cv-curt__panel" id="cvCurt6">
+            <button class="cv-curt__pic" type="button" data-zoom="assets/img/certificados/cert-pmi-project-management-ready.jpg" data-alt="Certificación Project Management Ready del PMI" data-cred="https://www.credly.com/badges/a0c5c575-726b-4f26-812d-06de3cee8f2a" aria-label="Ver en grande: Certificación Project Management Ready del PMI"><img src="assets/img/certificados/cert-pmi-project-management-ready.jpg" alt="Certificación Project Management Ready del PMI" loading="lazy"></button>
+            <div class="cv-curt__txt">
+              <p class="cv-curt__meta"><b>Certificación</b> · Oct 2026</p>
+              <h3 class="cv-curt__name">Project Management Ready (PMI)</h3>
+              <p class="cv-curt__org">Project Management Institute (PMI)</p>
+                <a class="cv-curt__cred" href="https://www.credly.com/badges/a0c5c575-726b-4f26-812d-06de3cee8f2a" target="_blank" rel="noopener">Ver la credencial <span class="cv-curt__arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- 6 · CTA naranja -->
+    <section class="mt" id="contacto">
+      <i class="mt__flor" aria-hidden="true"></i>
+      <h2 class="mt__title">¿tienes algo en mente?</h2>
+      <p class="mt__text">Cuéntame sobre esas ideas que tienes</p>
+      <a class="mt__pill" href="contact.html" data-talk>Hablemos <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></a>
+    </section>
+    <dialog class="zoom" id="certZoom" aria-label="Certificado ampliado">
+      <button class="zoom__close" type="button" aria-label="Cerrar">×</button>
+      <img alt="">
+      <a class="zoom__cred" href="#" target="_blank" rel="noopener" hidden>Ver credencial <span aria-hidden="true">↗</span></a>
+    </dialog>
+  </main>
+  <footer class="ft"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/data.js?v=20261204stk4"></script>
+  <script src="assets/js/i18n.js?v=20261204stk4"></script>
+  <script src="assets/js/site.js?v=20261204mob3"></script>
+  <script src="assets/js/about.js?v=20261204stk4"></script>
 </body>
 </html>

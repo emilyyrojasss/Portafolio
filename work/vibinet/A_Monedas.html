@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Monedas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Monedas', active: 'config', group: 'config', tab: 'monedas',
+  subtitle: function (r) { return r.length + ' monedas configuradas.'; },
+  search: 'Buscar por nombre o código…', newLabel: 'Nueva moneda', noun: 'moneda', fem: true, deleteTitle: '¿Eliminar moneda?',
+  deleteBody: function (r) { return 'Se eliminará <b>' + Kit.esc(r.nombre) + ' (' + Kit.esc(r.codigo) + ')</b>. Los países y planes que la usan deberán actualizarse.'; },
+  columns: [
+    { key: 'codigo', label: 'Código', type: 'strong' }, { key: 'simbolo', label: 'Símbolo', type: 'chip' },
+    { key: 'nombre', label: 'Nombre' }, { key: 'pais', label: 'País', type: 'muted' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  defaults: { estado: 'Activa' },
+  form: [
+    { key: 'codigo', label: 'Código ISO', placeholder: 'Ej: CRC', required: true }, { key: 'simbolo', label: 'Símbolo', placeholder: 'Ej: ₡', required: true },
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: Colón Costarricense', required: true, full: true },
+    { key: 'pais', label: 'País de referencia', placeholder: 'Ej: Costa Rica' },
+    { key: 'estado', label: 'Estado', type: 'select', options: ['Activa', 'Inactiva'], value: 'Activa' }
+  ],
+  rows: [
+    { codigo: 'CRC', simbolo: '₡', nombre: 'Colón Costarricense', pais: 'Costa Rica', estado: 'Activa' },
+    { codigo: 'NIO', simbolo: 'C$', nombre: 'Córdoba Nicaragüense', pais: 'Nicaragua', estado: 'Activa' },
+    { codigo: 'USD', simbolo: 'US$', nombre: 'Dólar Estadounidense', pais: 'Estados Unidos', estado: 'Activa' },
+    { codigo: 'PAB', simbolo: 'B/.', nombre: 'Balboa Panameño', pais: 'Panamá', estado: 'Inactiva' }
+  ]
+});
+</script>
+</body>
+</html>

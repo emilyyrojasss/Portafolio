@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Inicio profesional</title>
+<script src="./support.js?v=1791470019"></script>
+<script src="./prototipo.js?v=1791470022"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+h1,h2,h3{font-family:'Neue Montreal','Plus Jakarta Sans',-apple-system,sans-serif}
+body{margin:0;font-family:'Corporative','Plus Jakarta Sans',-apple-system,"Helvetica Neue",Arial,sans-serif;color:#E9F4F6;background:#083048;-webkit-font-smoothing:antialiased}
+a{color:#C5FDFF}a:hover{color:#FFFFFF}
+.navd:hover{color:#C5FDFF!important;background:#105974!important}
+.primary:hover{background:#146F8B!important;border-color:#6DB6C5!important;color:#FFFFFF!important}
+.navp:hover{color:#C5FDFF!important}
+.navyb:hover{background:#0D4963!important;color:#FFFFFF!important}
+.mint:hover{background:#E9F4F6!important;color:#FFFFFF!important}
+.outline:hover{background:#105974!important}
+.ghost:hover{background:#105974!important}
+.gdark:hover{background:rgba(255,255,255,0.12)!important}
+.tile{transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px)}
+.row:hover{background:#105974!important}
+.card-h:hover{border-color:#6DB6C5!important}
+.slot:hover{filter:brightness(.95)}
+.fl:hover{color:#FFFFFF!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#6DB6C5!important;box-shadow:0 0 0 4px rgba(20,111,139,.16)}
+input::placeholder,textarea::placeholder{color:#8BA2AD}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1100px; display: flex; flex-direction: column; background: #083048; position: relative">
+<div style="position: relative; z-index: 3; flex-shrink: 0"><header style="position: relative; z-index: 3; height: 80px; box-sizing: border-box; background: #0D4963; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: center"><div style="width: 1200px; display: flex; align-items: center; justify-content: space-between">
+<a href="P_Inicio.dc.html" aria-label="Vibinet, inicio" style="display: flex; align-items: center; text-decoration: none"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 26px; width: auto; display: block"></a>
+<nav aria-label="Principal" style="display: flex; gap: 28px; align-items: center">
+<a class="navp" href="P_Inicio.dc.html" aria-current="page" style="position: relative; height: 40px; font-size: 16px; color: #C5FDFF; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>Inicio<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; border-radius: 3px; background: #ACFEC0"></span></a>
+<a class="navp" href="P_Agenda.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>Agenda</a>
+<a class="navp" href="P_Clientes.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Clientes</a>
+<a class="navp" href="P_Facturacion.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M14 8h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3M12 7v1M12 14v1"></path></svg>Facturación</a>
+<a class="navp" href="P_Atenciones.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg>Atenciones</a>
+<a class="navp" href="P_ConfPerfil.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>Configuración</a>
+</nav>
+<a class="outline" href="P_MiPerfil.dc.html" style="height: 48px; padding: 0 14px 0 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); text-decoration: none; display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<span style="width: 38px; height: 38px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">VM</span>
+<span style="font-size: 14px; font-weight: 600">Dra. Valeria Mora</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+</div></header></div>
+<style>
+.dash{position:relative;width:1200px;margin:0 auto;padding-bottom:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.dash>*{min-width:0}
+.dhead{grid-column:span 12;margin-top:36px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dhead h1{margin:0;font-size:28px;font-weight:500;color:#FFFFFF}
+.dhead p{margin:4px 0 0;font-size:14px;color:#B8C9D0}
+.dfil{grid-column:span 12;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dseg{display:inline-flex;padding:3px;border-radius:6px;background:#0D4963;border:1px solid rgba(255,255,255,0.12);gap:2px}
+.dseg span{height:28px;padding:0 12px;border-radius:6px;color:#B8C9D0;font-size:14px;display:inline-flex;align-items:center}
+.dseg span.on{background:#105974;color:#FFFFFF;font-weight:500}
+.dcmp{height:36px;padding:0 12px;border-radius:6px;border:1px dashed rgba(255,255,255,0.12);color:#B8C9D0;font-size:14px;display:inline-flex;align-items:center}
+.dbtn{height:40px;padding:0 16px;border-radius:6px;background:#ACFEC0;color:#083048;border:1px solid #ACFEC0;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.dbtn.s{height:34px;font-size:14px}
+.dbtn:hover{background:#E9F4F6;border-color:#E9F4F6}
+.dcard{background:#0D4963;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box;text-decoration:none}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}
+.dh{display:flex;align-items:center;gap:8px;min-height:24px}
+.dgrip{display:none;color:#8BA2AD;font-size:14px;line-height:1}.dash.edit .dgrip{display:inline}
+.dh h2{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+
+.dver{margin-left:auto;font-size:14px;color:#C5FDFF;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.dver:hover{text-decoration:underline}
+.dk{gap:8px}
+.dkr{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.dnum{font-size:28px;line-height: var(--interlineado-titular);font-weight:500;color:#FFFFFF;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dsub{font-size:14px;color:#B8C9D0}
+.dchip{font-size:12px;font-weight:500;padding:2px 8px;border-radius:99px;background:rgba(172,254,192,0.14);color:#ACFEC0}
+.dtot{display:flex;align-items:baseline;gap:10px}
+.dtot .dnum{font-size:32px}
+.dd{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:8px;background:#105974;color:#C5FDFF;font-size:14px;text-decoration:none}
+a.dd:hover{background:#12627E}
+div.dd{color:#E9F4F6}
+.dv{color:#FFFFFF;display:inline-flex;gap:12px;align-items:center}
+.dv small{color:#ACFEC0;font-size:12px}
+.dlist{display:flex;flex-direction:column}
+.dfila{display:flex;align-items:center;gap:12px;padding:14px 6px;border-top:1px solid #0D4963;border-radius:8px;text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,0.07)}
+.dlist>.dfila:first-child{box-shadow:none}
+.dhora{width:84px;flex-shrink:0;color:#FFFFFF;font-size:14px;white-space:nowrap}
+.dt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dn{color:#FFFFFF;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds{color:#B8C9D0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm{color:#FFFFFF;font-size:14px}
+.dav{width:36px;height:36px;border-radius:6px;background:#105974;color:#FFFFFF;font-size:14px;display:grid;place-items:center;flex-shrink:0}
+.dav.m{background:#ACFEC0;color:#083048}
+.dest{font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.dest.ok{background:rgba(172,254,192,0.14);color:#ACFEC0}
+.dest.info{background:rgba(197,253,255,0.12);color:#C5FDFF}
+.dest.cur{background:#ACFEC0;color:#083048}
+.dash.edit .dcard{outline:1px dashed rgba(172,254,192,.45);outline-offset:3px;cursor:grab}
+.dash.edit a.dcard{pointer-events:auto}
+.dfab{position:fixed;right:24px;bottom:24px;z-index:50;width:44px;height:44px;padding:0;border-radius:999px;border:none;background:#ACFEC0;color:#083048;display:inline-flex;align-items:center;justify-content:center;opacity:.85;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}.dfab:hover{background:#E9F4F6;opacity:1}.dfab.on{background:#FFFFFF}
+.dper{height:36px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0D4963;color:#fff;font:inherit;font-size:14px;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+.dper.on{background:#ACFEC0;color:#083048;border-color:#ACFEC0}
+.dash.edit .dcard.hl{outline:2px solid #ACFEC0;outline-offset:3px}
+#dpanel{position:fixed;top:0;right:0;bottom:0;width:460px;max-width:100vw;z-index:60;background:#0D4963;border-left:1px solid rgba(255,255,255,.18);box-shadow:-20px 0 50px rgba(0,0,0,.35);display:none;flex-direction:column;color:#E9F4F6;font-size:14px}
+#dpanel.open{display:flex}
+#dpanel .dph{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 0}#dpanel h2{margin:0;font-size:16px;color:#fff}
+#dpanel .dpt{margin:8px 20px 14px;color:#B8C9D0;line-height:20px}
+#dpanel .dpx{width:32px;height:32px;border-radius:8px;border:none;background:transparent;color:#fff;font-size:16px;cursor:pointer}#dpanel .dpx:hover{background:#105974}
+#dpanel .dpc{display:grid;grid-template-columns:1fr 112px;gap:8px;padding:0 20px 6px 96px;color:#8BA2AD;font-size:12px}#dpanel .dpc b{font-weight:500}
+#dpanel .dpl{flex:1;overflow:auto;padding:0 12px}
+.dpr{display:grid;grid-template-columns:20px 40px 1fr 112px;gap:8px;align-items:center;padding:8px;border-radius:10px;border-top:1px solid rgba(255,255,255,.07)}
+.dpr:hover{background:#105974}.dpr.off .dpn{opacity:.5}
+.dpg{width:20px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#8BA2AD;font:inherit;font-size:16px;line-height:1;cursor:grab;text-align:center}.dpg:hover{color:#ACFEC0}.dpg:focus-visible{outline:2px solid #ACFEC0;outline-offset:1px}
+.dpr{cursor:grab}.dpr select,.dpr .dps{cursor:pointer}
+.dpn{color:#fff;line-height:18px}.dpn small{color:#ACFEC0;font-size:12px;text-transform:uppercase;--tracking: var(--tracking-mayus);margin-right:2px}
+.dps{position:relative;width:36px;height:20px;display:block;cursor:pointer}.dps input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.dps i{position:absolute;inset:0;border-radius:99px;background:#2A5F76;transition:.15s}.dps i:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.dps input:checked+i{background:#ACFEC0}.dps input:checked+i:after{left:18px;background:#083048}
+.dps input:focus-visible+i{box-shadow:0 0 0 3px rgba(172,254,192,.5)}
+.dpr select{height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#083048;color:#fff;font:inherit;font-size:14px;padding:0 6px;width:100%}
+.dpf button{border:1px solid rgba(255,255,255,.2);background:#105974;color:#fff;font:inherit;cursor:pointer;border-radius:8px}
+.dpf button:hover{background:#146F8B}
+.dpf{display:flex;gap:10px;padding:16px 20px;border-top:1px solid rgba(255,255,255,.12)}.dpf button{height:40px;padding:0 16px;font-size:14px}.dpf .ok{margin-left:auto;background:#ACFEC0;color:#083048;border-color:#ACFEC0;font-weight:600}.dpf .ok:hover{background:#E9F4F6}
+.s12{grid-column:span 12}
+@media (max-width:1100px){.s3{grid-column:span 6}.s4,.s6,.s8{grid-column:span 12}.s4.h{grid-column:span 6}}
+@media (max-width:640px){.s3,.s4.h{grid-column:span 12}.dav{display:none}}
+/* Responsive: el ancho de 1200px se vuelve fluido con el margen lateral de las demás pantallas */
+@media (max-width:1247px){.dash{width:auto;margin:0 24px}}
+@media (max-width:760px){
+  .dash{margin:0 20px;gap:14px;padding-bottom:96px}
+  .dhead{margin-top:28px;flex-direction:column;align-items:stretch;gap:18px}
+  .dhead h1{font-size:28px}
+  .dhead p{font-size:14px;line-height:21px;margin-top:6px}
+  .dhead .dbtn{height:46px;justify-content:center}
+  .dfil{gap:8px}
+  .dseg{display:flex;width:100%;box-sizing:border-box}
+  .dseg span{flex:1;justify-content:center;height:34px}
+  .dcmp{width:100%;justify-content:center;box-sizing:border-box}
+  .dcard{padding:18px 18px 20px;gap:14px}
+  .dk .dnum{font-size:30px}
+  .dhora{width:72px}
+  #dpanel{width:100vw;border-left:none}
+  #dpanel .dpc{display:none}
+  .dpr{grid-template-columns:20px 40px 1fr 104px}
+  .dfab{right:20px;bottom:20px;width:48px;height:48px}
+}
+</style>
+<main id="contenido" class="dash">
+<div class="dhead"><div><h1>Hola, Dra. Valeria</h1><p>Lunes 28 de septiembre · Centro Médico Alameda, Masaya · <b style="color:#FFFFFF;font-weight:500">Tienes 3 citas hoy</b></p></div>
+<a class="dbtn" href="P_CrearCita.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Crear cita</a></div>
+<div class="dfil"><div class="dseg" role="group" aria-label="Periodo"><span>7 días</span><span class="on">30 días</span><span>Este año</span></div><span class="dcmp">Comparar con: periodo anterior</span></div>
+<a href="P_Agenda.dc.html" class="dcard dk tile s3"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Citas hoy</span></h2></div><div class="dkr"><span class="dnum">3<span class="dchip">1 completada</span></span></div><span class="dsub">Siguiente: <b style="color:#FFFFFF;font-weight:500">10:00 a. m.</b> · Sofía Ramírez</span></a>
+<a href="P_Facturacion.dc.html" class="dcard dk tile s3"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Por facturar</span></h2></div><div class="dkr"><span class="dnum">C$1,600</span></div><span class="dsub">2 citas pendientes de facturar</span></a>
+<a href="P_Clientes.dc.html" class="dcard dk tile s3"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Clientes activos</span></h2></div><div class="dkr"><span class="dnum">24<span class="dchip">▲ 3 este mes</span></span></div><span class="dsub">12.5 % más que el mes anterior</span></a>
+<a href="P_Facturacion.dc.html" class="dcard dk tile s3"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Facturado · septiembre</span></h2></div><div class="dkr"><span class="dnum">C$18.4k<span class="dchip">▲ 12 %</span></span></div><span class="dsub">vs. C$16.4k en agosto</span></a>
+<section class="dcard s8"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Ingresos en el tiempo</span></h2></div><div class="dtot"><span class="dnum">C$18,400</span><span class="dchip">▲ 12 %</span></div><svg viewBox="0 0 700 230" width="100%" role="img" aria-label="Ingresos de los últimos 30 días: C$18,400 frente a C$16,400 del periodo anterior" style="display:block"><line x1="44" x2="690" y1="204.0" y2="204.0" stroke="#12627E" stroke-width="1"></line><text x="36" y="208.0" text-anchor="end" font-size="11" fill="#B8C9D0">C$0</text><line x1="44" x2="690" y1="155.5" y2="155.5" stroke="#12627E" stroke-width="1"></line><text x="36" y="159.5" text-anchor="end" font-size="11" fill="#B8C9D0">C$500</text><line x1="44" x2="690" y1="107.0" y2="107.0" stroke="#12627E" stroke-width="1"></line><text x="36" y="111.0" text-anchor="end" font-size="11" fill="#B8C9D0">C$1k</text><line x1="44" x2="690" y1="58.5" y2="58.5" stroke="#12627E" stroke-width="1"></line><text x="36" y="62.5" text-anchor="end" font-size="11" fill="#B8C9D0">C$1.5k</text><line x1="44" x2="690" y1="10.0" y2="10.0" stroke="#12627E" stroke-width="1"></line><text x="36" y="14.0" text-anchor="end" font-size="11" fill="#B8C9D0">C$2k</text><text x="44.0" y="224" text-anchor="middle" font-size="11" fill="#B8C9D0">30 ago</text><text x="155.4" y="224" text-anchor="middle" font-size="11" fill="#B8C9D0">4 sept</text><text x="266.8" y="224" text-anchor="middle" font-size="11" fill="#B8C9D0">9 sept</text><text x="378.1" y="224" text-anchor="middle" font-size="11" fill="#B8C9D0">14 sept</text><text x="489.5" y="224" text-anchor="middle" font-size="11" fill="#B8C9D0">19 sept</text><text x="600.9" y="224" text-anchor="middle" font-size="11" fill="#B8C9D0">24 sept</text><path d="M44.0 150.0L66.3 163.8L88.6 123.8L110.8 170.1L133.1 133.0L155.4 146.6L177.7 171.3L199.9 135.3L222.2 172.9L244.5 141.2L266.8 170.3L289.0 168.7L311.3 141.9L333.6 109.7L355.9 166.0L378.1 158.0L400.4 125.6L422.7 100.0L445.0 129.7L467.2 144.1L489.5 97.7L511.8 172.2L534.1 107.1L556.3 152.7L578.6 164.4L600.9 166.5L623.2 151.2L645.4 110.5L667.7 161.5L690.0 129.3L690.0 204.0L44.0 204.0Z" fill="#ACFEC0" opacity="0.12"></path><path d="M44.0 140.7L66.3 157.7L88.6 146.5L110.8 177.6L133.1 177.8L155.4 168.4L177.7 138.0L199.9 154.2L222.2 161.5L244.5 144.1L266.8 152.6L289.0 162.4L311.3 130.7L333.6 136.8L355.9 165.9L378.1 144.8L400.4 147.9L422.7 125.5L445.0 134.9L467.2 163.1L489.5 118.8L511.8 174.0L534.1 154.8L556.3 133.1L578.6 171.8L600.9 150.3L623.2 179.1L645.4 138.8L667.7 132.6L690.0 144.9" fill="none" stroke="#6DB6C5" stroke-width="1.75" stroke-dasharray="2 5" stroke-linecap="round"></path><path d="M44.0 150.0L66.3 163.8L88.6 123.8L110.8 170.1L133.1 133.0L155.4 146.6L177.7 171.3L199.9 135.3L222.2 172.9L244.5 141.2L266.8 170.3L289.0 168.7L311.3 141.9L333.6 109.7L355.9 166.0L378.1 158.0L400.4 125.6L422.7 100.0L445.0 129.7L467.2 144.1L489.5 97.7L511.8 172.2L534.1 107.1L556.3 152.7L578.6 164.4L600.9 166.5L623.2 151.2L645.4 110.5L667.7 161.5L690.0 129.3" fill="none" stroke="#ACFEC0" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"></path></svg><div style="display:flex;gap:18px;justify-content:center;font-size:12px;color:#B8C9D0"><span style="display:inline-flex;align-items:center;gap:7px"><i style="width:14px;border-top:2px solid #ACFEC0"></i>Últimos 30 días</span><span style="display:inline-flex;align-items:center;gap:7px"><i style="width:14px;border-top:2px dotted #6DB6C5"></i>30 días anteriores</span></div></section>
+<section class="dcard s4"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Estado de las citas · septiembre</span></h2></div><div style="display:flex;flex-direction:column;align-items:center;gap:16px"><svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="51 citas: 38 completadas, 9 confirmadas, 4 canceladas"><g transform="rotate(-90 85 85)"><circle cx="85" cy="85" r="64" fill="none" stroke="#105974" stroke-width="18"></circle><circle cx="85" cy="85" r="64" fill="none" stroke="#ACFEC0" stroke-width="18" stroke-dasharray="296.6 105.5" stroke-dashoffset="0.0"></circle><circle cx="85" cy="85" r="64" fill="none" stroke="#6DB6C5" stroke-width="18" stroke-dasharray="68.0 334.2" stroke-dashoffset="-299.6"></circle><circle cx="85" cy="85" r="64" fill="none" stroke="#E9F4F6" stroke-width="18" stroke-dasharray="28.5 373.6" stroke-dashoffset="-370.6"></circle></g><text x="85" y="90" text-anchor="middle" font-size="28" fill="#FFFFFF">51</text><text x="85" y="109" text-anchor="middle" font-size="12" fill="#B8C9D0">citas</text></svg><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;width:100%"><li style="display:flex;align-items:center;gap:8px;color:#B8C9D0"><i style="width:10px;height:10px;border-radius:3px;background:#ACFEC0;flex-shrink:0"></i>Completadas<b style="margin-left:auto;color:#FFFFFF;font-weight:500">38</b></li><li style="display:flex;align-items:center;gap:8px;color:#B8C9D0"><i style="width:10px;height:10px;border-radius:3px;background:#6DB6C5;flex-shrink:0"></i>Confirmadas<b style="margin-left:auto;color:#FFFFFF;font-weight:500">9</b></li><li style="display:flex;align-items:center;gap:8px;color:#B8C9D0"><i style="width:10px;height:10px;border-radius:3px;background:#E9F4F6;flex-shrink:0"></i>Canceladas<b style="margin-left:auto;color:#FFFFFF;font-weight:500">4</b></li></ul></div></section>
+<section data-oculto class="dcard s4"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Desglose de facturación</span></h2></div><div style="display:flex;flex-direction:column;gap:6px"><a class="dd" href="P_Facturacion.dc.html"><span>Facturado</span><span class="dv">C$18,400 <small>▲ 12 %</small></span></a><a class="dd" href="P_Facturacion.dc.html"><span>Cobrado</span><span class="dv">C$16,800</span></a><a class="dd" href="P_Facturacion.dc.html"><span>Por cobrar</span><span class="dv">C$1,600</span></a><a class="dd" href="P_Facturacion.dc.html"><span>Consultas</span><span class="dv">C$12,000</span></a><a class="dd" href="P_Facturacion.dc.html"><span>Valoraciones</span><span class="dv">C$4,400</span></a><a class="dd" href="P_Facturacion.dc.html"><span>Seguimientos</span><span class="dv">C$2,000</span></a><div class="dd"><span>Descuentos</span><span class="dv">C$0</span></div></div></section>
+<section class="dcard s8"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Agenda de hoy</span></h2><a class="dver" href="P_Agenda.dc.html">Ver agenda completa <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></div><div class="dlist"><div class="row dfila"><span class="dhora">8:30 a. m.</span><span class="dav">CM</span><div class="dt"><span class="dn">Carlos Méndez Ruiz</span><span class="ds">Consulta · Centro Médico Alameda</span></div><span class="dest ok">Completada</span></div><div class="row dfila"><span class="dhora">10:00 a. m.</span><span class="dav m">SR</span><div class="dt"><span class="dn">Sofía Ramírez Solís</span><span class="ds">Valoración preoperatoria · Centro Médico Alameda</span></div><span class="dest cur">En curso</span></div><div class="row dfila"><span class="dhora">11:30 a. m.</span><span class="dav">JC</span><div class="dt"><span class="dn">Jorge Castillo Vega</span><span class="ds">Consulta · Centro Médico Alameda</span></div><span class="dest info">Confirmada</span></div></div></section>
+<section class="dcard s4"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Por facturar</span></h2><a class="dver" href="P_Facturacion.dc.html">Ver todas</a></div><div class="dlist"><div class="row dfila"><span class="dav">CM</span><div class="dt"><span class="dn">Carlos Méndez Ruiz</span><span class="ds">Consulta · hoy</span></div><span class="dm">C$800</span></div><div class="row dfila"><span class="dav">ML</span><div class="dt"><span class="dn">Mariana López Ruiz</span><span class="ds">Consulta · 25 sept</span></div><span class="dm">C$800</span></div></div><div style="margin-top:auto"><a class="dbtn s" href="P_FacturarCita.dc.html">Facturar cita</a></div></section>
+
+<section data-oculto class="dcard s4 h"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Citas por servicio</span></h2></div><div style="display:flex;flex-direction:column;gap:14px"><div><div style="display:flex;justify-content:space-between;color:#B8C9D0;font-size:14px;margin-bottom:4px"><span>Consulta general</span><b style="color:#FFFFFF;font-weight:500">29</b></div><div style="height:12px;border-radius:4px;background:#105974;margin-bottom:4px"><div style="height:100%;width:100%;border-radius:4px;background:#ACFEC0"></div></div><div style="height:12px;border-radius:4px;background:#105974"><div style="height:100%;width:83%;border-radius:4px;background:#6DB6C5"></div></div></div><div><div style="display:flex;justify-content:space-between;color:#B8C9D0;font-size:14px;margin-bottom:4px"><span>Valoración preoperatoria</span><b style="color:#FFFFFF;font-weight:500">11</b></div><div style="height:12px;border-radius:4px;background:#105974;margin-bottom:4px"><div style="height:100%;width:38%;border-radius:4px;background:#ACFEC0"></div></div><div style="height:12px;border-radius:4px;background:#105974"><div style="height:100%;width:31%;border-radius:4px;background:#6DB6C5"></div></div></div><div><div style="display:flex;justify-content:space-between;color:#B8C9D0;font-size:14px;margin-bottom:4px"><span>Seguimiento</span><b style="color:#FFFFFF;font-weight:500">8</b></div><div style="height:12px;border-radius:4px;background:#105974;margin-bottom:4px"><div style="height:100%;width:28%;border-radius:4px;background:#ACFEC0"></div></div><div style="height:12px;border-radius:4px;background:#105974"><div style="height:100%;width:34%;border-radius:4px;background:#6DB6C5"></div></div></div><div><div style="display:flex;justify-content:space-between;color:#B8C9D0;font-size:14px;margin-bottom:4px"><span>Control postoperatorio</span><b style="color:#FFFFFF;font-weight:500">3</b></div><div style="height:12px;border-radius:4px;background:#105974;margin-bottom:4px"><div style="height:100%;width:10%;border-radius:4px;background:#ACFEC0"></div></div><div style="height:12px;border-radius:4px;background:#105974"><div style="height:100%;width:7%;border-radius:4px;background:#6DB6C5"></div></div></div></div></section>
+<section data-oculto class="dcard s4"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Ocupación de la semana</span></h2></div><div role="img" aria-label="Ocupación por día: lunes 60 %, martes 85 %, miércoles 70 %, jueves 90 %, viernes 55 %, sábado 30 %, domingo 0 %" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#B8C9D0"><b style="color:#FFFFFF;font-weight:500">60%</b><i style="display:block;width:100%;max-width:38px;height:60%;border-radius:6px 6px 3px 3px;background:#ACFEC0"></i>L</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#B8C9D0"><b style="color:#FFFFFF;font-weight:500">85%</b><i style="display:block;width:100%;max-width:38px;height:85%;border-radius:6px 6px 3px 3px;background:#6DB6C5"></i>M</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#B8C9D0"><b style="color:#FFFFFF;font-weight:500">70%</b><i style="display:block;width:100%;max-width:38px;height:70%;border-radius:6px 6px 3px 3px;background:#ACFEC0"></i>M</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#B8C9D0"><b style="color:#FFFFFF;font-weight:500">90%</b><i style="display:block;width:100%;max-width:38px;height:90%;border-radius:6px 6px 3px 3px;background:#6DB6C5"></i>J</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#B8C9D0"><b style="color:#FFFFFF;font-weight:500">55%</b><i style="display:block;width:100%;max-width:38px;height:55%;border-radius:6px 6px 3px 3px;background:#ACFEC0"></i>V</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#B8C9D0"><b style="color:#FFFFFF;font-weight:500">30%</b><i style="display:block;width:100%;max-width:38px;height:30%;border-radius:6px 6px 3px 3px;background:#6DB6C5"></i>S</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#B8C9D0"><b style="color:#FFFFFF;font-weight:500">0%</b><i style="display:block;width:100%;max-width:38px;height:2%;border-radius:6px 6px 3px 3px;background:#ACFEC0"></i>D</div></div><div style="margin-top:auto"><a class="dbtn s" style="background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,0.12)" href="P_ConfDisponibilidad.dc.html">Configurar disponibilidad</a></div></section>
+<section data-oculto class="dcard s6"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Clientes recientes</span></h2><a class="dver" href="P_Clientes.dc.html">Ver clientes</a></div><div class="dlist"><div class="row dfila"><span class="dav">SR</span><div class="dt"><span class="dn">Sofía Ramírez Solís</span><span class="ds">Nueva clienta · hoy</span></div><span class="dest info">Nueva</span></div><div class="row dfila"><span class="dav">CM</span><div class="dt"><span class="dn">Carlos Méndez Ruiz</span><span class="ds">Última atención · hoy 8:30 a. m.</span></div><span class="dest ok">Activo</span></div><div class="row dfila"><span class="dav">ML</span><div class="dt"><span class="dn">Mariana López Ruiz</span><span class="ds">Última atención · 25 sept</span></div><span class="dest ok">Activa</span></div></div></section>
+<section data-oculto class="dcard s6"><div class="dh"><span class="dgrip" aria-hidden="true">⠿</span><h2><span>Atajos</span></h2></div><div class="dlist"><a class="row dfila" href="P_Agenda.dc.html"><span class="dav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><div class="dt"><span class="dn">Agenda</span><span class="ds">Citas del día, la semana y tu disponibilidad</span></div></a><a class="row dfila" href="P_Atenciones.dc.html"><span class="dav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"></path></svg></span><div class="dt"><span class="dn">Atenciones</span><span class="ds">Registra y consulta fichas de atención</span></div></a><a class="row dfila" href="P_ConfServicios.dc.html"><span class="dav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg></span><div class="dt"><span class="dn">Servicios y tarifas</span><span class="ds">Ajusta lo que ofreces y cuánto cobras</span></div></a></div></section>
+</main>
+<script src="ordenar.js?v=1"></script><script src="dashboard.js?v=3"></script><footer style="height: 64px; flex-shrink: 0; margin-top: auto; background: #083048; display: flex; justify-content: center">
+<div style="width: 1200px; display: flex; align-items: center; justify-content: space-between">
+<img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 20px; width: auto; display: block">
+<div style="font-size: 14px; color: #B8C9D0">2026 © Vibinet · Todos los derechos reservados</div>
+</div>
+</footer>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 40; height: 52px; padding: 0 22px 0 10px; border-radius: 999px; background: #083048; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 50px rgba(8,48,72,0.35); white-space: nowrap"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ toastMsg }}</div></sc-if>
+<sc-if value="{{ hasCf }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 200px">
+<div role="alertdialog" aria-label="{{ cf.title }}" style="width: 440px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 18px; background: rgba(255,138,128,0.14); color: #FF8A80; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ cf.title }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ cf.body }}</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px"><button class="outline" type="button" onClick="{{ cfNo }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Volver</button><sc-if value="{{ cfBtn }}" hint-placeholder-val="{{ true }}"><button class="primary peligro" type="button" onClick="{{ cfYes }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ cf.ok }}</button></sc-if><sc-if value="{{ cfLink }}" hint-placeholder-val="{{ false }}"><a class="primary" href="{{ cf.href }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; box-sizing: border-box">{{ cf.ok }}</a></sc-if></div>
+</div></div></sc-if>
+<sc-if value="{{ hasInfo }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 170px">
+<div role="dialog" aria-label="{{ info.title }}" style="width: 500px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); overflow: hidden">
+<div style="padding: 24px 28px 0; display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ info.title }}</h2><button class="ghost" type="button" onClick="{{ infoClose }}" aria-label="Cerrar" style="width: 36px; height: 36px; border: none; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div style="padding: 18px 28px 24px; display: flex; flex-direction: column">
+<sc-for list="{{ info.rows }}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 14px"><span style="color: #B8C9D0">{{ r.k }}</span><span style="font-weight: 700; color: #FFFFFF; text-align: right">{{ r.v }}</span></div></sc-for>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 14px 16px; border-radius: 16px; background: #105974; font-size: 14px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ info.note }}</p></sc-if>
+</div>
+<div style="padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: flex-end"><button class="primary" type="button" onClick="{{ infoClose }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #083048; color: #FFFFFF; border: 1px solid rgba(233,244,246,0.45); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Cerrar</button></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  say(m) { this.setState({ toastMsg: m }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toastMsg: null }), 2600); }
+  componentWillUnmount() { clearTimeout(this._tt); }
+  renderVals() {
+    const st = this.state || {};
+    const v = this.vals ? this.vals() : {};
+    const A = {};
+    const RS = {};
+    const q = (st.q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    const gone = st.gone || {};
+    const rs = {}, cnt = {};
+    Object.keys(RS).forEach((k) => { const hide = !!gone[k] || (!!q && !!RS[k] && !RS[k].includes(q)); rs[k] = hide ? 'display: none;' : ''; const g = k.split('_')[0]; cnt[g] = (cnt[g] || 0) + (hide ? 0 : 1); });
+    const acts = {};
+    Object.keys(A).forEach((n) => { const a = A[n]; acts[n] = () => {
+      if (a.ask) this.setState({ cf: { title: a.ask[0], body: a.ask[1], ok: a.ask[2], say: a.say || '', rm: a.rm || '', href: a.href || '' } });
+      else if (a.info) this.setState({ info: { title: a.info[0], rows: a.info[1].map((r) => ({ k: r[0], v: r[1] })), note: a.info[2] || '' } });
+      else { if (a.then && typeof v[a.then] === 'function') v[a.then](); if (a.rm) this.setState({ gone: { ...(this.state.gone || {}), [a.rm]: true } }); if (a.say) this.say(a.say); }
+    }; });
+    const cf = st.cf || { title: '', body: '', ok: '', href: '' };
+    const info = st.info || { title: '', rows: [], note: '' };
+    return Object.assign({
+      hasToast: !!st.toastMsg, toastMsg: st.toastMsg || '',
+      hasCf: !!st.cf, cfLink: !!cf.href, cfBtn: !cf.href, cf,
+      cfNo: () => this.setState({ cf: null }),
+      cfYes: () => { const c = this.state.cf; const patch = { cf: null }; if (c && c.rm) patch.gone = { ...(this.state.gone || {}), [c.rm]: true }; this.setState(patch); if (c && c.say) this.say(c.say); },
+      hasInfo: !!st.info, info, hasNote: !!info.note, infoClose: () => this.setState({ info: null }),
+      rs, cnt, onQ: (e) => this.setState({ q: e.target.value })
+    }, acts, v);
+  }
+}
+</script>
+</body>
+</html>

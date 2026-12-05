@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Usuarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Usuarios', active: 'seguridad', group: 'seguridad', tab: 'usuarios',
+  subtitle: 'Cuentas con acceso al panel de administración.',
+  search: 'Buscar por nombre o correo…', newLabel: 'Nuevo usuario', noun: 'usuario', deleteTitle: '¿Eliminar usuario?',
+  deleteBody: function (r) { return '<b>' + Kit.esc(r.nombre) + '</b> perderá el acceso al panel. Esta acción no se puede deshacer.'; },
+  columns: [
+    { key: 'nombre', label: 'Nombre', type: 'who' }, { key: 'correo', label: 'Correo', type: 'muted' }, { key: 'tel', label: 'Teléfono' },
+    { key: 'rol', label: 'Rol', type: 'chip', cls: 'info' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  defaults: { estado: 'Activo' },
+  form: [
+    { key: 'nombre', label: 'Nombre completo', placeholder: 'Ej: Juan Pérez', required: true, full: true },
+    { key: 'correo', label: 'Correo electrónico', type: 'email', placeholder: 'correo@vibinet.com', required: true },
+    { key: 'tel', label: 'Teléfono', placeholder: 'Ej: +506 8888-0000' },
+    { key: 'rol', label: 'Rol', type: 'select', placeholder: 'Seleccionar rol', options: ['Administrador', 'Soporte', 'Finanzas'], required: true },
+    { key: 'pass', label: 'Contraseña', type: 'password', placeholder: 'Mínimo 6 caracteres' }
+  ],
+  actions: [
+    { id: 'reset', label: 'Restablecer contraseña', icon: 'key', run: function (r, i, api) {
+      api.modal({ title: 'Restablecer contraseña', size: 'sm', body: '<p style="font-size:14px;color:var(--mut)">' + api.esc(r.nombre) + '</p>' +
+        api.field({ key: 'p1', label: 'Nueva contraseña', type: 'password', placeholder: 'Mínimo 6 caracteres' }) + api.field({ key: 'p2', label: 'Confirmar contraseña', type: 'password', placeholder: 'Repite la contraseña' }),
+        foot: [{ label: 'Cancelar' }, { label: 'Restablecer', cls: 'navy', onClick: function (ov) { var d = api.read(ov); if (d.p1.length < 6 || d.p1 !== d.p2) { ov.querySelector('[data-f="p2"]').focus(); return false; } api.toast('Contraseña restablecida'); } }] });
+    } },
+    { id: 'toggle', label: 'Activar o desactivar', icon: 'ban', when: function (r) { return !r.yo; }, run: function (r, i, api) {
+      var off = r.estado === 'Activo';
+      api.confirm({ title: off ? '¿Desactivar usuario?' : '¿Activar usuario?', body: '<b>' + api.esc(r.nombre) + '</b> ' + (off ? 'no podrá iniciar sesión.' : 'podrá volver a iniciar sesión.'), ok: off ? 'Sí, desactivar' : 'Sí, activar', danger: off, icon: off ? 'ban' : 'check',
+        onOk: function () { api.update(i, { estado: off ? 'Inactivo' : 'Activo' }); api.toast(off ? 'Usuario desactivado' : 'Usuario activado'); } });
+    } }
+  ],
+  rows: [
+    { nombre: 'Andrea Solís (tú)', correo: 'andrea.solis@vibinet.com', tel: '+506 8888-0101', rol: 'Administrador', estado: 'Activo', yo: true },
+    { nombre: 'Mauricio Jiménez', correo: 'mauricio.jimenez@vibinet.com', tel: '+506 8888-0202', rol: 'Administrador', estado: 'Activo' },
+    { nombre: 'Karla Espinoza', correo: 'karla.espinoza@vibinet.com', tel: '+505 8888-0303', rol: 'Soporte', estado: 'Activo' },
+    { nombre: 'Diego Brenes', correo: 'diego.brenes@vibinet.com', tel: '+506 8888-0404', rol: 'Finanzas', estado: 'Inactivo' }
+  ]
+});
+</script>
+</body>
+</html>

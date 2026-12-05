@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Sobre nosotros</title>
+<!-- Página del sitio público: no usa support.js. Estilos en sitio.css, movimiento en sitio.js.
+     Detrás va la V del isotipo hecha de puntos, latiendo (constelacion.js, modo latido); cada sección marca su pose con data-linea. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<link rel="stylesheet" href="sitio.css?v=62">
+<script>
+  // Splash: al recargar o al entrar al sitio; no al pasar entre sus páginas ni con "reducir movimiento" (estilos en sitio.css, salida en sitio.js)
+  (function () { try {
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (sessionStorage.getItem('vibinet-splash') && !(nav && nav.type === 'reload')) return;
+    sessionStorage.setItem('vibinet-splash', '1');
+    document.documentElement.classList.add('con-splash');
+  } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="botones.css?v=4">
+</head>
+<body class="con-constelacion pag-sobre">
+<div class="splash" aria-hidden="true">
+  <div class="splash-in">
+    <!-- Logo oficial (el mismo trazado de img/logo-vibinet-blanco.svg) y, en sus coordenadas, el recorrido del pulso:
+         pasa por el centro de cada tramo de la V y se alarga un poco al final para cubrir el corte de la punta.
+         Una sola línea, del grueso de la barra de la V, entra desde la izquierda (.cola) y pinta la V (máscara .tinta). Estilos y tiempos al final de sitio.css. -->
+    <svg viewBox="565.11 413.01 3567.13 1214.06">
+      <defs>
+        <linearGradient id="splash-cola" gradientUnits="userSpaceOnUse" x1="-3715" y1="0" x2="-500" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+        <radialGradient id="splash-halo"><stop offset="0" stop-color="#146F8B" stop-opacity=".55"/><stop offset="1" stop-color="#146F8B" stop-opacity="0"/></radialGradient>
+        <radialGradient id="splash-destello"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#ACFEC0" stop-opacity=".7"/><stop offset="1" stop-color="#ACFEC0" stop-opacity="0"/></radialGradient>
+        <filter id="splash-brillo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="40"/></filter>
+        <mask id="splash-tinta" maskUnits="userSpaceOnUse" x="-4000" y="0" width="9000" height="2100"><path class="tinta" pathLength="1" d="M-3715 1145.4H902.3L1038.8 836.8L1129.5 837.2L1388.4 1523.3L1499.3 1523.3L1794 360.4"/><rect class="asienta" x="-4000" y="0" width="9000" height="2100"/></mask>
+        <clipPath id="splash-entrada"><rect x="-4000" y="0" width="4570" height="2100"/></clipPath>
+        <clipPath id="splash-renglon"><rect x="1840" y="600" width="2310" height="845"/></clipPath>
+      </defs>
+      <ellipse class="halo" cx="2348" cy="1020" rx="2300" ry="1100" fill="url(#splash-halo)"/>
+      <path class="punta" filter="url(#splash-brillo)" pathLength="1" d="M-3715 1145.4H902.3L1038.8 836.8L1129.5 837.2L1388.4 1523.3L1499.3 1523.3L1794 360.4"/>
+      <g class="logo">
+        <path class="cola" clip-path="url(#splash-entrada)" pathLength="1" d="M-3715 1145.4H902.3L1038.8 836.8L1129.5 837.2L1388.4 1523.3L1499.3 1523.3L1794 360.4"/>
+        <polygon mask="url(#splash-tinta)" points="847.76 1062.61 999.02 749.62 1180.34 750.32 1439.39 1419.53 1680.09 482.12 1863.61 413.01 1559.12 1627.07 1337.35 1627.07 1078.67 923.98 956.78 1228.13 565.11 1226.54 565.11 1063.82 847.76 1062.61"/>
+        <g clip-path="url(#splash-renglon)">
+          <path class="letra" style="--i:0" d="M1939.83,854c-25.7,0-46.73-7.63-63.11-22.88-16.38-15.25-24.57-33.96-24.57-56.12s8.19-41.43,24.57-55.88c16.38-14.45,37.41-21.68,63.11-21.68s47.13,7.23,63.35,21.68c16.21,14.45,24.33,33.08,24.33,55.88s-8.11,42.08-24.33,56.85c-16.22,14.78-37.34,22.16-63.35,22.16ZM2015.94,1400.66h-152.23v-493.32h152.23v493.32Z"/>
+          <path class="letra" style="--i:1" d="M2229.73,1343.42h-1.93v57.33h-152.23v-703.32h152.23v284.19h1.93c37.58-57.49,91.05-86.23,160.42-86.23,63.59,0,112.56,21.84,146.94,65.52,34.36,43.68,51.55,103.42,51.55,179.21,0,82.22-20.08,148.22-60.22,198-40.15,49.79-93.78,74.67-160.91,74.67-60.7,0-106.63-23.12-137.78-69.37ZM2225.4,1135.3v50.58c0,31.8,9.15,58.13,27.46,79.01,18.31,20.88,41.75,31.31,70.34,31.31,34.69,0,61.58-13.41,80.69-40.23,19.1-26.81,28.66-64.8,28.66-113.94,0-40.78-8.75-72.66-26.26-95.63-17.51-22.96-42.48-34.45-74.91-34.45-30.52,0-55.81,11.4-75.88,34.2-20.08,22.81-30.11,52.51-30.11,89.12Z"/>
+          <path class="letra" style="--i:2" d="M2706.6,854c-25.7,0-46.73-7.63-63.11-22.88-16.38-15.25-24.57-33.96-24.57-56.12s8.19-41.43,24.57-55.88c16.38-14.45,37.41-21.68,63.11-21.68s47.13,7.23,63.35,21.68c16.21,14.45,24.33,33.08,24.33,55.88s-8.11,42.08-24.33,56.85c-16.22,14.78-37.34,22.16-63.35,22.16ZM2782.72,1400.07h-152.23v-493.32h152.23v493.32Z"/>
+          <path class="letra" style="--i:3" d="M3312.95,1401.27h-151.75v-274.12c0-76.43-27.3-114.66-81.9-114.66-26.34,0-48.02,10.12-65.04,30.35-17.03,20.23-25.53,45.93-25.53,77.08v281.34h-152.23v-493.32h152.23v78.04h1.93c36.29-60.05,89.12-90.09,158.5-90.09,109.19,0,163.8,67.77,163.8,203.3v302.06Z"/>
+          <path class="letra" style="--i:4" d="M3822.68,1185.92h-321.81c5.13,71.62,50.26,107.43,135.37,107.43,54.27,0,101.97-12.84,143.08-38.54v109.84c-45.61,24.41-104.86,36.61-177.77,36.61-79.66,0-141.48-22.08-185.48-66.24-44-44.16-66-105.75-66-184.75s23.76-146.77,71.3-194.63c47.53-47.85,105.99-71.78,175.36-71.78s127.58,21.36,166.93,64.07c39.34,42.72,59.02,100.69,59.02,173.91v64.07ZM3681.52,1092.46c0-70.65-28.59-105.99-85.75-105.99-24.41,0-45.53,10.12-63.35,30.35-17.82,20.23-28.66,45.45-32.52,75.64h181.62Z"/>
+          <path class="letra" style="--i:5" d="M4130.2,1399.55c-27.14.27-56.06,1.1-101.35,1.1-107.27,0-160.91-55.72-160.91-167.17v-336.03h-79.97v-112.25h79.97v-56.43l151.75-61.37v117.8h110.8v112.25h-110.8v309.53c0,51.39,20.57,73.31,61.18,77.08,16.07,1.49,32.85,3.02,51.37,2.63l-2.06,112.85Z"/>
+        </g>
+      </g>
+      <circle class="destello" cx="1771.9" cy="447.6" r="260" fill="url(#splash-destello)"/>
+    </svg>
+  </div>
+  <i class="splash-aro"></i>
+</div>
+<div class="lienzo" aria-hidden="true"><canvas id="lienzo" data-modo="latido"></canvas></div>
+<div class="progreso" aria-hidden="true"></div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="Main.dc.html" aria-label="Vibinet, inicio"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet"></a>
+    <nav aria-label="Principal">
+      <a href="Main.dc.html">Inicio</a>
+      <a href="Directorio.dc.html">Directorio</a>
+      <a href="Sobre.dc.html" aria-current="page">Sobre nosotros</a>
+      <a href="Contacto.dc.html">Contacto</a>
+    </nav>
+    <div class="acts">
+      <a class="entrar" href="U_Login.dc.html">Iniciar sesión</a>
+      <a class="btn btn-mint" href="U_Registro.dc.html"><span>Registrarme</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="menu-movil" aria-label="Menú">
+  <a href="Main.dc.html">Inicio</a>
+  <a href="Directorio.dc.html">Directorio</a>
+  <a href="Sobre.dc.html">Sobre nosotros</a>
+  <a href="Contacto.dc.html">Contacto</a>
+  <a href="U_Login.dc.html">Iniciar sesión</a>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero dividido" data-linea="0@arriba">
+    <div class="wrap hero-grid">
+      <div class="hero-in">
+        <span class="eyebrow entra">Quiénes somos</span>
+        <h1><span class="linea"><span>Salud simple</span></span><span class="linea"><span>y <em>confiable</em></span></span></h1>
+        <p class="lead entra d1">Te conectamos con el especialista que necesitas, sin llamadas ni esperas.</p>
+        <div class="hero-acciones entra d2">
+          <a class="btn btn-mint" href="Directorio.dc.html"><span>Explorar directorio</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="btn btn-line" href="Main.dc.html#como"><span>Cómo funciona</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="hero-media entra d3">
+        <div class="hero-escena"><div class="foto-ficha f1" aria-hidden="true"><span class="i"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Perfil verificado</b><small>Cédula y colegio revisados</small></span></div><img class="hero-foto" src="img/hero-sobre-equipo.png" alt="Equipo de profesionales de salud de Vibinet"><div class="foto-ficha f2" aria-hidden="true"><span class="i"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Cita confirmada</b><small>Jueves 16 · 10:30 a. m.</small></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión -->
+  <section class="manifiesto" data-linea="1@arriba">
+    <div class="wrap">
+      <span class="eyebrow rv">Nuestra misión</span>
+      <p class="texto-scroll" data-acentos="complicado. verificados minutos.">Agendar una cita médica no debería ser complicado. Por eso construimos un directorio de especialistas verificados donde agendas en minutos.</p>
+    </div>
+  </section>
+
+  <!-- Para quién -->
+  <section class="publicos" data-linea="2@arriba">
+    <div class="wrap publicos-grid">
+      <article class="publico rv">
+        <div class="foto"><img data-parallax="0.12" src="img/sobre-pacientes.jpg" alt="Odontóloga sonriendo con un modelo dental">
+          <!-- Video para pacientes: data-video="video/pacientes.mp4" (o YouTube / Vimeo) -->
+          <button class="video-chip" type="button" data-video="" data-titulo="Vibinet para pacientes" data-duracion="1:10"><span class="video-play mini"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span><b>Ver video</b><small>Para pacientes · 1:10</small></span></button></div>
+        <div class="fila">
+          <div><span class="tipo">Para pacientes</span><h3>Encuentra, compara y agenda</h3><p>Para ti y para tu familia.</p></div>
+          <a class="btn btn-line" href="U_Registro.dc.html"><span>Crear cuenta</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </article>
+      <article class="publico rv" style="--d:.12s">
+        <div class="foto"><img data-parallax="0.16" src="img/sobre-profesionales.jpg" alt="Médico organizando su consulta en la computadora">
+          <!-- Video para profesionales: el mismo del inicio (data-video="video/profesionales.mp4", o YouTube / Vimeo) -->
+          <button class="video-chip" type="button" data-video="" data-titulo="Vibinet para profesionales" data-duracion="2:10"><span class="video-play mini"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span><b>Ver video</b><small>Para profesionales · 2:10</small></span></button></div>
+        <div class="fila">
+          <div><span class="tipo">Para profesionales</span><h3>Tu consulta en un solo lugar</h3><p>Agenda, pacientes y facturación.</p></div>
+          <a class="btn btn-line" href="P_Registro.dc.html"><span>Registrar consultorio</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="valores">
+    <div class="wrap">
+      <div class="valores-cab">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <span class="eyebrow rv">Valores</span>
+          <h2 class="h2">Lo que nos guía</h2>
+        </div>
+        <p class="lead rv">Cuatro ideas detrás de cada decisión.</p>
+      </div>
+      <div class="valores-grid">
+        <div class="valor rv"><span class="n">01</span><h3>Confianza</h3><p>Cada profesional pasa por una verificación de credenciales y especialidad.</p></div>
+        <div class="valor rv" style="--d:.08s"><span class="n">02</span><h3>Simplicidad</h3><p>Agendar una cita debe tomar minutos, no días.</p></div>
+        <div class="valor rv" style="--d:.16s"><span class="n">03</span><h3>Accesibilidad</h3><p>Médicos, psicólogos, nutricionistas y más, en un solo lugar.</p></div>
+        <div class="valor rv" style="--d:.24s"><span class="n">04</span><h3>Cercanía</h3><p>Te acompañamos antes, durante y después de tu cita.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verificación -->
+  <section class="verificacion">
+    <div class="wrap verif-grid">
+      <div class="verif-izq">
+        <span class="eyebrow rv">Verificación</span>
+        <h2 class="h2">Cómo verificamos a cada profesional</h2>
+        <p class="lead rv">Para que sepas que quien te atiende es quien dice ser.</p>
+      </div>
+      <ol class="linea-tiempo">
+        <li class="hito"><span class="n">01</span><h3>Identidad</h3><p>Confirmamos su identidad con un documento oficial.</p></li>
+        <li class="hito"><span class="n">02</span><h3>Credenciales</h3><p>Revisamos su cédula y su inscripción en el colegio.</p></li>
+        <li class="hito"><span class="n">03</span><h3>Especialidad</h3><p>Comprobamos que coincida con su formación.</p></li>
+        <li class="hito"><span class="n">04</span><h3>Seguimiento</h3><p>Revisamos cada perfil y escuchamos a los pacientes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Historias en video: verticales (data-formato="vertical"). Para poner cada video: data-video="video/historia-valeria.mp4" (o YouTube / Vimeo). -->
+  <section class="historias">
+    <div class="wrap">
+      <div class="video-cab">
+        <div>
+          <span class="eyebrow rv">Historias</span>
+          <h2 class="h2">Lo cuentan<br>ellos</h2>
+        </div>
+        <p class="lead rv">Especialistas que ya atienden con Vibinet.</p>
+      </div>
+      <div class="historias-grid">
+        <figure class="video historia rv" data-formato="vertical" data-video="" data-titulo="La historia de la Dra. Valeria Mora" data-duracion="0:48">
+          <button class="video-marco" type="button" aria-label="Reproducir video: La historia de la Dra. Valeria Mora, 0:48">
+            <span class="video-portada con-foto"><img data-parallax="0.12" src="img/pro-valeria-mora.jpg" alt=""></span>
+            <span class="video-dur">0:48</span>
+            <span class="video-info"><span class="video-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="video-txt"><span class="video-etq">Anestesia Pediátrica · Masaya</span><span class="video-tit">Dra. Valeria Mora</span></span></span>
+          </button>
+        </figure>
+        <figure class="video historia rv" style="--d:.12s" data-formato="vertical" data-video="" data-titulo="La historia de la Dra. Lucía Herrera" data-duracion="1:05">
+          <button class="video-marco" type="button" aria-label="Reproducir video: La historia de la Dra. Lucía Herrera, 1:05">
+            <span class="video-portada con-foto"><img data-parallax="0.18" src="img/pro-lucia-herrera.jpg" alt=""></span>
+            <span class="video-dur">1:05</span>
+            <span class="video-info"><span class="video-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="video-txt"><span class="video-etq">Cardiología · Managua</span><span class="video-tit">Dra. Lucía Herrera</span></span></span>
+          </button>
+        </figure>
+        <figure class="video historia rv" style="--d:.24s" data-formato="vertical" data-video="" data-titulo="La historia del Lic. Andrés Vargas" data-duracion="0:52">
+          <button class="video-marco" type="button" aria-label="Reproducir video: La historia del Lic. Andrés Vargas, 0:52">
+            <span class="video-portada con-foto"><img data-parallax="0.1" src="img/pro-andres-vargas.jpg" alt=""></span>
+            <span class="video-dur">0:52</span>
+            <span class="video-info"><span class="video-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="video-txt"><span class="video-etq">Fisioterapia · Managua</span><span class="video-tit">Lic. Andrés Vargas</span></span></span>
+          </button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre" data-linea="2@abajo 3@centro">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow rv">¿Quieres saber más?</span>
+      <h2>Escríbenos o conoce a <em>nuestros profesionales.</em></h2>
+      <div class="acciones rv">
+        <a class="btn btn-mint" href="Directorio.dc.html"><span>Explorar directorio</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-line" href="Contacto.dc.html"><span>Contáctanos</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <a class="logo" href="Main.dc.html"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet"></a>
+        <p style="max-width:300px">El directorio para encontrar especialistas de salud verificados y agendar tu cita en minutos.</p>
+        <div class="redes">
+          <a href="https://www.facebook.com" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+          <a href="https://www.tiktok.com" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.5 2.5 4.5 5 5"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Pacientes</h4><ul><li><a href="U_Login.dc.html">Iniciar sesión</a></li><li><a href="U_Registro.dc.html">Crear cuenta</a></li><li><a href="Directorio.dc.html">Buscar especialista</a></li></ul></div>
+      <div><h4>Profesionales</h4><ul><li><a href="P_Login.dc.html">Ingresar</a></li><li><a href="P_Registro.dc.html">Registrar consultorio</a></li><li><a href="Terminos.html">Términos y condiciones</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:hola@vibinet.com">hola@vibinet.com</a></li><li><a href="tel:+50689393939">+506 8939-3939</a></li><li>Lun a sáb · 7:00 a. m. – 7:00 p. m.</li></ul></div>
+    </div>
+    <div class="pie-base"><span>2026 © Vibinet · Todos los derechos reservados</span><span>Conectamos vida y bienestar.</span></div>
+  </div>
+</footer>
+
+<script src="sitio.js?v=19"></script>
+<script type="module" src="constelacion.js?v=17"></script>
+</body>
+</html>

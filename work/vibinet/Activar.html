@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Activar cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+<style>
+.act { max-width: 480px; margin: 24px auto; padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; border-radius: 28px; }
+.act h1 { font-size: 30px; font-weight: 700; }
+.act p { margin: 0 0 6px; font-size: 16px; line-height: var(--interlineado-texto); color: var(--mut); }
+.act p b { color: var(--navy); }
+.act-ic { width: 72px; height: 72px; border-radius: 24px; background: var(--mint); color: #083048; display: flex; align-items: center; justify-content: center; }
+.act-ic.bad { background: var(--red-bg); color: var(--red); }
+.act-f { width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.act-b { margin-top: 6px; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 560px) { .act { padding: 28px 20px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+var ic = Kit.ic;
+var tipo = /pro/.test(location.search) ? 'pro' : 'pac';
+var login = tipo === 'pro' ? 'P_Login.dc.html' : 'U_Login.dc.html';
+var correo = tipo === 'pro' ? 'valeria.mora@vibinet.com' : 'mariana.lopez@correo.com';
+function vista(estado) {
+  var c = {
+    espera: ['mail', 'Revisa tu correo', 'Te enviamos un enlace para activar tu cuenta a <b>' + correo + '</b>. Ábrelo desde tu celular o tu computadora para terminar el registro.', true],
+    ok: ['check', '¡Tu cuenta está activa!', 'Ya puedes iniciar sesión con tu correo y contraseña.', false],
+    exp: ['alert', 'El enlace venció', 'Los enlaces de activación son válidos por 24 horas. Pide uno nuevo y revisa tu bandeja de entrada.', true]
+  }[estado];
+  document.getElementById('act').innerHTML =
+    '<span class="act-ic' + (estado === 'exp' ? ' bad' : '') + '">' + ic(c[0], 28) + '</span><h1>' + c[1] + '</h1><p>' + c[2] + '</p>' +
+    (estado === 'ok' ? '<a class="btn navy" href="' + login + '" style="width:100%;height:52px">Iniciar sesión</a>' :
+      '<form id="re" class="act-f" novalidate>' + Kit.field({ key: 'mail', label: 'Correo electrónico', type: 'email', value: correo }) +
+      '<button class="btn navy" type="submit" style="width:100%;height:52px">' + ic('send') + 'Reenviar correo</button></form>' +
+      '<button class="btn ghost" type="button" data-sim style="width:100%">Simular: abrí el enlace del correo</button>') +
+    '<a href="' + login + '" class="act-b">' + ic('arrowL', 14) + ' Volver a iniciar sesión</a>';
+}
+Kit.page({ portal: 'pub', active: '', title: 'Activar cuenta', body: '<div class="act card" id="act"></div>' });
+vista(/expirado/.test(location.search) ? 'exp' : /activada/.test(location.search) ? 'ok' : 'espera');
+document.addEventListener('submit', function (e) {
+  if (e.target.id !== 're') return;
+  e.preventDefault();
+  var b = e.target.querySelector('button'), m = Kit.read(e.target).mail;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { e.target.querySelector('input').focus(); return; }
+  b.disabled = true; b.textContent = 'Enviando…';
+  setTimeout(function () { vista('espera'); Kit.toast('Te enviamos un nuevo enlace de activación'); }, 700);
+});
+document.addEventListener('click', function (e) { if (e.target.closest('[data-sim]')) vista('ok'); });
+</script>
+</body>
+</html>

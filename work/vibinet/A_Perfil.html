@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Mi perfil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+<style>@media (max-width: 900px) { .pf-cols { grid-template-columns: 1fr !important; } }</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+var ic = Kit.ic;
+Kit.page({ portal: 'adm', active: '', title: 'Mi perfil', body:
+  '<div class="ph"><div><h1>Mi perfil</h1><p>Administra tu contraseña de acceso.</p></div></div>' +
+  '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px" class="pf-cols">' +
+    '<section class="panel" style="display:flex;flex-direction:column;gap:18px">' +
+      '<div style="display:flex;align-items:center;gap:16px"><span class="av" style="width:72px;height:72px;font-size:24px">AS</span>' +
+      '<div><h2 style="font-size:22px">Andrea Solís</h2><span class="chip info" style="margin-top:6px">Administrador</span></div></div>' +
+      [['Correo', 'andrea.solis@vibinet.com', 'mail'], ['Teléfono', '+506 8888-0101', 'phone'], ['País', 'Costa Rica', 'globe'], ['Último acceso', 'Hoy, 8:42 a. m.', 'clock']].map(function (x) {
+        return '<div style="display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--br2)"><span class="pi" style="width:36px;height:36px;border-radius:12px;background:var(--bg2);color:var(--teal);display:flex;align-items:center;justify-content:center">' + ic(x[2]) + '</span>' +
+          '<div><small style="color:var(--mut);font-size:12px">' + x[0] + '</small><div style="color:var(--navy);font-weight:700">' + x[1] + '</div></div></div>';
+      }).join('') +
+    '</section>' +
+    '<section class="panel"><h2><span class="pi">' + ic('lock', 18) + '</span>Cambiar contraseña</h2>' +
+      '<form id="pw" style="display:flex;flex-direction:column;gap:14px;margin-top:20px" novalidate>' +
+        Kit.field({ key: 'a', label: 'Contraseña actual', type: 'password', placeholder: '••••••••' }) +
+        Kit.field({ key: 'b', label: 'Nueva contraseña', type: 'password', placeholder: 'Mínimo 6 caracteres' }) +
+        Kit.field({ key: 'c', label: 'Confirmar contraseña', type: 'password', placeholder: 'Repite la contraseña' }) +
+        '<p id="pw-err" style="display:none;margin:0;padding:12px 14px;border-radius:14px;background:var(--red-bg);color:var(--red);font-size:14px;font-weight:600"></p>' +
+        '<div style="display:flex;justify-content:flex-end"><button class="btn navy" type="submit">' + ic('check') + 'Cambiar contraseña</button></div>' +
+      '</form></section>' +
+  '</div>'
+});
+document.getElementById('pw').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = Kit.read(this), err = document.getElementById('pw-err');
+  var msg = !d.a ? 'Ingresa tu contraseña actual.' : d.b.length < 6 ? 'La nueva contraseña debe tener al menos 6 caracteres.' : d.b !== d.c ? 'Las contraseñas no coinciden.' : '';
+  err.style.display = msg ? 'block' : 'none'; err.textContent = msg;
+  if (!msg) { this.reset(); Kit.toast('Contraseña actualizada'); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+<style>@media (max-width: 1000px) { .dash-cols { grid-template-columns: 1fr !important; } } @media (max-width: 760px) { .ph h1 span { display: block; } }</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+var ic = Kit.ic, esc = Kit.esc;
+var MOD = [
+  ['Especialidades', 'Catálogo oficial y propuestas', 'A_Especialidades.html', 'steth', '2 propuestas'],
+  ['Profesionales', 'Cuentas, planes y suspensiones', 'A_Profesionales.html', 'users', '5 registrados'],
+  ['Personas', 'Pacientes registrados', 'A_Personas.html', 'user', '6 registradas'],
+  ['Pagos', 'Comprobantes por revisar', 'A_Pagos.html', 'wallet', '2 pendientes'],
+  ['Suscripciones', 'Planes activos y vencimientos', 'A_Suscripciones.html', 'repeat', '1 por vencer'],
+  ['Planes', 'Precios por país', 'A_Planes.html', 'gem', '6 planes'],
+  ['Negocios', 'Clínicas, farmacias y laboratorios', 'A_Negocios.html', 'store', '6 en el mapa'],
+  ['Usuarios', 'Accesos al panel', 'A_Usuarios.html', 'shield', '4 usuarios']
+];
+var PAG = [['Dr. Ricardo Pineda', 'Profesional CR', '₡ 19,900', 'SINPE Móvil'], ['Dra. Lucía Herrera Solís', 'Profesional NI', 'C$ 1,300', 'Transferencia']];
+var REG = [['Luis Fernando Arce', 'Persona', '01 oct'], ['Dr. Ricardo Pineda', 'Profesional', '28 sept'], ['Daniela Rocha Pérez', 'Persona', '22 sept'], ['Jorge Castillo Vega', 'Persona', '20 sept']];
+Kit.page({ portal: 'adm', active: 'dashboard', title: 'Dashboard', body:
+  '<div class="ph"><div><h1>Hola, Andrea. <span style="color:var(--teal)">Tienes 2 pagos por revisar.</span></h1><p>Lunes 6 de octubre · Resumen de la plataforma</p></div>' +
+  '<div class="acts"><a class="btn mint" href="A_Pagos.html">' + ic('wallet') + 'Revisar pagos</a></div></div>' +
+  '<div class="stats">' +
+    '<div class="stat dark"><span class="lb">Profesionales activos ' + ic('steth', 18) + '</span><span class="vl">3</span><small>1 pendiente de aprobación · 1 suspendido</small></div>' +
+    '<div class="stat"><span class="lb">Personas ' + ic('user', 18) + '</span><span class="vl">6</span><small>+3 este mes</small></div>' +
+    '<div class="stat"><span class="lb">Pagos pendientes ' + ic('wallet', 18) + '</span><span class="vl">2</span><small><a href="A_Pagos.html" style="font-weight:700;text-decoration:none">Revisar →</a></small></div>' +
+    '<div class="stat"><span class="lb">Por vencer ' + ic('repeat', 18) + '</span><span class="vl">1</span><small>Suscripción vence el 08 oct</small></div>' +
+  '</div>' +
+  '<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px" class="dash-cols">' +
+    '<section class="panel"><h2><span class="pi">' + ic('grid', 18) + '</span>Accesos directos</h2>' +
+      '<div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">' + MOD.map(function (m) {
+        return '<a class="tile" href="' + m[2] + '" style="text-decoration:none;padding:16px"><div class="top"><span class="bi">' + ic(m[3], 18) + '</span><span class="chip">' + m[4] + '</span></div>' +
+          '<h3 style="font-size:16px">' + m[0] + '</h3><p style="font-size:14px">' + m[1] + '</p></a>';
+      }).join('') + '</div></section>' +
+    '<div style="display:flex;flex-direction:column;gap:20px">' +
+      '<section class="panel"><h2 style="justify-content:space-between"><span style="display:flex;align-items:center;gap:12px"><span class="pi">' + ic('wallet', 18) + '</span>Pagos por revisar</span><a href="A_Pagos.html" style="font-size:14px;text-decoration:none">Ver todos</a></h2>' +
+        PAG.map(function (p) {
+          return '<div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--br2);margin-top:12px"><span class="av">' + Kit.ini(p[0]) + '</span>' +
+            '<div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:16px;display:block">' + esc(p[0]) + '</b><small style="color:var(--mut)">' + esc(p[1]) + ' · ' + esc(p[3]) + '</small></div><b style="color:var(--navy)">' + esc(p[2]) + '</b></div>';
+        }).join('') + '<a class="btn navy" href="A_Pagos.html" style="width:100%;margin-top:8px">' + ic('check') + 'Ir a aprobar</a></section>' +
+      '<section class="panel"><h2><span class="pi">' + ic('users', 18) + '</span>Últimos registros</h2>' +
+        REG.map(function (r) {
+          return '<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--br2);margin-top:10px"><span class="av" style="width:34px;height:34px;font-size:12px">' + Kit.ini(r[0]) + '</span>' +
+            '<div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:14px">' + esc(r[0]) + '</b></div><span class="chip ' + (r[1] === 'Profesional' ? 'info' : '') + '">' + r[1] + '</span><small style="color:var(--mut);width:52px;text-align:right">' + r[2] + '</small></div>';
+        }).join('') + '</section>' +
+    '</div>' +
+  '</div>'
+});
+</script>
+</body>
+</html>

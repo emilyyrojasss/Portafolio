@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Roles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Roles', active: 'seguridad', group: 'seguridad', tab: 'roles',
+  subtitle: 'Definen qué puede hacer cada tipo de cuenta.',
+  search: 'Buscar por nombre…', newLabel: 'Nuevo rol', noun: 'rol', deleteTitle: '¿Eliminar rol?',
+  deleteBody: function (r) { return r.usuarios ? 'Hay <b>' + r.usuarios + '</b> usuarios con el rol ' + Kit.esc(r.nombre) + '. Asígnales otro rol antes de eliminarlo.' : 'Se eliminará el rol <b>' + Kit.esc(r.nombre) + '</b>.'; },
+  columns: [
+    { key: 'nombre', label: 'Rol', type: 'icon', icon: 'ic', sub: 'desc' }, { key: 'usuarios', label: 'Usuarios', type: 'strong' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  defaults: { usuarios: 0, estado: 'Activo', ic: 'key' },
+  form: [
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: Editor de contenido', required: true, full: true },
+    { key: 'desc', label: 'Descripción', placeholder: 'Qué puede hacer este rol', full: true },
+    { key: 'estado', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], value: 'Activo' }
+  ],
+  rows: [
+    { nombre: 'Administrador', desc: 'Acceso completo al panel', usuarios: 2, estado: 'Activo', ic: 'shield' },
+    { nombre: 'Profesional', desc: 'Portal profesional: agenda, clientes y facturación', usuarios: 5, estado: 'Activo', ic: 'steth' },
+    { nombre: 'Persona', desc: 'Portal de paciente: citas, familia y expediente', usuarios: 6, estado: 'Activo', ic: 'user' },
+    { nombre: 'Soporte', desc: 'Consulta de cuentas y suscripciones', usuarios: 1, estado: 'Activo', ic: 'msg' },
+    { nombre: 'Finanzas', desc: 'Revisión y aprobación de pagos', usuarios: 1, estado: 'Inactivo', ic: 'wallet' }
+  ]
+});
+</script>
+</body>
+</html>

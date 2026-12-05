@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Nueva disponibilidad</title>
+<script src="./support.js?v=1791470019"></script>
+<script src="./prototipo.js?v=1791470022"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+h1,h2,h3{font-family:'Neue Montreal','Plus Jakarta Sans',-apple-system,sans-serif}
+body{margin:0;font-family:'Corporative','Plus Jakarta Sans',-apple-system,"Helvetica Neue",Arial,sans-serif;color:#E9F4F6;background:#083048;-webkit-font-smoothing:antialiased}
+a{color:#C5FDFF}a:hover{color:#FFFFFF}
+.navd:hover{color:#C5FDFF!important;background:#105974!important}
+.primary:hover{background:#146F8B!important;border-color:#6DB6C5!important;color:#FFFFFF!important}
+.navp:hover{color:#C5FDFF!important}
+.navyb:hover{background:#0D4963!important;color:#FFFFFF!important}
+.mint:hover{background:#E9F4F6!important;color:#FFFFFF!important}
+.outline:hover{background:#105974!important}
+.ghost:hover{background:#105974!important}
+.gdark:hover{background:rgba(255,255,255,0.12)!important}
+.tile{transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px)}
+.row:hover{background:#105974!important}
+.card-h:hover{border-color:#6DB6C5!important}
+.slot:hover{filter:brightness(.95)}
+.fl:hover{color:#FFFFFF!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#6DB6C5!important;box-shadow:0 0 0 4px rgba(20,111,139,.16)}
+input::placeholder,textarea::placeholder{color:#8BA2AD}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1340px; display: flex; flex-direction: column; background: #083048; overflow: hidden; position: relative">
+<div style="position: relative; z-index: 3; flex-shrink: 0"><header style="position: relative; z-index: 3; height: 80px; box-sizing: border-box; background: #0D4963; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: center"><div style="width: 1200px; display: flex; align-items: center; justify-content: space-between">
+<a href="P_Inicio.dc.html" aria-label="Vibinet, inicio" style="display: flex; align-items: center; text-decoration: none"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 26px; width: auto; display: block"></a>
+<nav aria-label="Principal" style="display: flex; gap: 28px; align-items: center">
+<a class="navp" href="P_Inicio.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>Inicio</a>
+<a class="navp" href="P_Agenda.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>Agenda</a>
+<a class="navp" href="P_Clientes.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Clientes</a>
+<a class="navp" href="P_Facturacion.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M14 8h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3M12 7v1M12 14v1"></path></svg>Facturación</a>
+<a class="navp" href="P_Atenciones.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg>Atenciones</a>
+<a class="navp" href="P_ConfPerfil.dc.html" aria-current="page" style="position: relative; height: 40px; font-size: 16px; color: #C5FDFF; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>Configuración<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; border-radius: 3px; background: #ACFEC0"></span></a>
+</nav>
+<a class="outline" href="P_MiPerfil.dc.html" style="height: 48px; padding: 0 14px 0 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); text-decoration: none; display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<span style="width: 38px; height: 38px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">VM</span>
+<span style="font-size: 14px; font-weight: 600">Dra. Valeria Mora</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+</div></header></div>
+<section style="position: relative; flex-shrink: 0; width: 1200px; margin: 36px auto 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="P_ConfDisponibilidad.dc.html" style="align-self: flex-start; height: 32px; padding: 0 12px 0 6px; margin-left: -6px; border-radius: 999px; color: #C5FDFF; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Disponibilidad</a>
+<h1 style="margin: 0; font-size: 42px; font-weight: 600; color: #FFFFFF">Nueva disponibilidad</h1>
+<p style="margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: #B8C9D0; max-width: 620px">Indica dónde atiendes y en qué días y horarios.</p>
+</div>
+
+</section><main style="flex-shrink: 0; display: flex; justify-content: center; padding: 32px 0 56px"><div style="width: 1200px; display: flex; flex-direction: column; gap: 20px"><div style="display: flex; gap: 20px; align-items: flex-start"><div style="flex-grow: 1"><div style="background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 28px; box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 999px; background: #083048; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">Lugar de atención</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px"><div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Nombre del lugar</label><input type="text" placeholder="Ej: Clínica Occidente" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%"></div><div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Modalidad</label><select style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer"><option>Presencial</option><option>Virtual</option></select></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Dirección</label><input type="text" placeholder="Ej: Catedral 300 m al sur" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px"><div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Ciudad</label><input type="text" placeholder="Ej: León" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%"></div><div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">País</label><select style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer"><option>Nicaragua</option><option>Costa Rica</option></select></div></div>
+<div style="height: 1px; background: #12627E"></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 999px; background: #083048; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">Días y horario</span><span style="font-size: 14px; color: #B8C9D0">Toca los días en que atiendes.</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{ d.toggle }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">{{ d.short }}</button></sc-for>
+</div>
+<sc-for list="{{ blocks }}" as="bl" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 1fr 1fr 44px; gap: 10px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Desde</label><select value="{{ bl.from }}" onChange="{{ bl.onFrom }}" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer"><option value="0">7:00 a. m.</option><option value="1">8:00 a. m.</option><option value="2">9:00 a. m.</option><option value="3">10:00 a. m.</option><option value="4">11:00 a. m.</option><option value="5">12:00 p. m.</option><option value="6">1:00 p. m.</option><option value="7">2:00 p. m.</option><option value="8">3:00 p. m.</option><option value="9">4:00 p. m.</option><option value="10">5:00 p. m.</option><option value="11">6:00 p. m.</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Hasta</label><select value="{{ bl.to }}" onChange="{{ bl.onTo }}" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer"><option value="1">8:00 a. m.</option><option value="2">9:00 a. m.</option><option value="3">10:00 a. m.</option><option value="4">11:00 a. m.</option><option value="5">12:00 p. m.</option><option value="6">1:00 p. m.</option><option value="7">2:00 p. m.</option><option value="8">3:00 p. m.</option><option value="9">4:00 p. m.</option><option value="10">5:00 p. m.</option><option value="11">6:00 p. m.</option><option value="12">7:00 p. m.</option></select></div>
+<button class="ghost cancelar" type="button" onClick="{{ bl.rm }}" aria-label="Quitar bloque" style="width: 44px; height: 48px; border: none; border-radius: 14px; background: transparent; color: #B8C9D0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+</div></sc-for>
+<button type="button" class="ghost" onClick="{{ addBlock }}" style="align-self: flex-start; height: 40px; padding: 0 14px; margin-top: -8px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Agregar bloque</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px"><div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Duración de cada cita</label><select style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer"><option>30 min</option><option>15 min</option><option>45 min</option><option>60 min</option></select></div><div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Descanso entre citas</label><select style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer"><option>Sin descanso</option><option>5 min</option><option>10 min</option><option>15 min</option></select></div></div>
+<div style="display: flex; justify-content: flex-end; gap: 10px"><a class="outline cancelar" href="P_ConfDisponibilidad.dc.html" style="height: 46px; padding: 0 20px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Cancelar</a><button class="primary" type="button" onClick="{{ save }}" style="height: 46px; padding: 0 20px; border-radius: 999px; background: #083048; color: #FFFFFF; border: 1px solid rgba(233,244,246,0.45); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; "><span style="color: #ACFEC0; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Guardar disponibilidad</button></div>
+</div></div></div><div style="width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #083048; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase; color: #ACFEC0">Tu semana</span>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; font-size: 14px; font-weight: 700; color: #FFFFFF">{{ d.short }}</span><span style="flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); position: relative; overflow: hidden"><sc-for list="{{ d.bars }}" as="b" hint-placeholder-count="2"><span style="{{ b.style }}"></span></sc-for></span></div></sc-for>
+<span style="font-size: 14px; color: #B8C9D0">{{ hours }} disponibles por semana · 7:00 a. m. – 7:00 p. m.</span>
+</div>
+<div style="background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 22px; box-sizing: border-box; "><div style="display: flex; gap: 12px; align-items: flex-start"><span style="color: #C5FDFF; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg></span><span style="font-size: 14px; line-height: var(--interlineado-texto); color: #E9F4F6">Los pacientes solo podrán reservar en estos horarios. Puedes bloquear días puntuales desde tu agenda.</span></div></div>
+</div></div></div></main><footer style="height: 64px; flex-shrink: 0; margin-top: auto; background: #083048; display: flex; justify-content: center">
+<div style="width: 1200px; display: flex; align-items: center; justify-content: space-between">
+<img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 20px; width: auto; display: block">
+<div style="font-size: 14px; color: #B8C9D0">2026 © Vibinet · Todos los derechos reservados</div>
+</div>
+</footer>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 40; height: 52px; padding: 0 22px 0 10px; border-radius: 999px; background: #083048; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 50px rgba(8,48,72,0.35); white-space: nowrap"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ toastMsg }}</div></sc-if>
+<sc-if value="{{ hasCf }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 200px">
+<div role="alertdialog" aria-label="{{ cf.title }}" style="width: 440px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 18px; background: rgba(255,138,128,0.14); color: #FF8A80; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ cf.title }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ cf.body }}</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px"><button class="outline" type="button" onClick="{{ cfNo }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Volver</button><sc-if value="{{ cfBtn }}" hint-placeholder-val="{{ true }}"><button class="primary peligro" type="button" onClick="{{ cfYes }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ cf.ok }}</button></sc-if><sc-if value="{{ cfLink }}" hint-placeholder-val="{{ false }}"><a class="primary" href="{{ cf.href }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; box-sizing: border-box">{{ cf.ok }}</a></sc-if></div>
+</div></div></sc-if>
+<sc-if value="{{ hasInfo }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 170px">
+<div role="dialog" aria-label="{{ info.title }}" style="width: 500px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); overflow: hidden">
+<div style="padding: 24px 28px 0; display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ info.title }}</h2><button class="ghost" type="button" onClick="{{ infoClose }}" aria-label="Cerrar" style="width: 36px; height: 36px; border: none; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div style="padding: 18px 28px 24px; display: flex; flex-direction: column">
+<sc-for list="{{ info.rows }}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 14px"><span style="color: #B8C9D0">{{ r.k }}</span><span style="font-weight: 700; color: #FFFFFF; text-align: right">{{ r.v }}</span></div></sc-for>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 14px 16px; border-radius: 16px; background: #105974; font-size: 14px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ info.note }}</p></sc-if>
+</div>
+<div style="padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: flex-end"><button class="primary" type="button" onClick="{{ infoClose }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #083048; color: #FFFFFF; border: 1px solid rgba(233,244,246,0.45); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Cerrar</button></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1340}}'>
+class Component extends DCLogic {
+  say(m) { this.setState({ toastMsg: m }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toastMsg: null }), 2600); }
+  componentWillUnmount() { clearTimeout(this._tt); }
+  renderVals() {
+    const st = this.state || {};
+    const v = this.vals ? this.vals() : {};
+    const A = {};
+    const RS = {};
+    const q = (st.q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    const gone = st.gone || {};
+    const rs = {}, cnt = {};
+    Object.keys(RS).forEach((k) => { const hide = !!gone[k] || (!!q && !!RS[k] && !RS[k].includes(q)); rs[k] = hide ? 'display: none;' : ''; const g = k.split('_')[0]; cnt[g] = (cnt[g] || 0) + (hide ? 0 : 1); });
+    const acts = {};
+    Object.keys(A).forEach((n) => { const a = A[n]; acts[n] = () => {
+      if (a.ask) this.setState({ cf: { title: a.ask[0], body: a.ask[1], ok: a.ask[2], say: a.say || '', rm: a.rm || '', href: a.href || '' } });
+      else if (a.info) this.setState({ info: { title: a.info[0], rows: a.info[1].map((r) => ({ k: r[0], v: r[1] })), note: a.info[2] || '' } });
+      else { if (a.then && typeof v[a.then] === 'function') v[a.then](); if (a.rm) this.setState({ gone: { ...(this.state.gone || {}), [a.rm]: true } }); if (a.say) this.say(a.say); }
+    }; });
+    const cf = st.cf || { title: '', body: '', ok: '', href: '' };
+    const info = st.info || { title: '', rows: [], note: '' };
+    return Object.assign({
+      hasToast: !!st.toastMsg, toastMsg: st.toastMsg || '',
+      hasCf: !!st.cf, cfLink: !!cf.href, cfBtn: !cf.href, cf,
+      cfNo: () => this.setState({ cf: null }),
+      cfYes: () => { const c = this.state.cf; const patch = { cf: null }; if (c && c.rm) patch.gone = { ...(this.state.gone || {}), [c.rm]: true }; this.setState(patch); if (c && c.say) this.say(c.say); },
+      hasInfo: !!st.info, info, hasNote: !!info.note, infoClose: () => this.setState({ info: null }),
+      rs, cnt, onQ: (e) => this.setState({ q: e.target.value })
+    }, acts, v);
+  }
+  constructor(p) { super(p); this.state = { on: { L: true, M: true, X: true, J: true, V: true, S: false, D: false }, bl: [[1, 5], [7, 10]] }; }
+  vals() {
+    const H = ['7:00 a. m.', '8:00 a. m.', '9:00 a. m.', '10:00 a. m.', '11:00 a. m.', '12:00 p. m.', '1:00 p. m.', '2:00 p. m.', '3:00 p. m.', '4:00 p. m.', '5:00 p. m.', '6:00 p. m.', '7:00 p. m.'];
+    const names = [['L', 'Lun'], ['M', 'Mar'], ['X', 'Mié'], ['J', 'Jue'], ['V', 'Vie'], ['S', 'Sáb'], ['D', 'Dom']];
+    const on = this.state.on, bl = this.state.bl;
+    const setB = (i, k, v) => this.setState({ bl: bl.map((b, j) => { if (j !== i) return b; const n = b.slice(); n[k] = v; if (n[1] <= n[0]) { if (k === 0) n[1] = Math.min(12, n[0] + 1); else n[0] = Math.max(0, n[1] - 1); } return n; }) });
+    const perDay = bl.reduce((a, b) => a + Math.max(0, b[1] - b[0]), 0);
+    const n = Object.values(on).filter(Boolean).length;
+    const bars = bl.map((b) => ({ style: 'position: absolute; top: 0; bottom: 0; left: ' + (b[0] / 12 * 100) + '%; width: ' + (Math.max(0, b[1] - b[0]) / 12 * 100) + '%; background: #ACFEC0; border-radius: 999px;' }));
+    return {
+      hours: (n * perDay) + ' h',
+      days: names.map(([k, s]) => ({
+        short: s, pressed: on[k] ? 'true' : 'false', bars: on[k] ? bars : [],
+        style: 'height: 48px; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on[k] ? 'border: 1px solid rgba(233,244,246,0.45); background: #083048; color: #FFFFFF;' : 'border: 1px solid rgba(255,255,255,0.22); background: #0D4963; color: #FFFFFF;'),
+        toggle: () => this.setState({ on: { ...on, [k]: !on[k] } })
+      })),
+      blocks: bl.map((b, i) => ({
+        from: String(b[0]), to: String(b[1]),
+        onFrom: (e) => setB(i, 0, Number(e.target.value)), onTo: (e) => setB(i, 1, Number(e.target.value)),
+        rm: () => { if (bl.length > 1) this.setState({ bl: bl.filter((_, j) => j !== i) }); else this.say('Necesitas al menos un bloque de horario'); }
+      })),
+      addBlock: () => { const last = bl[bl.length - 1]; if (last[1] >= 12) { this.say('Ya cubres hasta las 7:00 p. m.'); return; } this.setState({ bl: bl.concat([[last[1], Math.min(12, last[1] + 2)]]) }); },
+      save: () => { if (!n) { this.say('Elige al menos un día'); return; } this.say('Disponibilidad guardada · ' + (n * perDay) + ' h por semana'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

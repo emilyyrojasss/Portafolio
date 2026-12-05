@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Planes de suscripción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Planes de suscripción', active: 'config', group: 'config', tab: 'planes',
+  subtitle: function (r) { return r.length + ' planes. Cada plan es específico de un país.'; },
+  search: 'Buscar plan…', newLabel: 'Nuevo plan', noun: 'plan', deleteTitle: '¿Eliminar plan?',
+  deleteBody: function (r) { return 'Se eliminará <b>' + Kit.esc(r.nombre) + '</b>. Las suscripciones activas con este plan se mantienen hasta su vencimiento.'; },
+  filter: { key: 'pais', label: 'País', all: 'Todos los países' }, views: true,
+  columns: [
+    { key: 'nombre', label: 'Plan', type: 'icon', icon: 'ic', def: 'gem', sub: 'descripcion' }, { key: 'pais', label: 'País' },
+    { key: 'precio', label: 'Precio', type: 'strong' }, { key: 'duracion', label: 'Duración' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  tile: function (r, ic, esc) {
+    var f = String(r.caracteristicas || '').split('\n').filter(Boolean);
+    return '<div class="top"><span class="bi">' + ic('gem', 20) + '</span><span class="chip">' + esc(r.pais) + '</span></div>' +
+      '<h3>' + esc(r.nombre) + '</h3><p>' + esc(r.descripcion) + '</p>' +
+      '<div style="font-size:30px;font-weight:700;color:var(--navy)">' + esc(r.precio) + ' <small style="font-size:14px;color:var(--mut);font-weight:600">/ ' + esc(r.duracion) + '</small></div>' +
+      (f.length ? '<div style="display:flex;flex-direction:column;gap:6px;font-size:14px">' + f.map(function (x) { return '<span style="display:flex;gap:8px;align-items:center"><span style="color:var(--teal)">' + ic('check', 14) + '</span>' + esc(x) + '</span>'; }).join('') + '</div>'
+        : '<p>Sin características definidas</p>') +
+      '<span class="chip ' + (r.estado === 'Activo' ? 'ok' : 'off') + '" style="align-self:flex-start">' + esc(r.estado) + '</span>';
+  },
+  defaults: { estado: 'Activo', ic: 'gem' },
+  toRow: function (d) { d.precio = (d.moneda ? d.moneda.split(' ')[0] : '') + ' ' + (d.monto || '0'); d.duracion = (d.dias || '30') + ' días'; return d; },
+  form: [
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: Básico CR', required: true }, { key: 'dias', label: 'Duración (días)', type: 'number', placeholder: '30', value: '30' },
+    { key: 'pais', label: 'País', type: 'select', placeholder: 'Seleccionar país', options: ['Costa Rica', 'Nicaragua'], required: true },
+    { key: 'moneda', label: 'Moneda', type: 'select', placeholder: 'Seleccionar moneda', options: ['₡ CRC', 'C$ NIO', 'US$ USD'] },
+    { key: 'monto', label: 'Precio', type: 'number', placeholder: '0.00' }, { key: 'estado', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], value: 'Activo' },
+    { key: 'descripcion', label: 'Descripción', placeholder: 'Descripción breve del plan', full: true },
+    { key: 'caracteristicas', label: 'Características (una por línea)', type: 'textarea', placeholder: 'Perfil público\nHasta 10 citas/mes\nSoporte básico', full: true }
+  ],
+  rows: [
+    { nombre: 'Básico CR', descripcion: 'Para empezar a recibir citas', pais: 'Costa Rica', precio: '₡ 9,900', duracion: '30 días', estado: 'Activo', caracteristicas: 'Perfil público\nHasta 10 citas/mes\nSoporte básico' },
+    { nombre: 'Profesional CR', descripcion: 'Agenda, expedientes y facturación', pais: 'Costa Rica', precio: '₡ 19,900', duracion: '30 días', estado: 'Activo', caracteristicas: 'Perfil destacado\nCitas ilimitadas\nExpedientes y fichas\nFacturación' },
+    { nombre: 'Anual CR', descripcion: 'Dos meses gratis', pais: 'Costa Rica', precio: '₡ 199,000', duracion: '365 días', estado: 'Activo', caracteristicas: 'Todo lo del plan Profesional\nSoporte prioritario' },
+    { nombre: 'Básico NI', descripcion: 'Para empezar a recibir citas', pais: 'Nicaragua', precio: 'C$ 650', duracion: '30 días', estado: 'Activo', caracteristicas: 'Perfil público\nHasta 10 citas/mes\nSoporte básico' },
+    { nombre: 'Profesional NI', descripcion: 'Agenda, expedientes y facturación', pais: 'Nicaragua', precio: 'C$ 1,300', duracion: '30 días', estado: 'Activo', caracteristicas: 'Perfil destacado\nCitas ilimitadas\nExpedientes y fichas\nFacturación' },
+    { nombre: 'Prueba', descripcion: 'Plan de prueba para nuevos profesionales', pais: 'Nicaragua', precio: 'C$ 0', duracion: '15 días', estado: 'Inactivo', caracteristicas: '' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Agendar cita</title>
+<script src="./support.js?v=1791470019"></script>
+<script src="./prototipo.js?v=1791470022"></script>
+<script src="menu-cuenta.js?v=1"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+h1,h2,h3{font-family:'Neue Montreal','Plus Jakarta Sans',-apple-system,sans-serif}
+body{margin:0;font-family:'Corporative','Plus Jakarta Sans',-apple-system,"Helvetica Neue",Arial,sans-serif;color:#E9F4F6;background:#083048;-webkit-font-smoothing:antialiased}
+a{color:#C5FDFF}a:hover{color:#FFFFFF}
+.navd:hover{color:#C5FDFF!important;background:#105974!important}
+.primary:hover{background:#146F8B!important;border-color:#6DB6C5!important;color:#FFFFFF!important}
+.navp:hover{color:#C5FDFF!important}
+.navyb:hover{background:#0D4963!important;color:#FFFFFF!important}
+.mint:hover{background:#E9F4F6!important;color:#FFFFFF!important}
+.outline:hover{background:#105974!important}
+.ghost:hover{background:#105974!important}
+.gdark:hover{background:rgba(255,255,255,0.12)!important}
+.tile{transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px)}
+.row:hover{background:#105974!important}
+.card-h:hover{border-color:#6DB6C5!important}
+.slot:hover{filter:brightness(.95)}
+.fl:hover{color:#FFFFFF!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#6DB6C5!important;box-shadow:0 0 0 4px rgba(20,111,139,.16)}
+input::placeholder,textarea::placeholder{color:#8BA2AD}
+/* Mapa de especialistas: mapa real (MapLibre + OpenStreetMap) con los mismos colores y pines que el Directorio */
+.u-mapa{position:relative;height:360px;border-radius:20px;overflow:hidden;background:#0B3B55}
+.u-mapa .u-mapa-base{position:absolute;inset:0} /* más fuerte que .maplibregl-map (position: relative), que carga después */
+.u-mapa .maplibregl-canvas{outline:none}
+.u-mapa .maplibregl-ctrl-attrib,.u-mapa .maplibregl-ctrl-attrib.maplibregl-compact{background:rgba(8,48,72,0.72);color:#B8C9D0;font-size:12px;border-radius:6px}
+.u-mapa .maplibregl-ctrl-attrib a{color:#B8C9D0}
+.u-mapa .maplibregl-ctrl-attrib-button{filter:invert(1);opacity:.6}
+.u-pines{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.u-pin{position:absolute;transform:translate(-50%,calc(-100% - 10px));transform-origin:50% 100%;z-index:2;height:38px;padding:0 14px 0 4px;border-radius:6px;display:flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;font-size:14px;font-weight:500;color:#FFFFFF;background:#083048;border:1px solid rgba(255,255,255,0.10);cursor:pointer;pointer-events:auto;transition:transform .35s cubic-bezier(.2,.7,.1,1),background-color .3s,border-color .3s,color .3s}
+.u-pin::before{content:'';position:absolute;left:50%;bottom:-14px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ACFEC0;border:2px solid #083048}
+.u-pin img{width:30px;height:30px;border-radius:4px;object-fit:cover;object-position:center 15%}
+.u-pin:hover,.u-pin.foco{z-index:4;transform:translate(-50%,calc(-100% - 10px)) scale(1.06);background:#ACFEC0;border-color:#ACFEC0;color:#083048}
+.u-zoom{position:absolute;z-index:5;right:16px;bottom:16px;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,0.10);background:rgba(8,48,72,0.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.u-zoom button{width:40px;height:40px;padding:0;border:0;background:transparent;color:#FFFFFF;display:grid;place-items:center;cursor:pointer}
+.u-zoom button+button{border-top:1px solid rgba(255,255,255,0.10)}
+.u-zoom button:hover{background:rgba(255,255,255,0.06);color:#ACFEC0}
+/* Modo claro: el punto y el pin elegido van en petróleo (la menta casi no se ve sobre el mapa claro).
+   !important en el color: tema.css pone texto navy a todo lo que está dentro de la tarjeta hielo */
+:root[data-tema="claro"] .u-mapa{background:#EAF5F2}
+:root[data-tema="claro"] .u-pin::before{background:#146F8B;border-color:#FFFFFF}
+:root[data-tema="claro"] .u-pin:hover,:root[data-tema="claro"] .u-pin.foco{background:#146F8B;border-color:#146F8B;color:#FFFFFF!important}
+:root[data-tema="claro"] .u-zoom button:hover{color:#146F8B!important}
+:root[data-tema="claro"] .u-mapa .maplibregl-ctrl-attrib-button{filter:none}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1320px; display: flex; flex-direction: column; background: #083048; overflow: hidden; position: relative">
+<div style="position: relative; z-index: 3; flex-shrink: 0"><header style="position: relative; z-index: 3; height: 80px; box-sizing: border-box; background: #0D4963; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: center"><div style="width: 1200px; display: flex; align-items: center; justify-content: space-between">
+<a href="U_Inicio.dc.html" aria-label="Vibinet, inicio" style="display: flex; align-items: center; text-decoration: none"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 26px; width: auto; display: block"></a>
+<nav aria-label="Principal" style="display: flex; gap: 36px; align-items: center">
+<a class="navp" href="U_Inicio.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px">Inicio</a>
+<a class="navp" href="U_Agendar.dc.html" aria-current="page" style="position: relative; height: 40px; font-size: 16px; color: #C5FDFF; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 7px">Agendar cita<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; border-radius: 3px; background: #ACFEC0"></span></a>
+<a class="navp" href="U_Citas.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px">Mis citas</a>
+<a class="navp" href="U_Historial.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px">Historial</a>
+</nav>
+<a class="outline" href="U_Perfil.dc.html" style="height: 48px; padding: 0 14px 0 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); text-decoration: none; display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<span style="width: 38px; height: 38px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">ML</span>
+<span style="font-size: 14px; font-weight: 600">Mariana López</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+</div></header></div>
+<section style="position: relative; flex-shrink: 0; width: 1200px; margin: 44px auto 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 42px; font-weight: 600; color: #FFFFFF">Agenda tu cita</h1>
+<p style="margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: #B8C9D0; max-width: 620px">Busca un especialista por nombre, especialidad o ubicación y reserva en tres pasos.</p>
+</div>
+
+</section>
+<main style="flex-shrink: 0; display: flex; justify-content: center; padding: 32px 0 56px"><div style="width: 1200px; display: flex; flex-direction: column; gap: 20px"><div style="display: flex; flex-direction: column; gap: 20px"><div style="display: flex; align-items: center; gap: 16px; background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 12px 24px"><div style="display: flex; align-items: center; gap: 10px"><span style="{{ s1Dot }}">{{ s1Num }}</span><span style="{{ s1Lab }}">Especialista</span></div><div style="flex: 1; height: 2px; border-radius: 2px; {{ l1 }}"></div><div style="display: flex; align-items: center; gap: 10px"><span style="{{ s2Dot }}">{{ s2Num }}</span><span style="{{ s2Lab }}">Horario</span></div><div style="flex: 1; height: 2px; border-radius: 2px; {{ l2 }}"></div><div style="display: flex; align-items: center; gap: 10px"><span style="{{ s3Dot }}">{{ s3Num }}</span><span style="{{ s3Lab }}">Confirmar</span></div></div>
+<div style="display: flex; gap: 20px; align-items: flex-start">
+<div style="flex-grow: 1; background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 24px; box-sizing: border-box"><sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 10px"><div style="width: 330px; position: relative; display: flex; align-items: center"><span style="position: absolute; left: 16px; color: #B8C9D0; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span><input type="search" aria-label="Nombre o especialidad" placeholder="Nombre o especialidad" onInput="{{ onQ }}" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; padding-left: 44px; border-radius: 999px"></div><div style="width: 230px; position: relative; display: flex; align-items: center"><span style="position: absolute; left: 16px; color: #B8C9D0; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span><input type="text" aria-label="Ubicación" placeholder="Ubicación" onInput="{{ onCity }}" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; padding-left: 44px; border-radius: 999px"></div>
+<button class="outline" type="button" onClick="{{ toggleF }}" aria-pressed="{{ fPressed }}" aria-label="Filtros" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: #0D4963; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"></path></svg></button></div>
+<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: #105974"><span style="font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase; color: #B8C9D0">Especialidad</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ spChips }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.t }}</button></sc-for></div></div></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 600; color: #B8C9D0">{{ countLabel }}</span><div style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #105974"><button type="button" onClick="{{ viewList }}" style="{{ vListS }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg> Lista</button><button type="button" onClick="{{ viewMap }}" style="{{ vMapS }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.9 9.9 3.8a2 2 0 0 0-1.8 0L3.6 6a1 1 0 0 0-.6.9V20a1 1 0 0 0 1.4.9l4.1-2a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V4a1 1 0 0 0-1.4-.9l-4.1 2a2 2 0 0 1-1.8 0Z"></path><path d="M15 5.8v15M9 3.2v15"></path></svg> Mapa</button></div></div>
+<sc-if value="{{ noRes }}" hint-placeholder-val="{{ false }}"><div style="padding: 32px; border-radius: 20px; background: #105974; text-align: center; font-size: 16px; color: #B8C9D0">No encontramos especialistas con esos filtros. Prueba con otro nombre o ciudad.</div></sc-if>
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}"><div class="u-mapa" role="region" aria-label="Mapa de especialistas">
+<div class="u-mapa-base" id="u-mapa-base"></div>
+<div class="u-pines" id="u-pines"></div>
+<sc-if value="{{ sinMapa }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 14px; color: #B8C9D0">No se pudo cargar el mapa.<br>Revisa tu conexión a internet.</div></sc-if>
+<div class="u-zoom"><button type="button" onClick="{{ zoomMas }}" aria-label="Acercar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button type="button" onClick="{{ zoomMenos }}" aria-label="Alejar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button></div>
+<sc-if value="{{ hasFoco }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 5; left: 16px; bottom: 16px; width: calc(100% - 104px); max-width: 580px; box-sizing: border-box; padding: 12px; border-radius: 12px; background: rgba(8,48,72,0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.10); display: flex; align-items: center; gap: 12px">
+<img src="{{ foco.photo }}" alt="" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; object-fit: cover">
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">{{ foco.name }}</span><span style="font-size: 14px; color: #B8C9D0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ foco.spec }} · {{ foco.place }}</span></div>
+<button class="primary" type="button" onClick="{{ elegirFoco }}" style="height: 40px; padding: 0 16px; flex-shrink: 0; border-radius: 999px; border: 1px solid #6DB6C5; background: #146F8B; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Ver disponibilidad</button>
+<button class="ghost" type="button" onClick="{{ cerrarFoco }}" aria-label="Cerrar" style="width: 32px; height: 32px; flex-shrink: 0; border: none; border-radius: 6px; background: transparent; color: #B8C9D0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div></sc-if>
+</div></sc-if>
+<sc-for list="{{ specs }}" as="sp" hint-placeholder-count="3">
+<div class="card-h" style="border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 14px">
+<img src="{{ sp.photo }}" alt="Foto de {{ sp.name }}" style="width: 56px; height: 56px; border-radius: 999px; object-fit: cover">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; gap: 6px">{{ sp.name }}<span style="color: #C5FDFF; display: flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></span></span><span style="font-size: 14px; color: #B8C9D0">{{ sp.spec }} · {{ sp.place }}</span></div>
+<span style="font-size: 14px; font-weight: 700; color: #FFFFFF; margin-right: 8px">{{ sp.price }}</span>
+<button class="primary" type="button" onClick="{{ sp.pick }}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #6DB6C5; background: #146F8B; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Ver disponibilidad</button>
+</div>
+</sc-for>
+</div>
+</sc-if><sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<button class="ghost" type="button" onClick="{{ back1 }}" style="align-self: flex-start; height: 36px; padding: 0 12px 0 6px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Cambiar especialista</button>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase; color: #B8C9D0">Dónde atiende</span>
+<div style="border: 2px solid #6DB6C5; border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 999px; background: #105974; color: #C5FDFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">{{ sel.place }}</span><span style="font-size: 14px; color: #B8C9D0">{{ sel.city }}, Nicaragua</span></div><span style="margin-left: auto"><span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #105974; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap">Presencial</span></span></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase; color: #B8C9D0">Elige un horario</span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: #B8C9D0; margin-right: 4px">{{ wkLabel }}</span><button class="ghost" type="button" onClick="{{ prevW }}" aria-label="Semana anterior" style="width: 34px; height: 34px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button class="ghost" type="button" onClick="{{ nextW }}" aria-label="Semana siguiente" style="width: 34px; height: 34px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="text-align: center; padding-bottom: 4px"><div style="font-size: 14px; font-weight: 700; color: #FFFFFF">{{ d.day }}</div><div style="font-size: 12px; color: #B8C9D0">{{ d.date }}</div></div>
+<sc-for list="{{ d.slots }}" as="s" hint-placeholder-count="4"><button class="slot" type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="{{ s.style }}">{{ s.t }}</button></sc-for></div>
+</sc-for>
+</div>
+<button type="button" onClick="{{ to3 }}" style="{{ contS }}">Continuar</button>
+</div>
+</sc-if><sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<button class="ghost" type="button" onClick="{{ back2 }}" style="align-self: flex-start; height: 36px; padding: 0 12px 0 6px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Cambiar fecha u hora</button>
+<div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">¿Para quién es la cita?</label><select style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer"><option>Para mí (Mariana López)</option><option>Sofía López (Hija)</option></select><a href="U_Familia.dc.html" style="font-size: 14px; font-weight: 600; color: #C5FDFF; text-decoration: none">¿No está en la lista? Agrega un familiar</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label style="font-size: 14px; font-weight: 600; color: #FFFFFF">Notas <span style="color: #B8C9D0; font-weight: 400">(opcional)</span></label><textarea placeholder="Algo que quieras contarle al especialista antes de tu cita" style="height: 110px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 14px 16px; font: inherit; font-size: 16px; color: #FFFFFF; resize: none; width: 100%"></textarea></div>
+<button class="primary" type="button" onClick="{{ confirm }}" style="height: 52px; padding: 0 20px; border-radius: 999px; background: #083048; color: #FFFFFF; border: 1px solid rgba(233,244,246,0.45); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; width: 100%"><span style="color: #ACFEC0; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Confirmar cita</button>
+</div>
+</sc-if><sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span style="width: 80px; height: 80px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h2 style="margin: 0; font-size: 30px; font-weight: 700; color: #FFFFFF">¡Tu cita está confirmada!</h2>
+<p style="margin: 0; font-size: 16px; color: #B8C9D0; max-width: 420px">Te enviamos los detalles a tu correo. Puedes verla o cancelarla desde Mis citas.</p>
+<div style="display: flex; gap: 10px; margin-top: 8px"><a class="primary" href="U_Citas.dc.html" style="height: 46px; padding: 0 20px; border-radius: 999px; background: #083048; color: #FFFFFF; border: 1px solid rgba(233,244,246,0.45); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; "><span style="color: #ACFEC0; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>Ver mis citas</a><button class="outline" type="button" onClick="{{ restart }}" style="height: 46px; padding: 0 20px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Agendar otra</button></div>
+</div>
+</sc-if></div>
+<div style="width: 360px; flex-shrink: 0; background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase; color: #C5FDFF">Resumen de tu cita</span>
+<sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; color: #B8C9D0">Elige un especialista para comenzar.</div></sc-if>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px; align-items: center"><img src="{{ sel.photo }}" alt="" style="width: 48px; height: 48px; border-radius: 999px; object-fit: cover"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">{{ sel.name }}</span><span style="font-size: 14px; color: #B8C9D0">{{ sel.spec }}</span></div></div>
+<div style="height: 1px; background: #12627E"></div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #FFFFFF"><span style="color: #C5FDFF; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span>{{ sel.place }}</div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #FFFFFF"><span style="color: #C5FDFF; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg></span>{{ whenLabel }}</div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #FFFFFF"><span style="color: #C5FDFF; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M14 8h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3M12 7v1M12 14v1"></path></svg></span>{{ sel.price }}</div>
+</div>
+</sc-if>
+</div>
+</div></div></div></main><footer style="height: 64px; flex-shrink: 0; margin-top: auto; background: #083048; display: flex; justify-content: center">
+<div style="width: 1200px; display: flex; align-items: center; justify-content: space-between">
+<img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 20px; width: auto; display: block">
+<div style="font-size: 14px; color: #B8C9D0">2026 © Vibinet · Todos los derechos reservados</div>
+</div>
+</footer>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 40; height: 52px; padding: 0 22px 0 10px; border-radius: 999px; background: #083048; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 50px rgba(8,48,72,0.35); white-space: nowrap"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ toastMsg }}</div></sc-if>
+<sc-if value="{{ hasCf }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 200px">
+<div role="alertdialog" aria-label="{{ cf.title }}" style="width: 440px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 18px; background: rgba(255,138,128,0.14); color: #FF8A80; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ cf.title }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ cf.body }}</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px"><button class="outline" type="button" onClick="{{ cfNo }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Volver</button><sc-if value="{{ cfBtn }}" hint-placeholder-val="{{ true }}"><button class="primary peligro" type="button" onClick="{{ cfYes }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ cf.ok }}</button></sc-if><sc-if value="{{ cfLink }}" hint-placeholder-val="{{ false }}"><a class="primary" href="{{ cf.href }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; box-sizing: border-box">{{ cf.ok }}</a></sc-if></div>
+</div></div></sc-if>
+<sc-if value="{{ hasInfo }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 170px">
+<div role="dialog" aria-label="{{ info.title }}" style="width: 500px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); overflow: hidden">
+<div style="padding: 24px 28px 0; display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ info.title }}</h2><button class="ghost" type="button" onClick="{{ infoClose }}" aria-label="Cerrar" style="width: 36px; height: 36px; border: none; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div style="padding: 18px 28px 24px; display: flex; flex-direction: column">
+<sc-for list="{{ info.rows }}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 14px"><span style="color: #B8C9D0">{{ r.k }}</span><span style="font-weight: 700; color: #FFFFFF; text-align: right">{{ r.v }}</span></div></sc-for>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 14px 16px; border-radius: 16px; background: #105974; font-size: 14px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ info.note }}</p></sc-if>
+</div>
+<div style="padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: flex-end"><button class="primary" type="button" onClick="{{ infoClose }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #083048; color: #FFFFFF; border: 1px solid rgba(233,244,246,0.45); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Cerrar</button></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1320}}'>
+// ---------- Mapa real (MapLibre + OpenStreetMap): misma paleta y mismo estilo que el mapa del Directorio ----------
+const MAPLIBRE = 'https://unpkg.com/maplibre-gl@4.7.1/dist/';
+const ESTILO_URL = 'https://tiles.openfreemap.org/styles/liberty';
+const COLORES = {
+  oscuro: {
+    tierra: '#0B3B55', urbano: '#0D4560', verde: '#0C4A4F', parque: '#0F5A55', agua: '#146F8B', edificio: '#10506C',
+    calle: '#1A5C7A', calle2: '#23708F', principal: '#2F86A6', autopista: '#4FA5BF', borde: '#083048', pista: '#1A5C7A',
+    texto: '#B8C9D0', textoFuerte: '#FFFFFF', textoAgua: '#8ED3E0', halo: '#083048', limite: '#3A7C97', hospital: '#12566A'
+  },
+  claro: {
+    tierra: '#EAF5F2', urbano: '#E1F0EE', verde: '#CFEBDD', parque: '#BFE6D2', agua: '#A6D8E4', edificio: '#D5E6EA',
+    calle: '#FFFFFF', calle2: '#FFFFFF', principal: '#FFFFFF', autopista: '#FFFFFF', borde: '#BCD3D8', pista: '#F6FBFA',
+    texto: '#35606A', textoFuerte: '#083048', textoAgua: '#146F8B', halo: '#F7FDFA', limite: '#8FB3BE', hospital: '#D3F0EA'
+  }
+};
+const esClaro = () => document.documentElement.getAttribute('data-tema') === 'claro';
+
+// Toma el estilo "liberty" y le cambia cada color por la paleta; quita lo que estorba (transporte, POI, 3D)
+function estilo(base, P) {
+  const st = JSON.parse(JSON.stringify(base));
+  delete st.sources.natural_earth;
+  st.layers = st.layers.filter((l) => !/^(natural_earth|building-3d|poi_|road_one_way|road_shield|highway-shield|.*rail|.*transit|boundary_3|boundary_disputed|waterway_line_label)/.test(l.id));
+  st.layers.forEach((l) => {
+    const id = l.id, pt = l.paint = l.paint || {};
+    const fill = (c) => { pt['fill-color'] = c; delete pt['fill-pattern']; };
+    const line = (c) => { pt['line-color'] = c; };
+    if (l.type === 'background') pt['background-color'] = P.tierra;
+    else if (l.type === 'fill') {
+      if (id === 'water') fill(P.agua);
+      else if (id === 'park') fill(P.parque);
+      else if (/landcover|landuse_(pitch|track|cemetery)/.test(id)) fill(P.verde);
+      else if (id === 'landuse_residential') fill(P.urbano);
+      else if (id === 'landuse_hospital') fill(P.hospital);
+      else if (id === 'landuse_school') fill(P.urbano);
+      else if (/^aeroway/.test(id)) fill(P.pista);
+      else if (id === 'building') { fill(P.edificio); pt['fill-outline-color'] = P.edificio; }
+      else if (id === 'road_area_pattern') pt['fill-opacity'] = 0;
+    } else if (l.type === 'line') {
+      if (/^waterway/.test(id)) line(P.agua);
+      else if (id === 'park_outline') { line(P.parque); pt['line-opacity'] = 0.5; }
+      else if (/^boundary/.test(id)) line(P.limite);
+      else if (/casing/.test(id)) line(P.borde);
+      else if (/motorway/.test(id)) line(P.autopista);
+      else if (/trunk_primary/.test(id)) line(P.principal);
+      else if (/secondary_tertiary/.test(id)) line(P.calle2);
+      else line(P.calle);
+    } else if (l.type === 'symbol') {
+      const agua = /water/.test(id), fuerte = /label_(city|state|country)/.test(id);
+      pt['text-color'] = agua ? P.textoAgua : fuerte ? P.textoFuerte : P.texto;
+      pt['text-halo-color'] = P.halo; pt['text-halo-width'] = 1.6; pt['text-halo-blur'] = 0.4;
+      delete pt['icon-color'];
+    }
+  });
+  return st;
+}
+
+// MapLibre y el estilo base se piden la primera vez que se abre la vista Mapa (la vista Lista no los necesita)
+let carga = null;
+function cargarMapa() {
+  if (!carga) carga = (window.maplibregl ? Promise.resolve() : new Promise((ok, mal) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = MAPLIBRE + 'maplibre-gl.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = MAPLIBRE + 'maplibre-gl.js'; js.onload = ok; js.onerror = mal; document.head.appendChild(js);
+  })).then(() => fetch(ESTILO_URL)).then((r) => r.json()).catch((e) => { carga = null; throw e; });
+  return carga;
+}
+
+class Component extends DCLogic {
+  say(m) { this.setState({ toastMsg: m }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toastMsg: null }), 2600); }
+  componentDidMount() { this.mapa(); }
+  componentDidUpdate() { this.mapa(); }
+  componentWillUnmount() { clearTimeout(this._tt); this.quitarMapa(); }
+  // El mapa vive fuera de React: se crea cuando aparece su caja (vista Mapa) y se quita cuando desaparece
+  mapa() {
+    const base = document.getElementById('u-mapa-base');
+    if (this.gl && this.gl.getContainer() !== base) this.quitarMapa();
+    if (!base) return;
+    if (this.gl) { this.pintarPines(); return; }
+    if (this._cargando) return;
+    this._cargando = true;
+    cargarMapa().then((js) => {
+      this._cargando = false;
+      const b = document.getElementById('u-mapa-base');
+      if (b && !this.gl) this.crearMapa(b, js);
+    }, () => { this._cargando = false; if (!this.state.sinMapa) this.setState({ sinMapa: true }); });
+  }
+  crearMapa(base, js) {
+    const gl = this.gl = new maplibregl.Map({
+      container: base, style: estilo(js, COLORES[esClaro() ? 'claro' : 'oscuro']), center: [-86.17, 12.05], zoom: 10.2,
+      minZoom: 8, maxZoom: 17, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false
+    });
+    gl.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
+    gl.on('move', () => this.posicionar());
+    gl.on('resize', () => this.posicionar());
+    // Si cambian el modo claro/oscuro, se vuelve a colorear el mapa
+    this._tema = () => gl.setStyle(estilo(js, COLORES[esClaro() ? 'claro' : 'oscuro']));
+    addEventListener('vibinet-tema', this._tema);
+    this.pines = document.getElementById('u-pines');
+    // Al tocar un pin se abre su ficha abajo y el mapa se mueve para que el pin quede visible encima de ella
+    this.pines.addEventListener('click', (e) => {
+      const b = e.target.closest('.u-pin');
+      if (!b) return;
+      this.setState({ foco: b.getAttribute('data-id') });
+      gl.easeTo({ center: [+b.getAttribute('data-lng'), +b.getAttribute('data-lat')], offset: [0, -30], duration: 600 });
+    });
+    this._clave = null;
+    this.pintarPines();
+    if (this.state.sinMapa) this.setState({ sinMapa: false });
+  }
+  quitarMapa() {
+    if (!this.gl) return;
+    removeEventListener('vibinet-tema', this._tema);
+    this.gl.remove();
+    this.gl = this.pines = this._clave = null;
+  }
+  // Un pin por especialista de la lista (con los filtros aplicados): foto y precio, como en el Directorio
+  pintarPines() {
+    const lista = this.vals().specs;
+    const clave = lista.map((p) => p.id).join();
+    if (clave !== this._clave) {
+      const primera = this._clave === null;
+      this._clave = clave;
+      this.pines.innerHTML = lista.map((p) => '<button type="button" class="u-pin" data-id="' + p.id + '" data-lng="' + p.lng + '" data-lat="' + p.lat + '" aria-label="' + p.name + '"><img src="' + p.photo + '" alt="">' + p.price.replace('Desde ', '') + '</button>').join('');
+      this.encuadrar(primera ? 0 : 800);
+    }
+    this.pines.querySelectorAll('.u-pin').forEach((b) => b.classList.toggle('foco', b.getAttribute('data-id') === this.state.foco));
+    this.posicionar();
+  }
+  posicionar() {
+    if (!this.gl) return;
+    this.pines.querySelectorAll('.u-pin').forEach((b) => {
+      const q = this.gl.project([+b.getAttribute('data-lng'), +b.getAttribute('data-lat')]);
+      b.style.left = q.x + 'px'; b.style.top = q.y + 'px';
+    });
+  }
+  // Encuadra el mapa en los especialistas encontrados (o en toda la zona si no hay ninguno)
+  encuadrar(ms) {
+    const pines = this.pines.querySelectorAll('.u-pin');
+    if (!pines.length) { this.gl.easeTo({ center: [-86.17, 12.05], zoom: 10.2, duration: ms }); return; }
+    const b = new maplibregl.LngLatBounds();
+    pines.forEach((p) => b.extend([+p.getAttribute('data-lng'), +p.getAttribute('data-lat')]));
+    this.gl.fitBounds(b, { padding: { top: 80, bottom: 40, left: 70, right: 70 }, maxZoom: 13, duration: ms });
+  }
+  renderVals() {
+    const st = this.state || {};
+    const v = this.vals ? this.vals() : {};
+    const A = {};
+    const RS = {};
+    const q = (st.q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    const gone = st.gone || {};
+    const rs = {}, cnt = {};
+    Object.keys(RS).forEach((k) => { const hide = !!gone[k] || (!!q && !!RS[k] && !RS[k].includes(q)); rs[k] = hide ? 'display: none;' : ''; const g = k.split('_')[0]; cnt[g] = (cnt[g] || 0) + (hide ? 0 : 1); });
+    const acts = {};
+    Object.keys(A).forEach((n) => { const a = A[n]; acts[n] = () => {
+      if (a.ask) this.setState({ cf: { title: a.ask[0], body: a.ask[1], ok: a.ask[2], say: a.say || '', rm: a.rm || '', href: a.href || '' } });
+      else if (a.info) this.setState({ info: { title: a.info[0], rows: a.info[1].map((r) => ({ k: r[0], v: r[1] })), note: a.info[2] || '' } });
+      else { if (a.then && typeof v[a.then] === 'function') v[a.then](); if (a.rm) this.setState({ gone: { ...(this.state.gone || {}), [a.rm]: true } }); if (a.say) this.say(a.say); }
+    }; });
+    const cf = st.cf || { title: '', body: '', ok: '', href: '' };
+    const info = st.info || { title: '', rows: [], note: '' };
+    return Object.assign({
+      hasToast: !!st.toastMsg, toastMsg: st.toastMsg || '',
+      hasCf: !!st.cf, cfLink: !!cf.href, cfBtn: !cf.href, cf,
+      cfNo: () => this.setState({ cf: null }),
+      cfYes: () => { const c = this.state.cf; const patch = { cf: null }; if (c && c.rm) patch.gone = { ...(this.state.gone || {}), [c.rm]: true }; this.setState(patch); if (c && c.say) this.say(c.say); },
+      hasInfo: !!st.info, info, hasNote: !!info.note, infoClose: () => this.setState({ info: null }),
+      rs, cnt, onQ: (e) => this.setState({ q: e.target.value })
+    }, acts, v);
+  }
+  constructor(p) { super(p); this.state = { step: 1, pro: null, day: null, t: null, view: 'list', wk: 0, city: '', sp: '', showF: false, foco: null, sinMapa: false }; }
+  vals() {
+    const S = this.state;
+    // lng/lat: los mismos puntos del Directorio (Masaya centro, Bolonia y Villa Santa Fe en Managua)
+    const pros = [
+      { id: 'VM', name: 'Dra. Valeria Mora Quesada', spec: 'Anestesia Pediátrica', place: 'Centro Médico Alameda', city: 'Masaya', price: 'Desde C$800', photo: 'img/avatar-vm.jpg', lng: -86.11188, lat: 11.99157 },
+      { id: 'LH', name: 'Dra. Lucía Herrera Solís', spec: 'Cardiología', place: 'Clínica Bolonia', city: 'Managua', price: 'Desde C$1,200', photo: 'img/avatar-lh.jpg', lng: -86.29200, lat: 12.16432 },
+      { id: 'AV', name: 'Lic. Andrés Vargas Rojas', spec: 'Fisioterapia Deportiva', place: 'Centro de Rehabilitación Santa Fe', city: 'Managua', price: 'Desde US$40', photo: 'img/avatar-av.jpg', lng: -86.26198, lat: 12.13034 }
+    ];
+    const sel = pros.find((p) => p.id === S.pro) || pros[0];
+    const MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const pat = [['Lun', ['10:00', '10:30', '11:00', '11:30']], ['Mar', ['8:00', '8:30', '9:00', '9:30']], ['Mié', ['8:00', '8:30', '9:00', '9:30']], ['Jue', ['8:00', '8:30', '9:00']]];
+    const daysRaw = pat.map(([d, ts], i) => { const dt = new Date(2026, 8, 28 + S.wk * 7 + i); return [d, dt.getDate() + ' ' + MON[dt.getMonth()], S.wk === 0 && i === 0 ? ts : ts.concat(['11:00']).slice(0, 4)]; });
+    const norm = (x) => (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const nq = norm(S.q), nc = norm(S.city);
+    const shown = pros.filter((p) => (!nq || norm(p.name + ' ' + p.spec).includes(nq)) && (!nc || norm(p.city + ' ' + p.place).includes(nc)) && (!S.sp || p.spec === S.sp));
+    const chipOn = 'height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(233,244,246,0.45); background: #083048; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;';
+    const chipOff = 'height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: #0D4963; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;';
+    const spChips = [''].concat(pros.map((p) => p.spec)).map((sp) => ({ t: sp || 'Todas', pressed: S.sp === sp ? 'true' : 'false', style: S.sp === sp ? chipOn : chipOff, pick: () => this.setState({ sp }) }));
+    const wS = new Date(2026, 8, 28 + S.wk * 7), wE = new Date(2026, 8, 31 + S.wk * 7);
+    const base = 'height: 40px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%;';
+    const days = daysRaw.map(([day, date, ts]) => ({ day, date, slots: ts.map((t) => {
+      const on = S.day === day + ' ' + date && S.t === t;
+      return { t: t + ' a. m.', pressed: on ? 'true' : 'false', style: base + (on ? ' border: 1px solid rgba(233,244,246,0.45); background: #083048; color: #FFFFFF;' : ' border: 1px solid rgba(255,255,255,0.12); background: #105974; color: #FFFFFF;'), pick: () => this.setState({ day: day + ' ' + date, t }) };
+    }) }));
+    const dot = (n) => {
+      const doneStep = S.step > n || S.step === 4, cur = S.step === n;
+      return {
+        dot: 'width: 32px; height: 32px; border-radius: 999px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; ' + (doneStep ? 'background: #ACFEC0; color: #FFFFFF;' : cur ? 'background: #083048; color: #FFFFFF;' : 'background: #105974; color: #B8C9D0;'),
+        num: doneStep ? '✓' : String(n),
+        lab: 'font-size: 14px; font-weight: ' + (cur ? '700' : '600') + '; color: ' + (cur || doneStep ? '#FFFFFF' : '#B8C9D0') + ';'
+      };
+    };
+    const d1 = dot(1), d2 = dot(2), d3 = dot(3);
+    const line = (n) => 'background: ' + (S.step > n ? '#146F8B' : '#12627E') + ';';
+    const tOn = 'height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: #0D4963; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 2px 6px rgba(8,48,72,0.1);';
+    const tOff = 'height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: transparent; color: #B8C9D0; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer;';
+    const canGo = !!S.t;
+    const foco = shown.find((p) => p.id === S.foco);
+    return {
+      hasFoco: !!foco, foco: foco || pros[0], sinMapa: !!S.sinMapa,
+      cerrarFoco: () => this.setState({ foco: null }),
+      elegirFoco: () => { if (foco) this.setState({ pro: foco.id, step: 2, day: null, t: null }); },
+      zoomMas: () => { if (this.gl) this.gl.zoomIn({ duration: 400 }); },
+      zoomMenos: () => { if (this.gl) this.gl.zoomOut({ duration: 400 }); },
+      s1Dot: d1.dot, s1Num: d1.num, s1Lab: d1.lab, s2Dot: d2.dot, s2Num: d2.num, s2Lab: d2.lab, s3Dot: d3.dot, s3Num: d3.num, s3Lab: d3.lab, l1: line(1), l2: line(2),
+      isS1: S.step === 1, isS2: S.step === 2, isS3: S.step === 3, isDone: S.step === 4,
+      isMap: S.view === 'map', vListS: S.view === 'list' ? tOn : tOff, vMapS: S.view === 'map' ? tOn : tOff,
+      viewList: () => this.setState({ view: 'list' }), viewMap: () => this.setState({ view: 'map' }),
+      specs: shown.map((p) => ({ ...p, pick: () => this.setState({ pro: p.id, step: 2, day: null, t: null }) })),
+      noRes: shown.length === 0, countLabel: shown.length + (shown.length === 1 ? ' especialista encontrado' : ' especialistas encontrados'),
+      spChips, showF: S.showF, fPressed: S.showF ? 'true' : 'false', toggleF: () => this.setState({ showF: !S.showF }),
+      onCity: (e) => this.setState({ city: e.target.value }),
+      wkLabel: wS.getDate() + ' ' + MON[wS.getMonth()] + ' – ' + wE.getDate() + ' ' + MON[wE.getMonth()],
+      prevW: () => { if (S.wk > 0) this.setState({ wk: S.wk - 1 }); }, nextW: () => this.setState({ wk: S.wk + 1 }),
+      sel, days, hasSel: !!S.pro, noSel: !S.pro,
+      whenLabel: S.t ? S.day + ' · ' + S.t + ' a. m.' : 'Elige un horario',
+      contS: 'height: 52px; width: 100%; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: ' + (canGo ? 'pointer' : 'not-allowed') + '; border: 1px solid ' + (canGo ? '#6DB6C5' : 'rgba(255,255,255,0.12)') + '; background: ' + (canGo ? '#146F8B' : '#105974') + '; color: ' + (canGo ? '#FFFFFF' : '#B8C9D0') + ';',
+      to3: () => { if (canGo) this.setState({ step: 3 }); },
+      back1: () => this.setState({ step: 1 }), back2: () => this.setState({ step: 2 }),
+      confirm: () => this.setState({ step: 4 }),
+      restart: () => this.setState({ step: 1, pro: null, day: null, t: null, wk: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>

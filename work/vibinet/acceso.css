@@ -1,0 +1,331 @@
+/* Pantallas de acceso de los dos portales: ingreso, registro y recuperar contraseña (U_Login, U_Registro, U_Recuperar,
+   P_Login, P_Registro, P_Recuperar). Páginas propias (no usan support.js): de sitio.css solo toman la base (tipografía,
+   tracking, fondo navy); toda su estructura está aquí y el comportamiento en acceso.js.
+   Fondo de la escena: el del landing (body.con-constelacion, la V de puntos latiendo, anclada a .ancla-v.hero-media, que cubre la escena).
+   Composición (referente del 13 nov): la página es toda blanca. A la izquierda, una ventana redondeada (la única parte oscura)
+   deja ver la V latiendo con un brillo de marca abajo; adentro solo van el logo, volver al sitio y el lema. A la derecha:
+   el portal arriba, el formulario al centro y redes, contacto y copyright al pie.
+   (Lo que sigue describe la composición anterior; se conserva como referencia de colores.)
+   · Fondo de la página: navy con una forma curva grande en petróleo, rejillas de puntos y la V del isotipo abajo a la izquierda.
+   · Tarjeta, izquierda (.escena): degradado de marca, logo, la persona dentro de un círculo (la cabeza sale por arriba),
+     el pulso de la V cruzando delante en menta y cian, un aro detrás, y abajo el portal y el copyright.
+   · Tarjeta, derecha (.panel): panel hielo con el borde curvo sobre la escena; adentro, una tarjeta blanca con pestañas
+     (Iniciar sesión / Crear cuenta), campos subrayados y botón petróleo; debajo, redes y contacto.
+   · La tarjeta es igual en modo oscuro y claro (como el referente): el botón sol / luna cambia el fondo de la página.
+     tema-claro.js traduce los colores exactos de la paleta (también en variables), así que aquí van tonos "fijos" que se ven
+     igual: #083049 en vez de #083048, #E9F4F7 en vez de #E9F4F6, #FEFEFE en vez de #FFFFFF para texto, etc. Cada superficie
+     lleva un background-color sólido (el repaso de contraste de tema-claro.js lo usa).
+   Formas: 24 px la ventana de la escena, 10 px campos y botones. Pesos 400 y 500. Sin sombras. */
+
+.acceso {
+  --tinta: #083049; --tinta-2: #495253; --tinta-3: #56707F; /* texto tenue: 4.7:1 o más sobre blanco y hielo */ --petroleo: #146F8B; --petroleo-h: #065870;
+  --hielo: #E9F4F7; --hielo-2: #F4FAFC; --hielo-l: #D2DDDF; --hielo-l2: #BCC6C8;
+  min-height: 100svh; margin: 0; position: relative; overflow-x: hidden;
+}
+
+/* ---------- Fondo de la página ---------- */
+.fondo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.fondo-forma { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fondo-puntos { position: absolute; width: 240px; height: 200px;
+  background-image: radial-gradient(rgba(233,244,246,0.24) 1.2px, rgba(233,244,246,0) 1.8px); background-size: 16px 16px; }
+.fondo-puntos.uno { left: 0; top: 0; -webkit-mask-image: radial-gradient(circle at 0 0, #000 30%, rgba(0,0,0,0) 72%); mask-image: radial-gradient(circle at 0 0, #000 30%, rgba(0,0,0,0) 72%); }
+.fondo-puntos.dos { right: 3%; bottom: 0; -webkit-mask-image: radial-gradient(circle at 70% 100%, #000 30%, rgba(0,0,0,0) 72%); mask-image: radial-gradient(circle at 70% 100%, #000 30%, rgba(0,0,0,0) 72%); }
+.fondo-marca { position: absolute; left: clamp(16px, 2.4vw, 36px); bottom: clamp(16px, 2.4vw, 32px); width: 46px; aspect-ratio: 1298.5 / 1214;
+  background: linear-gradient(90deg, #146F8B 0%, #ADFEC0 100%);
+  -webkit-mask: url(img/isotipo-vibinet.svg) center / contain no-repeat; mask: url(img/isotipo-vibinet.svg) center / contain no-repeat; }
+
+/* ---------- Tarjeta ---------- */
+.acceso { --ventana: 16px; background-color: #FFFFFF; }
+.marco {
+  position: relative; z-index: 1; width: 100%; min-height: 100svh;
+  display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); overflow: hidden;
+  background-color: transparent; /* el blanco lo ponen el marco de la escena y el panel, para que la ventana deje ver la V */
+}
+/* Ancla de la V de puntos: cubre la escena (constelacion.js centra la V en ella) */
+.escena .ancla-v.hero-media { position: absolute; inset: 0; display: block; z-index: 0; pointer-events: none; align-self: auto; max-width: none; }
+/* La escena y las curvas del panel dejan ver solo el fondo del landing (en modo claro también: data-siempre-oscuro) */
+:root[data-tema="claro"] :is(.marco, .escena) { background-color: transparent; }
+:root[data-tema="claro"] .lienzo { background-color: #083048; }
+/* El repaso de contraste de tema-claro.js no ve el lienzo (cree que detrás hay blanco): en la escena el texto sigue claro */
+:root[data-tema="claro"] .escena :is(.tc-txt-tinta, .tc-txt-claro) { color: #FEFEFE !important; }
+:root[data-tema="claro"] .escena .volver { color: rgba(254,254,254,0.8) !important; }
+:root[data-tema="claro"] .escena small, :root[data-tema="claro"] .escena-pie a, :root[data-tema="claro"] .escena-lema p { color: rgba(254,254,254,0.8) !important; }
+/* body.con-constelacion trae los ajustes de texto del landing (sin mayúsculas espaciadas); aquí se conserva el tracking propio */
+.acceso.con-constelacion { --tracking-etiqueta: 0.14em; --tracking-mayus: 0.08em; }
+
+/* ---------- Escena (izquierda) ---------- */
+.escena {
+  --blanco: #FEFEFE; --tenue: rgba(254,254,254,0.8);
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  padding: calc(var(--ventana) + clamp(22px, 2.4vw, 34px)) calc(var(--ventana) + clamp(22px, 2.6vw, 36px));
+  color: var(--blanco); min-width: 0; overflow: hidden;
+}
+/* Ventana: un rectángulo redondeado cuyo borde blanco (sombra extendida) forma el marco; adentro se ve el fondo de puntos */
+.escena::after { content: ''; position: absolute; inset: var(--ventana); z-index: 2; border-radius: 24px; pointer-events: none; box-shadow: 0 0 0 80px #FFFFFF; }
+/* Brillo de marca abajo, como luz detrás de la V */
+.escena::before { content: ''; position: absolute; inset: var(--ventana); z-index: 1; border-radius: 24px; pointer-events: none;
+  background:
+    radial-gradient(55% 38% at 22% 104%, rgba(173,254,192,0.38), rgba(173,254,192,0) 70%),
+    radial-gradient(70% 48% at 70% 108%, rgba(20,111,139,0.75), rgba(20,111,139,0) 72%),
+    linear-gradient(180deg, rgba(4,24,38,0.35) 0%, rgba(4,24,38,0) 40%); }
+.escena-lema { position: relative; z-index: 3; margin-top: auto; }
+.escena-lema h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.12; font-weight: 400; color: var(--blanco); max-width: 14ch; }
+.escena-lema p { margin-top: 12px; font-size: 16px; color: var(--tenue); max-width: 32ch; }
+.escena-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 3; }
+.escena-logo { display: block; width: 112px; aspect-ratio: 917 / 312; background: var(--blanco);
+  -webkit-mask: url(img/logo-vibinet-blanco.svg) center / contain no-repeat; mask: url(img/logo-vibinet-blanco.svg) center / contain no-repeat; }
+.volver { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tenue); transition: color .3s; }
+.volver svg { transition: transform .4s var(--ease); }
+.volver:hover { color: var(--blanco); }
+.volver:hover svg { transform: translateX(-3px); }
+
+/* Retrato: la persona grande, apoyada abajo, con un brillo suave detrás que la funde con los puntos (como el hero de Contacto) */
+.retrato { position: absolute; z-index: 1; right: 1%; bottom: 0; height: min(84svh, 860px); aspect-ratio: .62; pointer-events: none; }
+.retrato::before { content: ''; position: absolute; left: 50%; top: 20%; width: 120%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20,112,139,0.55), rgba(20,112,139,0.18) 55%, rgba(20,112,139,0) 100%); }
+.retrato-circulo, .retrato-aro, .retrato-pulso, .retrato-punto { display: none; }
+.retrato-foto { position: absolute; inset: 0; }
+.retrato-foto img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); user-select: none; -webkit-user-drag: none; }
+
+
+.escena-pie { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px; position: relative; z-index: 3; margin-top: auto; }
+.etiqueta { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--blanco); }
+.etiqueta::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background-color: #ADFEC0; }
+.escena-pie small { font-size: 12px; color: var(--tenue); }
+.etiqueta { white-space: nowrap; }
+
+/* ---------- Panel (derecha) ---------- */
+.panel {
+  position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 28px;
+  padding: 88px clamp(20px, 4vw, 64px) 24px;
+  background-color: #FFFFFF; color: var(--tinta);
+}
+/* Portal, arriba a la izquierda (a la altura del botón de tema) */
+.panel-portal { position: absolute; left: clamp(20px, 2.4vw, 32px); top: 16px; height: 40px; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--petroleo); }
+.panel-portal::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(90deg, #146F8B 0%, #ADFEC0 100%); }
+/* Pie del panel: redes, contacto y copyright, discretos */
+.panel-pie { width: 100%; max-width: 440px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; padding-top: 18px; border-top: 1px solid var(--hielo); }
+.panel-pie small { width: 100%; text-align: center; font-size: 12px; color: var(--tinta-3); }
+.panel :focus-visible { outline-color: #146F8B; }
+/* Botón de tema (tema-claro.js lo pone en .acts), arriba a la derecha */
+.panel .hd { position: absolute; inset: 16px 16px auto auto; z-index: 2; transform: none; background: none; border: 0; transition: none; }
+.panel #tema-claro-boton { color: var(--tinta); border-color: rgba(8,48,73,0.18); background-color: transparent; }
+.panel #tema-claro-boton:hover { background-color: var(--hielo-2); color: var(--petroleo); }
+
+.tarjeta { width: 100%; max-width: 440px; margin: auto 0; background-color: transparent; }
+/* Pestañas arriba de la tarjeta: la elegida con el subrayado del degradado oficial */
+.pestanas { display: flex; align-items: flex-end; gap: 28px; padding: 0; background-color: transparent; border-bottom: 1px solid var(--hielo); }
+.pestanas a, .pestanas span {
+  position: relative; padding: 0 0 14px; font-family: 'Neue Montreal', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 20px; font-weight: 500; color: var(--tinta-3); transition: color .3s;
+}
+.pestanas a:hover { color: var(--tinta); }
+.pestanas [aria-current] { color: var(--tinta); }
+.pestanas [aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #146F8B 0%, #ACFEC0 100%); }
+.pestanas .volver-login { margin-left: auto; font-family: inherit; font-size: 14px; color: var(--petroleo); display: inline-flex; align-items: center; gap: 6px; }
+
+/* Selector de portal: Paciente / Profesional de salud, el actual relleno en petróleo */
+.quien { display: flex; flex-direction: column; gap: 8px; }
+.quien-t { font-size: 14px; color: var(--tinta-2); }
+.rol-acceso { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 10px; background-color: var(--hielo); }
+.rol-acceso a { height: 44px; padding: 0 10px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 16px; color: var(--tinta-2); white-space: nowrap; transition: color .3s, background-color .3s; }
+.rol-acceso a svg { flex-shrink: 0; }
+.rol-acceso a:hover { color: var(--tinta); background-color: #FFFFFF; }
+.rol-acceso a[aria-current] { background-color: #146F8B; color: #FEFEFE; }
+.rol-acceso .corto { display: none; }
+@media (max-width: 400px) { .rol-acceso .largo { display: none; } .rol-acceso .corto { display: inline; } }
+.tarjeta-cuerpo { display: flex; flex-direction: column; gap: 22px; padding: 26px 0 0; }
+.cab { display: flex; flex-direction: column; gap: 6px; }
+.cab .portal { font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--petroleo); }
+.cab h1 { font-size: 32px; color: var(--tinta); }
+.cab p { font-size: 16px; color: var(--tinta-2); }
+.cab p b { font-weight: 500; color: var(--tinta); }
+
+.acceso-form { display: flex; flex-direction: column; gap: 18px; }
+.acceso-form[hidden] { display: none; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+.fila.titulo { grid-template-columns: 84px 1fr; }
+
+/* Campos en caja, como en el referente; al enfocar, borde petróleo con un halo suave */
+.dato { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dato label { font-size: 14px; color: var(--tinta-2); }
+.dato-caja { position: relative; display: flex; align-items: center; padding: 0 14px; border: 1px solid var(--hielo-l); border-radius: 10px; background-color: #FFFFFF; transition: border-color .25s, box-shadow .25s; }
+.dato-caja:hover { border-color: var(--hielo-l2); }
+.dato-caja:focus-within { border-color: #146F8B; box-shadow: 0 0 0 3px rgba(20,111,139,0.14); }
+.dato input, .dato select {
+  flex: 1; min-width: 0; width: 100%; height: 48px; padding: 0; border: 0; border-radius: 0; background-color: transparent; outline: none;
+  font: inherit; font-size: 16px; color: var(--tinta); appearance: none; -webkit-appearance: none;
+}
+.dato select { cursor: pointer; padding-right: 22px; }
+.dato input::placeholder { color: #7E96A3; }
+.dato .flecha-sel { position: absolute; right: 14px; color: var(--tinta-3); pointer-events: none; }
+.ver { width: 34px; height: 34px; margin-right: -6px; border-radius: 4px; display: grid; place-items: center; color: var(--tinta-3); flex-shrink: 0; transition: color .3s, background-color .3s; }
+.ver:hover { color: var(--tinta); background-color: var(--hielo-2); }
+.ver .ojo-no, .ver[aria-pressed="true"] .ojo { display: none; }
+.ver[aria-pressed="true"] .ojo-no { display: block; }
+
+/* Mantener sesión / ¿la olvidaste? */
+.fila-opciones { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: -4px; }
+.check { position: relative; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--tinta-2); cursor: pointer; }
+.check input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.check .caja { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--hielo-l2); background-color: #FFFFFF; color: #FEFEFE; transition: background-color .25s, border-color .25s; }
+.check .caja svg { opacity: 0; transform: scale(.5); transition: opacity .2s, transform .3s var(--ease); }
+.check input:checked + .caja { background-color: #146F8B; border-color: #146F8B; }
+.check input:checked + .caja svg { opacity: 1; transform: none; }
+.check input:focus-visible + .caja { outline: 2px solid var(--petroleo); outline-offset: 2px; }
+.enlace { padding: 0; font-size: 14px; color: var(--petroleo); transition: color .3s; }
+.enlace:hover { color: var(--petroleo-h); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Fuerza de la contraseña: barra con el degradado oficial y tres requisitos */
+.fuerza { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.fuerza-barra { display: flex; align-items: center; gap: 12px; }
+.fuerza-barra .riel { position: relative; flex: 1; height: 4px; border-radius: 4px; background-color: var(--hielo); overflow: hidden; }
+.fuerza-barra .riel i { position: absolute; inset: 0 auto 0 0; width: calc(var(--n, 0) * 25%); border-radius: 4px; background: linear-gradient(90deg, #146F8B 0%, #ACFEC0 100%); background-size: 400px 100%; transition: width .5s var(--ease); }
+.fuerza-barra .nivel { min-width: 62px; text-align: right; font-size: 12px; color: var(--tinta-3); }
+.fuerza[data-n="3"] .nivel, .fuerza[data-n="4"] .nivel { color: #135F30; }
+.requisitos { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
+.requisitos li { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--tinta-3); transition: color .3s; }
+.requisitos li::before { content: ''; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--hielo-l2); box-sizing: border-box; transition: background-color .3s, border-color .3s; }
+.requisitos li.ok { color: var(--tinta); }
+.requisitos li.ok::before { border-color: #146F8B; background: #146F8B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 9px no-repeat; }
+
+/* Botones: principal petróleo, sólido y centrado; secundario hielo (siempre con relleno) */
+.boton {
+  position: relative; width: 100%; height: 52px; border: 0; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background-color: #146F8B; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 500;
+  cursor: pointer; transition: background-color .3s;
+}
+.boton:hover { background-color: #065870; }
+.boton.suave { background-color: var(--hielo); color: var(--tinta); }
+.boton.suave:hover { background-color: var(--hielo-l); }
+.boton[aria-busy="true"] { cursor: progress; }
+.boton[aria-busy="true"]::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: girar .8s linear infinite; }
+.boton[disabled] { opacity: .6; cursor: default; pointer-events: none; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.nota { text-align: center; font-size: 14px; color: var(--tinta-2); }
+.nota a, .nota button { padding: 0; font-size: inherit; color: var(--petroleo); transition: color .3s; }
+.nota a:hover, .nota button:hover { color: var(--petroleo-h); text-decoration: underline; text-underline-offset: 3px; }
+.legal { text-align: center; font-size: 12px; line-height: var(--interlineado-texto); color: var(--tinta-3); }
+.legal a, .legal button { padding: 0; font-size: inherit; color: var(--petroleo); text-decoration: underline; text-underline-offset: 3px; }
+/* Cambio de portal, al pie de la tarjeta */
+.cambio-portal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; padding-top: 16px; border-top: 1px solid var(--hielo); font-size: 14px; color: var(--tinta-2); }
+.cambio-portal a { display: inline-flex; align-items: center; gap: 6px; color: var(--petroleo); }
+.cambio-portal a svg { transition: transform .4s var(--ease); }
+.cambio-portal a:hover svg { transform: translateX(3px); }
+
+/* Pasos del registro profesional */
+.pasos-reg { display: flex; flex-direction: column; gap: 10px; }
+.pasos-reg ol { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.pasos-reg li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tinta-3); transition: color .3s; }
+.pasos-reg li .n { font-size: 12px; --tracking: var(--tracking-mayus); color: var(--tinta-3); }
+.pasos-reg li.activo, .pasos-reg li.hecho { color: var(--tinta); }
+.pasos-reg li.activo .n, .pasos-reg li.hecho .n { color: var(--petroleo); }
+.pasos-reg .riel { height: 2px; border-radius: 2px; background-color: var(--hielo); overflow: hidden; }
+.pasos-reg .riel i { display: block; height: 100%; width: calc(var(--paso, 1) * 50%); background: linear-gradient(90deg, #146F8B 0%, #ACFEC0 100%); transition: width .6s var(--ease); }
+.etapa { display: flex; flex-direction: column; gap: 18px; }
+.etapa[hidden] { display: none; }
+.etapa.entra-paso { animation: aparecer .5s var(--ease); }
+.atras { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; color: var(--tinta-2); transition: color .3s; }
+.atras:hover { color: var(--tinta); }
+
+/* Recuperar: enviado */
+.listo-envio { display: flex; flex-direction: column; gap: 18px; }
+.listo-envio[hidden] { display: none; }
+.listo-envio.aparece { animation: aparecer .6s var(--ease); }
+.sello { width: 44px; height: 44px; border-radius: 6px; background-color: #146F8B; color: #FEFEFE; display: grid; place-items: center; }
+.pasos-correo { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.pasos-correo li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hielo); font-size: 14px; color: var(--tinta-2); }
+.pasos-correo .n { font-size: 12px; --tracking: var(--tracking-mayus); color: var(--petroleo); padding-top: 2px; }
+
+/* Otras formas de entrar: Google, Facebook, Apple e invitado */
+.separador { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--tinta-3); }
+.separador::before, .separador::after { content: ''; flex: 1; height: 1px; background-color: var(--hielo-l); }
+.sociales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: -6px; }
+.social { height: 48px; padding: 0 10px; border: 1px solid var(--hielo-l); border-radius: 10px; background-color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-size: 14px; color: var(--tinta); white-space: nowrap; cursor: pointer; transition: background-color .25s, border-color .25s; }
+.social svg { flex-shrink: 0; }
+.social:hover { background-color: var(--hielo-2); border-color: var(--hielo-l2); }
+.social[aria-busy="true"] { opacity: .6; cursor: progress; }
+.invitado { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; margin-top: -8px; border-radius: 10px; font-size: 14px; color: var(--petroleo); transition: background-color .25s, color .25s; }
+.invitado svg { transition: transform .4s var(--ease); }
+.invitado:hover { background-color: var(--hielo-2); color: var(--petroleo-h); }
+.invitado:hover svg { transform: translateX(3px); }
+@media (max-width: 400px) { .social span { display: none; } }
+
+/* Redes y contacto, en el pie del panel */
+.redes-acceso { display: flex; gap: 2px; }
+.redes-acceso a { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--tinta-3); transition: color .3s, background-color .3s; }
+.redes-acceso a:hover { color: var(--petroleo); background-color: var(--hielo-2); }
+.contacto-acceso { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 12px; }
+.contacto-acceso a { display: inline-flex; align-items: center; gap: 6px; color: var(--tinta-2); transition: color .3s; }
+.contacto-acceso a:hover { color: var(--petroleo); }
+.contacto-acceso svg { color: var(--petroleo); }
+
+/* Aviso breve */
+.aviso { position: fixed; left: 50%; bottom: 28px; z-index: 40; translate: -50% 16px; opacity: 0; pointer-events: none;
+  padding: 12px 18px; border-radius: 6px; background-color: #083049; color: #FEFEFE; font-size: 14px; white-space: nowrap; transition: opacity .3s, translate .4s var(--ease); }
+.aviso.visible { opacity: 1; translate: -50% 0; }
+
+/* ---------- Diálogo (política de privacidad) ---------- */
+.dlg { width: min(480px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; background-color: #FFFFFF; color: var(--tinta); }
+.dlg::backdrop { background: rgba(8,48,72,0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.dlg[open] { animation: aparecer .4s var(--ease); }
+.dlg-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px 6px; }
+.dlg-cab h2 { font-size: 22px; color: var(--tinta); }
+.dlg-cab button { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; color: var(--tinta-3); }
+.dlg-cab button:hover { color: var(--tinta); background-color: var(--hielo-2); }
+.dlg dl { margin: 0; padding: 6px 26px 0; }
+.dlg dl div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--hielo); font-size: 14px; }
+.dlg dt { color: var(--tinta-2); }
+.dlg dd { margin: 0; color: var(--tinta); text-align: right; }
+.dlg p { margin: 14px 26px 0; padding: 12px 14px; border-radius: 6px; background-color: var(--hielo-2); font-size: 14px; line-height: var(--interlineado-texto); color: var(--tinta-2); }
+.dlg-pie { display: flex; justify-content: flex-end; padding: 18px 26px 22px; }
+.dlg-pie .boton { width: auto; padding: 0 22px; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- Pantallas medianas y de poca altura ---------- */
+@media (min-width: 921px) and (max-height: 820px) {
+  .panel { gap: 18px; padding-top: 68px; padding-bottom: 16px; }
+  .tarjeta-cuerpo { gap: 16px; padding-top: 18px; }
+  .acceso-form, .etapa { gap: 14px; }
+  .pestanas a, .pestanas span { padding-bottom: 12px; }
+  .cab h1 { font-size: 26px; }
+  .dato input, .dato select { height: 44px; }
+  .boton, .social, .invitado { height: 46px; }
+  .panel-pie { padding-top: 12px; }
+}
+
+/* ---------- Tablet y celular: una columna (arriba la ventana compacta, abajo el formulario) ---------- */
+@media (max-width: 920px) {
+  .marco { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .escena { min-height: clamp(220px, 42vw, 320px); padding-bottom: calc(var(--ventana) + 24px); }
+  .escena::after, .escena::before { inset: var(--ventana) var(--ventana) 0; }
+  .panel { padding: 72px clamp(20px, 6vw, 48px) 24px; }
+  .fondo-marca { display: none; }
+}
+@media (max-width: 480px) {
+  .acceso { --ventana: 10px; }
+  .escena { min-height: 220px; }
+  .escena-lema h2 { font-size: 26px; }
+  .escena::after, .escena::before { border-radius: 20px; }
+  .panel { padding: 64px 20px 20px; gap: 24px; }
+  .panel-portal { left: 20px; }
+  .fila:not(.titulo) { grid-template-columns: 1fr; }
+  .pestanas { gap: 22px; }
+  .pestanas a, .pestanas span { font-size: 18px; }
+  .volver span { display: none; }
+}
+
+/* ---------- Hover de enlaces ----------
+   botones.css (sitio público) pinta de menta y subraya los enlaces sin clase al pasar el mouse; sobre el panel claro no se lee.
+   Aquí cada enlace del panel conserva su propio color. */
+.panel .rol-acceso a:not(#_):hover, .panel .pestanas a:not(#_):hover { color: var(--tinta) !important; text-decoration: none !important; }
+.panel .rol-acceso a[aria-current]:not(#_) { color: #FEFEFE !important; }
+.panel :is(.legal, .nota, .cab) a:not(#_):hover { color: var(--petroleo-h) !important; }
+.panel :is(.redes-acceso, .contacto-acceso) a:not(#_):hover { color: var(--petroleo) !important; text-decoration: none !important; }
+.panel .invitado:not(#_):hover { color: var(--petroleo-h) !important; text-decoration: none !important; }
+.escena a:not(#_):hover { color: #FEFEFE !important; text-decoration: none !important; }

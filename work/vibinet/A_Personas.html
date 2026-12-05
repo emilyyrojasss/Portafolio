@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Personas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Personas', active: 'plataforma', group: 'plataforma', tab: 'personas',
+  subtitle: function (r) { return r.length + ' pacientes registrados en la plataforma.'; },
+  search: 'Buscar por nombre o correo…', noun: 'persona', fem: true, canEdit: false, canDelete: false,
+  columns: [
+    { key: 'nombre', label: 'Nombre', type: 'who' }, { key: 'correo', label: 'Correo', type: 'muted' }, { key: 'tel', label: 'Teléfono' },
+    { key: 'registro', label: 'Registro' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  actions: [
+    { id: 'ver', label: 'Ver detalle', icon: 'eye', run: function (r, i, api) {
+      api.modal({ title: r.nombre, body: [['Correo', r.correo], ['Teléfono', r.tel], ['País', r.pais], ['Familiares a cargo', r.familia], ['Citas agendadas', r.citas], ['Registro', r.registro], ['Estado', r.estado]].map(function (x) {
+        return '<div class="kv"><span>' + x[0] + '</span><span>' + api.esc(x[1]) + '</span></div>'; }).join(''), size: 'sm', foot: [{ label: 'Cerrar', cls: 'navy' }] });
+    } },
+    { id: 'susp', label: 'Suspender cuenta', icon: 'ban', cls: 'red', when: function (r) { return r.estado === 'Activo'; }, run: function (r, i, api) {
+      api.confirm({ title: '¿Suspender esta cuenta?', body: '<b>' + api.esc(r.nombre) + '</b> no podrá iniciar sesión ni agendar citas.', ok: 'Sí, suspender',
+        onOk: function () { api.update(i, { estado: 'Suspendido' }); api.toast('Cuenta suspendida'); } });
+    } },
+    { id: 'react', label: 'Quitar suspensión', icon: 'check', when: function (r) { return r.estado !== 'Activo'; }, run: function (r, i, api) {
+      api.confirm({ title: '¿Quitar la suspensión?', body: '<b>' + api.esc(r.nombre) + '</b> podrá volver a usar Vibinet.', ok: 'Sí, reactivar', danger: false, icon: 'check',
+        onOk: function () { api.update(i, { estado: 'Activo' }); api.toast('Suspensión retirada'); } });
+    } }
+  ],
+  rows: [
+    { nombre: 'Mariana López Ruiz', correo: 'mariana.lopez@correo.com', tel: '+505 8812-4410', pais: 'Nicaragua', registro: '12 ago 2026', estado: 'Activo', familia: 2, citas: 9 },
+    { nombre: 'Carlos Méndez Ruiz', correo: 'carlos.mendez@correo.com', tel: '+505 8701-2233', pais: 'Nicaragua', registro: '03 sept 2026', estado: 'Activo', familia: 0, citas: 3 },
+    { nombre: 'Sofía Ramírez Solís', correo: 'sofia.ramirez@correo.com', tel: '+506 8890-1122', pais: 'Costa Rica', registro: '15 sept 2026', estado: 'Activo', familia: 1, citas: 2 },
+    { nombre: 'Jorge Castillo Vega', correo: 'jorge.castillo@correo.com', tel: '+506 7012-3344', pais: 'Costa Rica', registro: '20 sept 2026', estado: 'Activo', familia: 0, citas: 1 },
+    { nombre: 'Daniela Rocha Pérez', correo: 'daniela.rocha@correo.com', tel: '+505 8455-9087', pais: 'Nicaragua', registro: '22 sept 2026', estado: 'Suspendido', familia: 0, citas: 0 },
+    { nombre: 'Luis Fernando Arce', correo: 'lf.arce@correo.com', tel: '+506 6120-4455', pais: 'Costa Rica', registro: '01 oct 2026', estado: 'Activo', familia: 3, citas: 4 }
+  ]
+});
+</script>
+</body>
+</html>

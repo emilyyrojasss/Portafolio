@@ -1,0 +1,249 @@
+/* Celular (20 oct 2026): pasada de diagramación para que toda la web se vea bien en el teléfono.
+   Lo importa botones.css, que se carga al final de todas las pantallas (sitio público, acceso, portales y
+   administración), así que corrige lo que traen sitio.css, kit.css, responsive.css y los estilos en línea.
+   No quita animaciones ni transiciones: solo reacomoda tamaños, márgenes y el orden de los bloques.
+   Clases que pone prototipo.js en <html> de las pantallas .dc.html: r-nav (<= 1180 px) y r-on (<= 900 px).
+   Medidas de referencia: celular 390 px (iPhone), margen lateral de 20 px, botones y enlaces de al menos 44 px. */
+
+/* ================= Portales (.dc.html): encabezado ================= */
+
+/* Orden en tablet y celular: logo · modo claro · cuenta · menú (antes la cuenta quedaba pegada al borde, después del menú) */
+.r-nav header > div > #tema-claro-boton { order: 2; margin-left: auto !important; margin-right: 0 !important; }
+.r-nav header > div > a.outline[style*="border-radius: 999px"],
+.r-nav header > div > #tema-claro-boton ~ a.outline[style*="border-radius: 999px"] { order: 3; margin-left: 10px !important; }
+.r-nav header > div > .r-burger { order: 4; margin-left: 10px !important; flex-shrink: 0; }
+.r-nav.r-menu header > div > nav { order: 10; }
+@media (max-width: 760px) {
+  .r-nav header > div { padding-top: 10px !important; padding-bottom: 10px !important; }
+  .r-nav header { min-height: 64px; }
+  .r-nav header > div > a.outline[style*="border-radius: 999px"] { height: 44px !important; }
+  .r-nav header > div > a.outline[style*="border-radius: 999px"] > span:first-child { width: 34px !important; height: 34px !important; font-size: 13px !important; }
+}
+
+/* Contenedores de 1360 px (Agenda): igual que los de 1200, con margen lateral */
+.r-fl [style*="width: 1360px"] {
+  width: 100% !important; max-width: 1408px !important; padding-left: 24px !important; padding-right: 24px !important;
+  box-sizing: border-box !important; margin-left: auto !important; margin-right: auto !important;
+}
+.r-on [style*="width: 1360px"] { padding-left: 20px !important; padding-right: 20px !important; }
+.r-fl header > [style*="width: 1360px"] { max-width: 1408px !important; }
+
+/* ================= Agenda del profesional ================= */
+/* Columna lateral (calendario, tipos de cita, resumen) debajo del calendario principal y a todo el ancho */
+.r-on [data-sc-name="P_Agenda"] main > div > div:has(> div[style*="width: 252px"]) { flex-direction: column-reverse !important; align-items: stretch !important; gap: 16px !important; }
+.r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] { width: 100% !important; }
+@media (min-width: 561px) and (max-width: 900px) {
+  .r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] { display: grid !important; grid-template-columns: 1fr 1fr; }
+}
+.r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] + div { width: 100% !important; }
+/* Barra del calendario: rango y flechas arriba; filtro y vista abajo, a lo ancho */
+.r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] + div > div:first-child { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; padding: 16px !important; }
+.r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] + div > div:first-child > div { flex-wrap: nowrap !important; }
+.r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] + div > div:first-child > div:first-child > span { flex: 1; text-align: center; }
+.r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] + div > div:first-child > div:last-child > select { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; }
+.r-on [data-sc-name="P_Agenda"] main div[style*="width: 252px"] + div > div:first-child [role="tablist"] { flex: 0 0 auto !important; width: auto !important; }
+/* Encabezado de la página: el botón "Crear cita" a todo el ancho debajo del título */
+.r-on [data-sc-name="P_Agenda"] section.r-w { flex-direction: column !important; align-items: stretch !important; gap: 18px !important; margin-top: 28px !important; }
+.r-on [data-sc-name="P_Agenda"] section.r-w > div { width: auto !important; }
+.r-on [data-sc-name="P_Agenda"] section.r-w > a { justify-content: center !important; }
+
+/* ================= Directorio ================= */
+@media (max-width: 900px) {
+  /* En el celular la página entera se desliza (antes solo la lista, en media pantalla bajo el buscador) */
+  .dir .dir-app { position: static; display: block; padding-top: 80px; }
+  .dir .panel { min-height: calc(100svh - 80px); border-right: 0; }
+  .dir .lista { overflow: visible; flex: none; }
+  .dir.ver-mapa .mapa { position: fixed; inset: 80px 0 0 0; }
+}
+@media (max-width: 520px) {
+  .dir .panel-cab .buscador label, .dir .panel-cab .buscador label:first-of-type { flex: none; height: 50px; }
+  .dir .buscador .btn { height: 48px; margin-top: 4px; }
+  .dir .panel-cab h1 { font-size: 28px; }
+  .dir .filtros { gap: 12px; }
+  .dir .chips { flex: 1 1 auto; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+  .dir .res-pie .perfil { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* ================= Sitio público (Inicio, Sobre nosotros, Contacto) ================= */
+@media (max-width: 720px) {
+  /* Aire entre secciones: el de escritorio (100 a 220 px por lado) dejaba huecos de media pantalla */
+  .con-constelacion :is(.pros, .faq, .valores, .verificacion, .explica, .historias) { padding: 76px 0; }
+  .con-constelacion .manifiesto { padding: 96px 0 56px; }
+  .con-constelacion :is(.pasos, .esp) { padding: 64px 0; }
+  .con-constelacion .cierre { padding: 104px 0 72px; }
+  .con-constelacion .rutas { padding: 88px 0 40px; }
+  .con-constelacion .video-sec { padding: 16px 0 88px; }
+  .con-constelacion .guias { padding: 56px 0 88px; }
+  .con-constelacion .contacto { padding: 48px 0; }
+  :is(.pag-sobre, .pag-contacto) :is(.valores, .verificacion, .historias, .faq) { padding: 80px 0; }
+  :is(.pag-sobre, .pag-contacto) .manifiesto { padding: 80px 0 40px; }
+  :is(.pag-sobre, .pag-contacto) .cierre { padding: 96px 0 72px; }
+  .pag-contacto .rutas { padding: 80px 0 40px; }
+
+  /* Botones del héroe y del cierre: uno debajo del otro y del mismo ancho */
+  .con-constelacion :is(.hero-acciones, .cierre .acciones) { flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
+  .con-constelacion .cierre .acciones { max-width: 350px; margin-left: auto; margin-right: auto; }
+  .con-constelacion :is(.hero-acciones, .cierre .acciones) .btn { width: 100%; justify-content: space-between; box-sizing: border-box; }
+
+  /* Pie: marca arriba; Pacientes y Profesionales en dos columnas; enlaces con área de toque de 40 px */
+  .pie { padding: 56px 0 28px; }
+  .pie-grid { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+  .pie-grid > :first-child, .pie-grid > :last-child { grid-column: 1 / -1; }
+  .pie ul { gap: 0; }
+  .pie ul a { display: inline-flex; align-items: center; min-height: 40px; }
+  .pie h4 { margin-bottom: 6px; }
+  .pie .redes a { width: 44px; height: 44px; }
+  .pie-base { flex-direction: column; gap: 6px; }
+
+  /* Sobre nosotros y Contacto: las etiquetas sobre la foto no se pegan al borde de la pantalla */
+  .pag-sobre .foto-ficha.f1 { left: 4px; }
+  .pag-contacto .foto-ficha.f1 { right: 4px; }
+}
+
+/* Menú de celular del sitio público: enlaces grandes con toque cómodo */
+@media (max-width: 720px) {
+  .menu-movil a { min-height: 56px; display: flex; align-items: center; }
+}
+
+/* ================= Portales: piezas que se repiten ================= */
+
+/* Título de bloque + botón de ícono ("+", editar): en la misma fila; el título se parte en dos líneas si hace falta */
+.r-on [style*="space-between"]:has(> div > :is(h2, h3)):has(> button[aria-label]:last-child) { flex-wrap: nowrap !important; }
+.r-on [style*="space-between"]:has(> div > :is(h2, h3)):has(> button[aria-label]:last-child) > div:first-child { flex: 1 1 auto !important; min-width: 0 !important; }
+.r-on [style*="space-between"]:has(> div > :is(h2, h3)):has(> button[aria-label]:last-child) > button:last-child { flex: 0 0 auto !important; }
+
+/* Pestañas: con 2 o 3 opciones llenan el ancho como un control segmentado; con más, se deslizan de lado
+   (movil.js difumina el borde por donde siguen y deja a la vista la pestaña elegida) */
+.r-fl :is([role="tablist"], nav)[style*="inline-flex"] { box-sizing: border-box !important; }
+@media (max-width: 760px) {
+  .r-on [role="tablist"][style*="inline-flex"]:not(:has(> :nth-child(4))) { display: flex !important; width: 100% !important; }
+  .r-on [role="tablist"][style*="inline-flex"]:not(:has(> :nth-child(4))) > * { flex: 1 0 auto !important; justify-content: center !important; text-align: center; padding-left: 12px !important; padding-right: 12px !important; }
+  .r-on :is([role="tablist"], nav)[style*="inline-flex"] > * { padding-left: 14px !important; padding-right: 14px !important; }
+  .tabs:not(:has(> :nth-child(4))) { display: flex; width: 100%; box-sizing: border-box; }
+  .tabs:not(:has(> :nth-child(4))) > * { flex: 1 0 auto; justify-content: center; }
+  .fl-tools .seg, #fr-filtros .seg, .seg[aria-label="Filtrar por estado"] { display: flex; width: 100%; box-sizing: border-box; }
+  .seg[aria-label="Filtrar por estado"] > button { flex: 1 0 auto; }
+}
+.m-desliza { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.m-desliza.m-medio { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+.m-desliza.m-fin { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+
+/* Fichas de atención (lista): cada dato en su fila, etiqueta a la izquierda y valor a la derecha, como las demás tablas */
+@media (max-width: 760px) {
+  .fr { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 18px 20px; }
+  .fr-n { padding-bottom: 10px; }
+  .fr-n small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .fr-c { justify-content: space-between; min-height: 40px; border-top: 1px solid var(--br2); }
+  .fr-c::before { margin-right: auto; font-size: 13px; }
+  .fr-a { justify-content: flex-end; gap: 8px; padding-top: 12px; border-top: 1px solid var(--br2); }
+  .fr-a .ico { width: 40px; height: 40px; }
+}
+
+/* Encabezado de página (título + acciones): las acciones van debajo del título y a todo el ancho; si son dos, mitad
+   y mitad. Igual que el kit (.ph .acts), así todas las pantallas del portal se ven iguales */
+@media (max-width: 760px) {
+  .r-on section:has(> div > h1) { flex-direction: column !important; align-items: stretch !important; gap: 18px !important; }
+  .r-on section:has(> div > h1) > div:has(> h1) { width: auto !important; }
+  .r-on section:has(> div > h1) > :is(a, button) { width: 100% !important; justify-content: center !important; margin: 0 !important; }
+  .r-on section:has(> div > h1) > div:not(:has(> h1)):has(> :is(a, button)) { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; width: 100% !important; margin: 0 !important; }
+  .r-on section:has(> div > h1) > div:not(:has(> h1)) > :is(a, button) { flex: 1 1 0 !important; min-width: 0 !important; justify-content: center !important; padding-left: 12px !important; padding-right: 12px !important; }
+}
+
+/* Tarjetas con foto + datos + botones (Mis citas): foto y datos lado a lado, botones debajo repartidos */
+@media (max-width: 760px) {
+  .r-on .card-h:has(> img:first-child) { flex-wrap: wrap !important; row-gap: 16px !important; padding: 18px !important; align-items: flex-start !important; }
+  .r-on .card-h:has(> img:first-child) > div { flex: 1 1 calc(100% - 72px) !important; min-width: 0 !important; }
+  .r-on .card-h:has(> img:first-child) > :is(a, button) { flex: 1 1 0 !important; justify-content: center !important; }
+  .r-on .card-h span[style*="display: flex"][style*="gap: 10px"] { flex-wrap: wrap !important; row-gap: 8px !important; }
+  .r-on .card-h span[style*="display: flex"][style*="gap: 10px"] > svg:first-child { display: none; }
+}
+
+/* Botones en rejilla (método de pago, modalidad): el texto en una sola línea ("Transferencia" se partía) */
+.r-on .r-gbtn > button { font-size: 13px !important; white-space: nowrap !important; padding-left: 4px !important; padding-right: 4px !important; }
+
+/* Pasos (Agendar: Especialista · Horario · Confirmar): en una fila; en celular solo se nombra el paso actual
+   (el que va en negrita), los demás quedan con su número o su check */
+@media (max-width: 560px) {
+  .r-on [style*="border-radius: 999px"][style*="padding: 12px 24px"]:has(> div > span > .sc-interp) { flex-wrap: nowrap !important; gap: 10px !important; padding: 10px 16px !important; }
+  .r-on [style*="padding: 12px 24px"]:has(> div > span > .sc-interp) > div:not([style*="height: 2px"]) { flex: 0 0 auto !important; flex-wrap: nowrap !important; }
+  .r-on [style*="padding: 12px 24px"]:has(> div > span > .sc-interp) > div > span:last-child { flex: 0 0 auto !important; white-space: nowrap !important; }
+  .r-on [style*="padding: 12px 24px"]:has(> div > span > .sc-interp) > div > span:last-child:not([style*="font-weight: 700"]) { display: none !important; }
+  .r-on [style*="padding: 12px 24px"]:has(> div > span > .sc-interp) > div[style*="height: 2px"] { min-width: 16px; }
+}
+
+/* Agendar: búsqueda por nombre a todo el ancho; ubicación y filtros en la segunda fila */
+.r-on [data-sc-name="U_Agendar"] .r-col:has(> div > input[aria-label="Ubicación"]) { flex-direction: row !important; flex-wrap: wrap !important; gap: 10px !important; }
+.r-on [data-sc-name="U_Agendar"] .r-col:has(> div > input[aria-label="Ubicación"]) > div:first-child { flex: 1 1 100% !important; }
+.r-on [data-sc-name="U_Agendar"] .r-col:has(> div > input[aria-label="Ubicación"]) > div:nth-child(2) { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+.r-on [data-sc-name="U_Agendar"] .r-col:has(> div > input[aria-label="Ubicación"]) > button { flex: 0 0 48px !important; height: 48px !important; align-self: auto !important; }
+
+/* Título + chip de estado arriba a la derecha (Disponibilidad, Servicios…): nunca se tocan */
+.r-on [style*="justify-content: space-between"]:has(> span[style*="border-radius: 999px"][style*="white-space: nowrap"]:last-child) { gap: 12px !important; }
+.r-on [style*="justify-content: space-between"]:has(> span[style*="border-radius: 999px"][style*="white-space: nowrap"]:last-child) > div:first-child { min-width: 0; }
+
+/* Ingreso de administración: logo, lema y formulario alineados al mismo margen de 20 px */
+@media (max-width: 760px) {
+  .r-on [data-sc-name="A_Login"] .sc-host > div > div.r-col, .r-on [data-sc-name="A_Login"] > div > div.r-col { padding: 20px !important; gap: 8px !important; }
+  .r-on [data-sc-name="A_Login"] section[style*="width: 640px"] { padding: 8px 0 0 !important; gap: 20px !important; border-radius: 0 !important; }
+  .r-on [data-sc-name="A_Login"] section[style*="width: 640px"] > div[style*="max-width: 340px"] { padding: 0 !important; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .r-on [data-sc-name="A_Login"] section.r-col { padding: 32px 0 24px !important; align-items: stretch !important; }
+}
+
+/* Bloques Desde / Hasta / borrar (Nueva disponibilidad): el botón de borrar se queda en la misma fila */
+.r-on .r-g1[style*="1fr 1fr 44px"] > :last-child { grid-column: auto !important; }
+
+/* Tarjetas de los portales: relleno de 20 px en celular (28-32 px dejaban los formularios angostos) */
+@media (max-width: 560px) {
+  .r-on [style*="border-radius: 22px"]:is([style*="padding: 28px"], [style*="padding: 32px"]),
+  .r-on [style*="border-radius: 24px"]:is([style*="padding: 28px"], [style*="padding: 32px"]) { padding: 20px !important; }
+}
+
+/* Tablas del kit como tarjetas: sin la tarjeta de fondo detrás (quedaba una tarjeta dentro de otra) */
+@media (max-width: 900px) {
+  .card.tbl { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .card.tbl .foot { padding-left: 4px; }
+}
+
+/* Perfil profesional: los 7 pasos van en una fila que se desliza (antes ocupaban una pantalla antes del formulario) */
+@media (max-width: 760px) {
+  .r-on [data-sc-name="P_ConfPerfil"] .r-w[style*="width: 320px"] > div[style*="padding: 10px"] {
+    display: flex !important; flex-direction: row !important; overflow-x: auto; gap: 6px; padding: 6px !important; scrollbar-width: none;
+  }
+  .r-on [data-sc-name="P_ConfPerfil"] .r-w[style*="width: 320px"] > div[style*="padding: 10px"]::-webkit-scrollbar { display: none; }
+  .r-on [data-sc-name="P_ConfPerfil"] .r-w[style*="width: 320px"] > div[style*="padding: 10px"] > div {
+    flex: 0 0 auto !important; flex-wrap: nowrap !important; padding: 8px 14px 8px 8px !important; gap: 10px !important;
+  }
+  .r-on [data-sc-name="P_ConfPerfil"] .r-w[style*="width: 320px"] > div[style*="padding: 10px"] > div > :first-child { width: 28px !important; height: 28px !important; }
+  .r-on [data-sc-name="P_ConfPerfil"] .r-w[style*="width: 320px"] > div[style*="padding: 10px"] > div > div > :nth-child(2) { display: none !important; }
+  .r-on [data-sc-name="P_ConfPerfil"] .r-w[style*="width: 320px"] > div[style*="padding: 10px"] > div > div { flex: 0 0 auto !important; white-space: nowrap; }
+}
+
+/* Menú de los portales (.dc.html) en tablet y celular: se despliega sobre la pantalla, como el del kit (antes empujaba
+   el contenido hacia abajo con letra de 14 px y una raya menta a todo lo ancho en la página actual) */
+.r-nav.r-menu header { position: relative; z-index: 40 !important; }
+.r-nav.r-menu header > div > nav {
+  position: absolute !important; left: 0; right: 0; top: 100%; margin: 0 !important; padding: 8px 20px 16px !important;
+  background: #0D4963; border-top: 1px solid rgba(255,255,255,0.12) !important; border-bottom: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 24px 48px rgba(8,48,72,0.35); max-height: calc(100svh - 64px); overflow-y: auto; box-sizing: border-box;
+  animation: m-menu .28s cubic-bezier(.2,.7,.1,1);
+}
+.r-nav.r-menu header > div > nav > a {
+  height: 52px !important; padding: 0 4px !important; font-size: 16px !important; gap: 12px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+}
+.r-nav.r-menu header > div > nav > a:last-child { border-bottom: 0 !important; }
+.r-nav.r-menu header > div > nav > a > span[aria-hidden="true"] { display: none !important; }
+.r-nav.r-menu header > div > nav > a[aria-current] { color: #ACFEC0 !important; }
+/* Sin la raya del menú de escritorio (tema.css): en la lista la página actual va en menta */
+.r-nav.r-menu header nav a::after, body.menu .hd nav a::after { display: none !important; }
+@keyframes m-menu { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .r-nav.r-menu header > div > nav { animation: none; } }
+
+/* Inicio del paciente: el botón de personalizar no queda encima del menú abierto */
+.menu-abierto .personalizar { opacity: 0; pointer-events: none; }
+
+/* Agenda en vista semanal (celular): solo se deslizan los días; la barra de controles y la columna de horas se quedan fijas */
+.r-on [data-sc-name="P_Agenda"] .r-gscroll-p > div:first-child { position: sticky; left: 0; z-index: 3; width: calc(100vw - 40px); box-sizing: border-box; background: #0D4963; }
+.r-on [data-sc-name="P_Agenda"] .r-gscroll > div:first-child { position: sticky; left: 0; z-index: 2; background: #0D4963; }
+.r-on [data-sc-name="P_Agenda"] .r-gscroll-p { overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.r-on [data-sc-name="P_Agenda"] .r-gscroll > div:not(:first-child) { scroll-snap-align: start; scroll-margin-left: 60px; }

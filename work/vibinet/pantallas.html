@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Prototipo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#083048;--teal:#146F8B;--mint:#ACFEC0;--cyan:#C5FDFF;--bg:#F4FAFB;--br:#D7E4E8;--mut:#4C6B7C}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:#083048;color:#FFFFFF;padding:48px 16px}
+.w{max-width:1100px;margin:0 auto}
+header img{height:30px;display:block;margin-bottom:28px}
+h1{margin:0;font-size:clamp(30px,5vw,48px);letter-spacing:-.03em;line-height:1.1}
+h1 span{color:var(--mint)}
+header p{margin:12px 0 0;color:#B8C9D0;max-width:560px;line-height:1.5}
+.cta{display:inline-flex;margin-top:24px;gap:10px;flex-wrap:wrap}
+.cta a{height:48px;padding:0 22px;border-radius:6px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;font-size:14px}
+.cta a.m{background:var(--mint);color:var(--navy)}.cta a.o{border:1px solid rgba(255,255,255,.35);color:#FFFFFF}
+main{padding:40px 16px 64px}
+section{margin-bottom:40px}
+h2{font-size:22px;margin:0 0 16px;display:flex;align-items:baseline;gap:12px}
+h2 em{font-style:normal;font-size:14px;font-weight:600;color:var(--teal)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.s{background:#0D4963;border:1px solid var(--br);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--navy);display:flex;flex-direction:column;gap:4px;transition:border-color .2s,transform .2s}
+.s:hover{border-color:var(--teal);transform:translateY(-2px)}
+.s span{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.s small{color:var(--mut);font-size:12px}.s code{font-size:12px;color:var(--teal);font-family:ui-monospace,Menlo,monospace;word-break:break-all}.s b{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--mint);color:var(--navy);padding:2px 7px;border-radius:999px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<img src="img/logo-vibinet-blanco.svg" alt="Vibinet">
+<h1>Prototipo navegable<br><span>Conectamos vida y bienestar.</span></h1>
+<p>Todas las pantallas de la app (sus 48 rutas), conectadas entre sí y responsive. Abre cualquiera y navega con los botones y enlaces. Las marcadas como <b style="color:var(--mint)">Nueva</b> se agregaron para cubrir la app completa.</p>
+<div class="cta"><a class="m" href="Main.dc.html">Abrir sitio público</a><a class="o" href="U_Login.dc.html">Portal de paciente</a><a class="o" href="P_Login.dc.html">Portal profesional</a><a class="o" href="A_Login.dc.html">Panel de administración</a></div>
+</div></header>
+<main><div class="w">
+<section><h2>Sitio público<em>7 pantallas</em></h2><div class="g">
+<a class="s" href="Main.dc.html"><span>Inicio</span><small>Main.dc.html</small><code>/</code></a>
+<a class="s" href="Directorio.dc.html"><span>Directorio</span><small>Directorio.dc.html</small><code>/directory</code></a>
+<a class="s" href="Directorio_Perfil.html"><span>Perfil del profesional<b>Nueva</b></span><small>Directorio_Perfil.html</small><code>/directory/:id</code></a>
+<a class="s" href="Sobre.dc.html"><span>Sobre nosotros</span><small>Sobre.dc.html</small><code>/about</code></a>
+<a class="s" href="Contacto.dc.html"><span>Contacto</span><small>Contacto.dc.html</small><code>/contact</code></a>
+<a class="s" href="Terminos.html"><span>Términos y condiciones<b>Nueva</b></span><small>Terminos.html</small><code>/terms</code></a>
+<a class="s" href="Activar.html"><span>Activar cuenta<b>Nueva</b></span><small>Activar.html</small><code>/activate-account</code></a>
+</div></section>
+<section><h2>Portal de paciente<em>13 pantallas</em></h2><div class="g">
+<a class="s" href="U_Login.dc.html"><span>Ingreso</span><small>U_Login.dc.html</small><code>/login</code></a>
+<a class="s" href="U_Registro.dc.html"><span>Registro</span><small>U_Registro.dc.html</small><code>/register</code></a>
+<a class="s" href="U_Recuperar.dc.html"><span>Recuperar contraseña</span><small>U_Recuperar.dc.html</small><code>/forgot-password</code></a>
+<a class="s" href="U_Inicio.dc.html"><span>Inicio</span><small>U_Inicio.dc.html</small><code>/portal/home</code></a>
+<a class="s" href="U_Agendar.dc.html"><span>Agendar cita</span><small>U_Agendar.dc.html</small><code>/portal/book</code></a>
+<a class="s" href="U_Citas.dc.html"><span>Mis citas</span><small>U_Citas.dc.html</small><code>/portal/appointments</code></a>
+<a class="s" href="U_CitaDetalle.dc.html"><span>Detalle de cita</span><small>U_CitaDetalle.dc.html</small><code>/portal/appointments</code></a>
+<a class="s" href="U_Facturas.dc.html"><span>Mis facturas</span><small>U_Facturas.dc.html</small><code>/portal/invoices</code></a>
+<a class="s" href="U_FacturaDetalle.dc.html"><span>Detalle de factura</span><small>U_FacturaDetalle.dc.html</small><code>/portal/invoices</code></a>
+<a class="s" href="U_Familia.dc.html"><span>Mi familia</span><small>U_Familia.dc.html</small><code>/portal/family</code></a>
+<a class="s" href="U_Info.dc.html"><span>Mi información</span><small>U_Info.dc.html</small><code>/portal/record</code></a>
+<a class="s" href="U_Historial.html"><span>Historial<b>Nueva</b></span><small>U_Historial.html</small><code>/portal/history</code></a>
+<a class="s" href="U_Perfil.dc.html"><span>Mi perfil</span><small>U_Perfil.dc.html</small><code>/portal/profile</code></a>
+</div></section>
+<section><h2>Portal profesional<em>21 pantallas</em></h2><div class="g">
+<a class="s" href="P_Login.dc.html"><span>Ingreso</span><small>P_Login.dc.html</small><code>/login</code></a>
+<a class="s" href="P_Registro.dc.html"><span>Registro</span><small>P_Registro.dc.html</small><code>/register</code></a>
+<a class="s" href="P_Recuperar.dc.html"><span>Recuperar contraseña</span><small>P_Recuperar.dc.html</small><code>/forgot-password</code></a>
+<a class="s" href="P_Inicio.dc.html"><span>Inicio</span><small>P_Inicio.dc.html</small><code>/portal-professional</code></a>
+<a class="s" href="P_Agenda.dc.html"><span>Agenda</span><small>P_Agenda.dc.html</small><code>/portal-professional/agenda</code></a>
+<a class="s" href="P_CrearCita.dc.html"><span>Crear cita</span><small>P_CrearCita.dc.html</small><code>/portal-professional/agenda</code></a>
+<a class="s" href="P_Clientes.dc.html"><span>Clientes</span><small>P_Clientes.dc.html</small><code>/portal-professional/clients</code></a>
+<a class="s" href="P_Expediente.dc.html"><span>Expediente del cliente</span><small>P_Expediente.dc.html</small><code>/clients/:personUserId</code></a>
+<a class="s" href="P_ClienteAtenciones.html"><span>Atenciones del cliente<b>Nueva</b></span><small>P_ClienteAtenciones.html</small><code>/clients/:personUserId/visits</code></a>
+<a class="s" href="P_Facturacion.dc.html"><span>Facturación</span><small>P_Facturacion.dc.html</small><code>/portal-professional/billing</code></a>
+<a class="s" href="P_FacturarCita.dc.html"><span>Facturar cita</span><small>P_FacturarCita.dc.html</small><code>/portal-professional/billing</code></a>
+<a class="s" href="P_Atenciones.dc.html"><span>Atenciones</span><small>P_Atenciones.dc.html</small><code>/portal-professional/visits</code></a>
+<a class="s" href="P_NuevaAtencion.dc.html"><span>Ficha de atención</span><small>P_NuevaAtencion.dc.html</small><code>/visits/:appointmentId</code></a>
+<a class="s" href="P_ConfPerfil.dc.html"><span>Configuración · Perfil profesional</span><small>P_ConfPerfil.dc.html</small><code>/settings/perfil-profesional</code></a>
+<a class="s" href="P_ConfServicios.dc.html"><span>Configuración · Servicios</span><small>P_ConfServicios.dc.html</small><code>/settings/services</code></a>
+<a class="s" href="P_NuevoServicio.dc.html"><span>Nuevo servicio</span><small>P_NuevoServicio.dc.html</small><code>/settings/services</code></a>
+<a class="s" href="P_ConfDisponibilidad.dc.html"><span>Configuración · Disponibilidad</span><small>P_ConfDisponibilidad.dc.html</small><code>/settings/availability</code></a>
+<a class="s" href="P_NuevaDisponibilidad.dc.html"><span>Nueva disponibilidad</span><small>P_NuevaDisponibilidad.dc.html</small><code>/settings/availability/:locationId</code></a>
+<a class="s" href="P_ConfFacturacion.dc.html"><span>Configuración · Facturación</span><small>P_ConfFacturacion.dc.html</small><code>/settings/billing</code></a>
+<a class="s" href="P_ConfFichas.dc.html"><span>Configuración · Fichas de atención</span><small>P_ConfFichas.dc.html</small><code>/settings/visit-templates</code></a>
+<a class="s" href="P_MiPerfil.dc.html"><span>Mi perfil</span><small>P_MiPerfil.dc.html</small><code>/portal-professional/profile</code></a>
+</div></section>
+<section><h2>Panel de administración<em>16 pantallas</em></h2><div class="g">
+<a class="s" href="A_Login.dc.html"><span>Ingreso<b>Nueva</b></span><small>A_Login.dc.html</small><code>/login</code></a>
+<a class="s" href="A_Dashboard.html"><span>Dashboard<b>Nueva</b></span><small>A_Dashboard.html</small><code>/admin/dashboard</code></a>
+<a class="s" href="A_Especialidades.html"><span>Configuración · Especialidades<b>Nueva</b></span><small>A_Especialidades.html</small><code>/admin/settings/specialties</code></a>
+<a class="s" href="A_Monedas.html"><span>Configuración · Monedas<b>Nueva</b></span><small>A_Monedas.html</small><code>/admin/settings/currencies</code></a>
+<a class="s" href="A_Paises.html"><span>Configuración · Países<b>Nueva</b></span><small>A_Paises.html</small><code>/admin/settings/countries</code></a>
+<a class="s" href="A_MetodosPago.html"><span>Configuración · Métodos de pago<b>Nueva</b></span><small>A_MetodosPago.html</small><code>/admin/settings/payment-methods</code></a>
+<a class="s" href="A_Planes.html"><span>Configuración · Planes<b>Nueva</b></span><small>A_Planes.html</small><code>/admin/settings/plans</code></a>
+<a class="s" href="A_Personas.html"><span>Plataforma · Personas<b>Nueva</b></span><small>A_Personas.html</small><code>/admin/users/persons</code></a>
+<a class="s" href="A_Profesionales.html"><span>Plataforma · Profesionales<b>Nueva</b></span><small>A_Profesionales.html</small><code>/admin/users/professionals</code></a>
+<a class="s" href="A_Pagos.html"><span>Pagos<b>Nueva</b></span><small>A_Pagos.html</small><code>/admin/payments</code></a>
+<a class="s" href="A_Suscripciones.html"><span>Suscripciones<b>Nueva</b></span><small>A_Suscripciones.html</small><code>/admin/subscriptions</code></a>
+<a class="s" href="A_Negocios.html"><span>Negocios<b>Nueva</b></span><small>A_Negocios.html</small><code>/admin/businesses</code></a>
+<a class="s" href="A_Categorias.html"><span>Negocios · Categorías<b>Nueva</b></span><small>A_Categorias.html</small><code>/admin/businesses/categories</code></a>
+<a class="s" href="A_Usuarios.html"><span>Seguridad · Usuarios<b>Nueva</b></span><small>A_Usuarios.html</small><code>/admin/security/users</code></a>
+<a class="s" href="A_Roles.html"><span>Seguridad · Roles<b>Nueva</b></span><small>A_Roles.html</small><code>/admin/security/roles</code></a>
+<a class="s" href="A_Perfil.html"><span>Mi perfil<b>Nueva</b></span><small>A_Perfil.html</small><code>/admin/profile</code></a>
+</div></section>
+</div></main>
+</body>
+</html>

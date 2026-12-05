@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Especialidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+var ESP = ['Anestesiología', 'Cardiología', 'Dermatología', 'Fisioterapia', 'Pediatría', 'Psicología', 'Nutrición', 'Ginecología'];
+Kit.crud({
+  title: 'Especialidades', active: 'config', group: 'config', tab: 'especialidades',
+  subtitle: function (r) { return r.filter(function (x) { return x.vista === 'catalogo'; }).length + ' especialidades en el catálogo oficial.'; },
+  search: 'Buscar por nombre…', newLabel: 'Nueva especialidad', noun: 'especialidad', fem: true,
+  deleteTitle: '¿Eliminar especialidad?',
+  deleteBody: function (r) { return 'Se eliminará <b>' + Kit.esc(r.nombre) + '</b> del catálogo. Los perfiles que la usan dejarán de mostrarla.'; },
+  extraTabs: { key: 'vista', list: [['catalogo', 'Catálogo'], ['propuesta', 'Propuestas pendientes', true], ['vinculada', 'Vinculadas', true]] },
+  views: true, emptyIcon: 'steth',
+  emptyTitle: 'Sin registros', emptyText: 'No hay propuestas pendientes de revisión.',
+  columns: [
+    { key: 'nombre', label: 'Especialidad', type: 'icon', icon: 'icono', sub: 'oficial' },
+    { key: 'descripcion', label: 'Descripción', type: 'muted' },
+    { key: 'tipo', label: 'Tipo', type: 'chip' },
+    { key: 'profesionales', label: 'Profesionales' },
+    { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  tile: function (r, ic, esc) {
+    return '<div class="top"><span class="bi">' + ic(r.icono || 'steth', 20) + '</span><span class="chip ' + (r.estado === 'Activa' ? 'ok' : r.estado === 'Propuesta' ? 'warn' : 'info') + '">' + esc(r.estado) + '</span></div>' +
+      '<h3>' + esc(r.nombre) + '</h3><p>' + esc(r.descripcion || 'Sin descripción.') + '</p>' +
+      '<p style="font-size:14px"><b style="color:var(--navy)">' + esc(r.profesionales) + '</b> profesionales con esta especialidad</p>';
+  },
+  defaults: { profesionales: 0, estado: 'Activa', icono: 'steth' },
+  form: [
+    { key: 'nombre', label: 'Nombre', placeholder: 'Ej: Cardiología', required: true, full: true },
+    { key: 'tipo', label: 'Tipo', type: 'select', options: ['Especialidad', 'Subespecialidad'], value: 'Especialidad' },
+    { key: 'icono', label: 'Ícono', type: 'select', options: ['steth', 'heart', 'pulse', 'user', 'award'], value: 'steth' },
+    { key: 'descripcion', label: 'Descripción', type: 'textarea', placeholder: 'Descripción de la especialidad…', full: true }
+  ],
+  actions: [
+    { id: 'aprobar', label: 'Aprobar', icon: 'check', when: function (r) { return r.vista === 'propuesta'; },
+      run: function (r, i, api) {
+        api.modal({ title: 'Aprobar especialidad', size: 'sm',
+          body: '<p>' + api.esc(r.profesionales) + ' profesional propuso <b>' + api.esc(r.nombre) + '</b>.</p>' +
+            '<div class="field"><label for="ap-n">Nombre</label><input id="ap-n" value="' + api.esc(r.nombre) + '"><small>Corregir el nombre antes de aprobar (ej. una tilde faltante)</small></div>',
+          foot: [{ label: 'Cancelar' }, { label: 'Aprobar', cls: 'navy', onClick: function (ov) {
+            api.update(i, { nombre: ov.querySelector('#ap-n').value, vista: 'catalogo', estado: 'Activa', tipo: 'Especialidad' }); api.toast('Especialidad aprobada'); } }] });
+      } },
+    { id: 'vincular', label: 'Vincular a una oficial', icon: 'link', when: function (r) { return r.vista === 'propuesta'; },
+      run: function (r, i, api) {
+        api.modal({ title: 'Vincular especialidad', size: 'sm',
+          body: '<p>¿Es lo mismo que una especialidad del catálogo? <b>' + api.esc(r.nombre) + '</b> se mostrará como la oficial.</p>' +
+            api.field({ key: 'of', label: 'Especialidad oficial equivalente', type: 'select', placeholder: 'Seleccionar especialidad…', options: ESP }),
+          foot: [{ label: 'Cancelar' }, { label: 'Vincular', cls: 'navy', onClick: function (ov) {
+            var of = ov.querySelector('[data-f="of"]').value; if (!of) return false;
+            api.update(i, { vista: 'vinculada', oficial: '→ ' + of, estado: 'Vinculada', tipo: 'Vinculada' }); api.toast('Especialidad vinculada'); } }] });
+      } },
+    { id: 'rechazar', label: 'Rechazar', icon: 'x', cls: 'red', when: function (r) { return r.vista === 'propuesta'; },
+      run: function (r, i, api) {
+        api.confirm({ title: '¿Rechazar especialidad?', body: 'La propuesta <b>' + api.esc(r.nombre) + '</b> se descartará.', ok: 'Sí, rechazar',
+          reason: { label: 'Motivo (opcional)', placeholder: 'Ej: Duplicada, nombre poco claro…' },
+          onOk: function () { api.remove(i); api.toast('Propuesta rechazada'); } });
+      } },
+    { id: 'desvincular', label: 'Desvincular', icon: 'unlink', when: function (r) { return r.vista === 'vinculada'; },
+      run: function (r, i, api) {
+        api.confirm({ title: '¿Desvincular especialidad?', body: '<b>' + api.esc(r.nombre) + '</b> volverá a propuestas pendientes.', ok: 'Sí, desvincular',
+          onOk: function () { api.update(i, { vista: 'propuesta', oficial: '', estado: 'Propuesta', tipo: 'Propuesta' }); api.toast('Especialidad desvinculada'); } });
+      } }
+  ],
+  rows: [
+    { vista: 'catalogo', nombre: 'Anestesiología', descripcion: 'Manejo del dolor y la anestesia en procedimientos.', tipo: 'Especialidad', profesionales: 4, estado: 'Activa', icono: 'pulse' },
+    { vista: 'catalogo', nombre: 'Anestesia Pediátrica', descripcion: 'Anestesia y sedación en niñas y niños.', tipo: 'Subespecialidad', profesionales: 1, estado: 'Activa', icono: 'heart' },
+    { vista: 'catalogo', nombre: 'Cardiología', descripcion: 'Diagnóstico y tratamiento del corazón y los vasos sanguíneos.', tipo: 'Especialidad', profesionales: 6, estado: 'Activa', icono: 'heart' },
+    { vista: 'catalogo', nombre: 'Dermatología', descripcion: 'Salud de la piel, el cabello y las uñas.', tipo: 'Especialidad', profesionales: 3, estado: 'Activa', icono: 'user' },
+    { vista: 'catalogo', nombre: 'Fisioterapia', descripcion: 'Rehabilitación física y del movimiento.', tipo: 'Especialidad', profesionales: 5, estado: 'Activa', icono: 'pulse' },
+    { vista: 'catalogo', nombre: 'Fisioterapia Deportiva', descripcion: 'Lesiones relacionadas con la actividad física.', tipo: 'Subespecialidad', profesionales: 2, estado: 'Activa', icono: 'award' },
+    { vista: 'catalogo', nombre: 'Pediatría', descripcion: 'Atención médica de bebés, niñas, niños y adolescentes.', tipo: 'Especialidad', profesionales: 7, estado: 'Activa', icono: 'heart' },
+    { vista: 'catalogo', nombre: 'Psicología', descripcion: '', tipo: 'Especialidad', profesionales: 4, estado: 'Inactiva', icono: 'user' },
+    { vista: 'propuesta', nombre: 'Consultoría en Lactancia', descripcion: 'Acompañamiento a madres en la lactancia.', tipo: 'Propuesta', profesionales: 1, estado: 'Propuesta', icono: 'heart' },
+    { vista: 'propuesta', nombre: 'Cosmetologia', descripcion: 'Cuidado estético de la piel.', tipo: 'Propuesta', profesionales: 2, estado: 'Propuesta', icono: 'user' },
+    { vista: 'vinculada', nombre: 'Cardio', oficial: '→ Cardiología', descripcion: 'Nombre ingresado por un profesional.', tipo: 'Vinculada', profesionales: 1, estado: 'Vinculada', icono: 'link' }
+  ]
+});
+</script>
+</body>
+</html>

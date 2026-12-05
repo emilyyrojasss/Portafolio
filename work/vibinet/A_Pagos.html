@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Pagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Pagos', active: 'pagos',
+  subtitle: function (r) { return r.filter(function (x) { return x.estado === 'Pendiente'; }).length + ' pagos de suscripción esperan revisión.'; },
+  search: 'Buscar por nombre o correo…', noun: 'pago', canEdit: false, canDelete: false,
+  extraTabs: { key: 'estado', list: [['Pendiente', 'Pendientes', true], ['Aprobado', 'Aprobados'], ['Rechazado', 'Rechazados']] },
+  emptyIcon: 'wallet', emptyTitle: 'Sin pagos', emptyText: 'No hay pagos en este estado.',
+  columns: [
+    { key: 'nombre', label: 'Profesional', type: 'who', sub: 'correo' }, { key: 'plan', label: 'Plan' }, { key: 'monto', label: 'Monto', type: 'strong' },
+    { key: 'metodo', label: 'Método', type: 'chip' }, { key: 'ref', label: 'Referencia', type: 'muted' }, { key: 'fecha', label: 'Fecha' }, { key: 'estado', label: 'Estado', type: 'status' }
+  ],
+  actions: [
+    { id: 'ref', label: 'Editar referencia', icon: 'pencil', when: function (r) { return r.estado === 'Pendiente'; }, run: function (r, i, api) {
+      api.modal({ title: 'Editar referencia de pago', size: 'sm', body: api.field({ key: 'ref', label: 'Referencia', placeholder: 'Número de referencia o comprobante', value: r.ref }),
+        foot: [{ label: 'Cancelar' }, { label: 'Guardar', cls: 'navy', onClick: function (ov) { api.update(i, { ref: api.read(ov).ref }); api.toast('Referencia actualizada'); } }] });
+    } },
+    { id: 'ok', label: 'Aprobar', icon: 'check', when: function (r) { return r.estado === 'Pendiente'; }, run: function (r, i, api) {
+      api.confirm({ title: '¿Aprobar este pago?', body: 'Se activará el plan <b>' + api.esc(r.plan) + '</b> para ' + api.esc(r.nombre) + ' por ' + api.esc(r.monto) + '.', ok: 'Sí, aprobar', danger: false, icon: 'check',
+        onOk: function () { api.update(i, { estado: 'Aprobado' }); api.toast('Pago aprobado'); } });
+    } },
+    { id: 'no', label: 'Rechazar', icon: 'x', cls: 'red', when: function (r) { return r.estado === 'Pendiente'; }, run: function (r, i, api) {
+      api.confirm({ title: '¿Rechazar este pago?', body: 'Se notificará a ' + api.esc(r.nombre) + ' para que vuelva a enviar el comprobante.', ok: 'Sí, rechazar',
+        reason: { label: 'Motivo del rechazo', placeholder: 'Ej: el comprobante no coincide con el monto del plan.' },
+        onOk: function () { api.update(i, { estado: 'Rechazado' }); api.toast('Pago rechazado'); } });
+    } },
+    { id: 'ver', label: 'Ver detalle', icon: 'eye', when: function (r) { return r.estado !== 'Pendiente'; }, run: function (r, i, api) {
+      api.modal({ title: 'Pago ' + r.ref, size: 'sm', body: [['Profesional', r.nombre], ['Plan', r.plan], ['Monto', r.monto], ['Método', r.metodo], ['Fecha', r.fecha], ['Estado', r.estado]].map(function (x) {
+        return '<div class="kv"><span>' + x[0] + '</span><span>' + api.esc(x[1]) + '</span></div>'; }).join(''), foot: [{ label: 'Cerrar', cls: 'navy' }] });
+    } }
+  ],
+  rows: [
+    { nombre: 'Dr. Ricardo Pineda', correo: 'ricardo.pineda@correo.com', plan: 'Profesional CR', monto: '₡ 19,900', metodo: 'SINPE Móvil', ref: '20261004-88123', fecha: '04 oct 2026', estado: 'Pendiente' },
+    { nombre: 'Dra. Lucía Herrera Solís', correo: 'lucia.herrera@vibinet.com', plan: 'Profesional NI', monto: 'C$ 1,300', metodo: 'Transferencia', ref: 'BAC-558120', fecha: '05 oct 2026', estado: 'Pendiente' },
+    { nombre: 'Lic. Andrés Vargas Rojas', correo: 'andres.vargas@vibinet.com', plan: 'Profesional CR', monto: '₡ 19,900', metodo: 'SINPE Móvil', ref: '20260930-11002', fecha: '30 sept 2026', estado: 'Aprobado' },
+    { nombre: 'Dra. Valeria Mora Quesada', correo: 'valeria.mora@vibinet.com', plan: 'Profesional NI', monto: 'C$ 1,300', metodo: 'Transferencia', ref: 'BAC-551877', fecha: '28 sept 2026', estado: 'Aprobado' },
+    { nombre: 'Lic. Gabriela Núñez', correo: 'gabriela.nunez@correo.com', plan: 'Básico NI', monto: 'C$ 650', metodo: 'Depósito', ref: 'BP-009812', fecha: '20 sept 2026', estado: 'Rechazado' }
+  ]
+});
+</script>
+</body>
+</html>

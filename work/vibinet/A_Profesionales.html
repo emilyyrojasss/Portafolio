@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Profesionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+Kit.crud({
+  title: 'Profesionales', active: 'plataforma', group: 'plataforma', tab: 'profesionales',
+  subtitle: function (r) { return r.length + ' profesionales registrados · ' + r.filter(function (x) { return x.estado === 'Activo'; }).length + ' activos.'; },
+  search: 'Buscar por nombre o correo…', noun: 'profesional', canEdit: false, canDelete: false,
+  filter: { key: 'pais', label: 'País', all: 'Todos los países' },
+  columns: [
+    { key: 'nombre', label: 'Nombre', type: 'who', sub: 'correo' }, { key: 'tel', label: 'Teléfono' }, { key: 'esp', label: 'Especialidad' },
+    { key: 'pais', label: 'País' }, { key: 'plan', label: 'Plan', type: 'chip', cls: 'info' }, { key: 'estado', label: 'Estado', type: 'status' }, { key: 'registro', label: 'Registro', type: 'muted' }
+  ],
+  actions: [
+    { id: 'perfil', label: 'Ver perfil público', icon: 'eye', run: function (r) { location.href = 'Directorio_Perfil.html'; } },
+    { id: 'susp', label: 'Suspender profesional', icon: 'ban', cls: 'red', when: function (r) { return r.estado !== 'Suspendido'; }, run: function (r, i, api) {
+      api.confirm({ title: '¿Suspender a este profesional?', body: 'El perfil de <b>' + api.esc(r.nombre) + '</b> dejará de mostrarse en el directorio y no podrá recibir citas.', ok: 'Sí, suspender',
+        reason: { label: 'Motivo (opcional)', placeholder: 'Ej: documentación vencida' },
+        onOk: function () { api.update(i, { estado: 'Suspendido' }); api.toast('Profesional suspendido'); } });
+    } },
+    { id: 'react', label: 'Quitar suspensión', icon: 'check', when: function (r) { return r.estado === 'Suspendido'; }, run: function (r, i, api) {
+      api.confirm({ title: '¿Quitar la suspensión?', body: 'El perfil de <b>' + api.esc(r.nombre) + '</b> volverá a mostrarse en el directorio.', ok: 'Sí, quitar suspensión', danger: false, icon: 'check',
+        onOk: function () { api.update(i, { estado: 'Activo' }); api.toast('Suspensión retirada'); } });
+    } }
+  ],
+  rows: [
+    { nombre: 'Dra. Valeria Mora Quesada', correo: 'valeria.mora@vibinet.com', tel: '+505 8939-3939', esp: 'Anestesia Pediátrica', pais: 'Nicaragua', plan: 'Profesional NI', estado: 'Activo', registro: '02 jul 2026' },
+    { nombre: 'Dra. Lucía Herrera Solís', correo: 'lucia.herrera@vibinet.com', tel: '+505 8820-1100', esp: 'Cardiología', pais: 'Nicaragua', plan: 'Básico NI', estado: 'Activo', registro: '18 jul 2026' },
+    { nombre: 'Lic. Andrés Vargas Rojas', correo: 'andres.vargas@vibinet.com', tel: '+506 8701-4455', esp: 'Fisioterapia Deportiva', pais: 'Costa Rica', plan: 'Profesional CR', estado: 'Activo', registro: '05 ago 2026' },
+    { nombre: 'Dr. Ricardo Pineda', correo: 'ricardo.pineda@correo.com', tel: '+506 8312-9090', esp: 'Dermatología', pais: 'Costa Rica', plan: '', estado: 'Pendiente', registro: '28 sept 2026' },
+    { nombre: 'Lic. Gabriela Núñez', correo: 'gabriela.nunez@correo.com', tel: '+505 8677-1234', esp: 'Psicología', pais: 'Nicaragua', plan: 'Básico NI', estado: 'Suspendido', registro: '10 ago 2026' }
+  ]
+});
+</script>
+</body>
+</html>

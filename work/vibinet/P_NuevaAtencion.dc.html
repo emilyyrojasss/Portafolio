@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Nueva atención</title>
+<!-- Registro de una atención con la ficha que el profesional armó en Configuración › Fichas de atención.
+     Página propia (usa kit.js y fichas.js, no support.js). Al guardar, la atención queda en el historial del paciente. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+<style>
+.na { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.na-main, .na-side { display: flex; flex-direction: column; gap: 20px; }
+.pnl { padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+.sel3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ficha-lnk { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--mut); }
+.ficha-lnk button { background: none; border: 0; padding: 0; cursor: pointer; }
+.ficha-lnk a { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.sep { height: 1px; background: var(--br2); }
+.subir { border: 2px dashed var(--br); border-radius: 18px; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+.subir .fila { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.subir .pi { width: 44px; height: 44px; border-radius: 14px; background: var(--bg2); color: var(--teal); display: flex; align-items: center; justify-content: center; }
+.subir .fila > div { flex: 1; min-width: 160px; }
+.subir b { color: var(--navy); display: block; }
+.subir small { color: var(--mut); font-size: 14px; }
+.archivos { display: flex; gap: 8px; flex-wrap: wrap; }
+.archivos span { height: 36px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--bg2); color: var(--navy); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.archivos button { width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; }
+.archivos button:hover { background: var(--br); }
+.pac { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.pac .top { display: flex; align-items: center; gap: 12px; }
+.pac .top .av { width: 48px; height: 48px; font-size: 16px; }
+.pac .top b { display: block; color: var(--navy); }
+.pac .top small { color: var(--mut); }
+.alerta { display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--amber-bg); color: var(--amber); font-size: 14px; line-height: var(--interlineado-texto); }
+.alerta svg { flex-shrink: 0; margin-top: 1px; }
+.acc-col { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.acc-col .btn { width: 100%; justify-content: center; }
+.hist { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.hist h2 { font-size: 16px; }
+.hist .it { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--br); border-radius: 14px; text-align: left; width: 100%; }
+.hist .it:hover { background: var(--bg2); }
+.hist .it div { flex: 1; min-width: 0; }
+.hist .it b { display: block; color: var(--navy); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist .it small { color: var(--mut); font-size: 12px; }
+@media (max-width: 1080px) { .na { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .sel3 { grid-template-columns: 1fr; } .pnl { padding: 20px; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script src="fichas.js?v=2"></script>
+<script>
+var ic = Kit.ic, esc = Kit.esc;
+var PLS = Fichas.plantillas().filter(function (p) { return p.estado === 'Activa'; });
+var fav = PLS.filter(function (p) { return p.fav; })[0] || PLS[0];
+var st = { pac: 'mi', pl: fav ? fav.id : '', cita: 0, extras: [], files: [], valores: {}, facturar: true };
+var POOL = ['hemograma_28sep.pdf', 'herida_quirurgica.jpg', 'receta_firmada.pdf', 'radiografia_torax.png'];
+var CITAS = ['28/09 · 8:30 a. m.', 'Sin cita'];
+function plantilla() { return PLS.filter(function (p) { return p.id === st.pl; })[0]; }
+function paciente() { return Fichas.PACIENTES.filter(function (p) { return p.k === st.pac; })[0]; }
+function campos() { var p = plantilla(); return p ? p.campos.concat(st.extras) : []; }
+// Lo escrito se conserva al cambiar de paciente o agregar un campo extra
+function recoger() { var f = document.getElementById('ficha-form'); if (f && plantilla()) { var r = Fichas.leerForm(f, campos()); Object.keys(r.valores).forEach(function (k) { st.valores[k] = r.valores[k]; }); } }
+
+function options(list, sel, val, lab) { return list.map(function (x) { return '<option value="' + esc(val(x)) + '"' + (val(x) === sel ? ' selected' : '') + '>' + esc(lab(x)) + '</option>'; }).join(''); }
+
+function render() {
+  var p = plantilla(), pa = paciente();
+  var vacio = '<div class="card"><div class="empty"><span class="em-ic">' + ic('clipboard', 24) + '</span><b>No tienes fichas activas.</b><span>Crea una ficha con los campos de tu especialidad para poder registrar atenciones.</span><a class="btn mint" href="P_ConfFichas.dc.html" style="margin-top:8px">' + ic('plus') + 'Crear una ficha</a></div></div>';
+  var guardadas = Fichas.atenciones().filter(function (a) { return a.pacienteKey === st.pac && a.estado === 'Guardada'; });
+  Kit.page({ portal: 'pro', active: 'atenciones', title: 'Nueva atención', body:
+    '<div class="crumb"><a href="P_Atenciones.dc.html">' + ic('chev', 14).replace('<svg', '<svg style="transform:rotate(180deg)"') + 'Atenciones</a></div>' +
+    '<div class="ph"><div><h1>Nueva atención</h1><p>Registra lo que pasó en la consulta con la ficha que armaste para tu especialidad.</p></div></div>' +
+    (!p ? vacio :
+    '<div class="na"><div class="na-main"><div class="card pnl">' +
+      '<div class="sel3">' +
+        '<div class="field"><label for="s-pac">Paciente</label><select id="s-pac">' + options(Fichas.PACIENTES, st.pac, function (x) { return x.k; }, function (x) { return x.n; }) + '</select></div>' +
+        '<div class="field"><label for="s-cita">Cita vinculada</label><select id="s-cita">' + CITAS.map(function (c, i) { return '<option value="' + i + '"' + (i === st.cita ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label for="s-pl">Ficha</label><select id="s-pl">' + options(PLS, st.pl, function (x) { return x.id; }, function (x) { return x.nombre; }) + '</select></div>' +
+      '</div>' +
+      '<div class="ficha-lnk"><span>' + esc(p.especialidad) + ' · ' + p.campos.filter(function (c) { return c.tipo !== 'titulo'; }).length + ' campos. ¿Falta algo en esta ficha?</span><span style="display:flex;gap:16px;flex-wrap:wrap"><button type="button" data-k="extra" style="font-weight:600;color:var(--teal)">' + '+ Campo solo para esta atención</button><a href="P_ConfFichas.dc.html?editar=' + encodeURIComponent(p.id) + '">' + ic('pencil', 14) + 'Editar la ficha</a></span></div>' +
+      '<div class="sep"></div>' +
+      '<div id="ficha-form">' + Fichas.formHtml(campos(), st.valores) + '</div>' +
+      '<div class="subir"><div class="fila"><span class="pi">' + ic('file', 20) + '</span><div><b>Exámenes y fotos</b><small>PDF, JPG o PNG · máximo 10 MB</small></div><button class="btn outline sm" type="button" data-k="file">' + ic('plus', 14) + 'Subir archivo</button></div>' +
+        (st.files.length ? '<div class="archivos">' + st.files.map(function (f, i) { return '<span>' + ic('file', 14) + esc(f) + '<button type="button" data-k="rmf" data-i="' + i + '" aria-label="Quitar archivo">' + ic('x', 12) + '</button></span>'; }).join('') + '</div>' : '') + '</div>' +
+    '</div></div>' +
+    '<div class="na-side"><div class="card pac"><div class="top"><span class="av">' + Kit.ini(pa.n) + '</span><div><b>' + esc(pa.n) + '</b><small>' + esc(pa.info) + '</small></div></div>' +
+      (pa.alerta ? '<div class="alerta">' + ic('alert', 18) + '<span><b>Alergias.</b> ' + esc(pa.alerta) + '</span></div>' : '') +
+      '<div class="kv"><span>Última atención</span><span>' + esc(pa.ult) + '</span></div>' +
+      '<a class="btn outline sm" href="P_Expediente.dc.html">' + ic('file', 14) + 'Ver expediente</a></div>' +
+    '<div class="card acc-col"><button class="btn mint" type="button" data-k="save">' + ic('check') + 'Guardar atención</button><button class="btn outline" type="button" data-k="draft">Guardar borrador</button>' +
+      '<label class="check"><input type="checkbox" id="s-fact"' + (st.facturar ? ' checked' : '') + '>Marcar para facturar</label>' +
+      '<small style="color:var(--mut)">Al guardar, la atención aparece en el historial del paciente. Los borradores no.</small></div>' +
+    (guardadas.length ? '<div class="card hist"><h2>Atenciones registradas de ' + esc(pa.n.split(' ')[0]) + '</h2>' + guardadas.slice(0, 4).map(function (a, i) {
+      return '<button class="it" type="button" data-k="ver" data-i="' + i + '"><div><b>' + esc(a.plantillaNombre) + '</b><small>' + a.fecha + ' · ' + esc(a.especialidad) + '</small></div>' + ic('eye', 16) + '</button>'; }).join('') + '</div>' : '') +
+    '</div></div>')
+  });
+}
+
+function guardar(estado) {
+  recoger();
+  var p = plantilla(), cs = campos(), f = document.getElementById('ficha-form'), r = Fichas.leerForm(f, cs);
+  if (estado === 'Guardada' && r.faltan.length) {
+    Kit.toast('Falta completar: ' + r.faltan.slice(0, 2).join(', ') + (r.faltan.length > 2 ? '…' : ''));
+    return;
+  }
+  var pa = paciente();
+  var a = Fichas.agregarAtencion({
+    id: Fichas.nuevoId('a'), estado: estado, fecha: '28/09/2026', hora: st.cita === 0 ? '8:30 a. m.' : '', cita: CITAS[st.cita],
+    pacienteKey: pa.k, pacienteNombre: pa.n, profesional: 'Dra. Valeria Mora', especialidad: p.especialidad,
+    plantillaId: p.id, plantillaNombre: p.nombre, campos: Fichas.copiar(cs), valores: r.valores, archivos: st.files.slice(),
+    facturar: document.getElementById('s-fact').checked
+  });
+  if (estado === 'Borrador') { Kit.toast('Borrador guardado'); return; }
+  Kit.modal({ title: 'Atención guardada', size: 'sm',
+    body: '<span class="warn-ic" style="background:var(--bg2);color:var(--teal)">' + ic('check', 22) + '</span><p>La atención de <b>' + esc(pa.n) + '</b> quedó registrada con la ficha «' + esc(p.nombre) + '».</p><p style="color:var(--mut)">' + (pa.k === 'mi' || pa.k === 'sofia' || pa.k === 'roberto' ? 'El paciente ya la puede ver en su historial.' : 'Quedará en el historial del paciente cuando use su cuenta de Vibinet.') + '</p>',
+    foot: [{ label: 'Registrar otra', cls: 'outline', onClick: function () { st.valores = {}; st.extras = []; st.files = []; render(); window.scrollTo(0, 0); } },
+      { label: 'Ver atenciones', cls: 'mint', onClick: function () { location.href = 'P_Atenciones.dc.html'; return false; } }] });
+}
+
+document.addEventListener('change', function (e) {
+  var id = e.target.id;
+  if (id === 's-pac') { recoger(); st.pac = e.target.value; render(); }
+  else if (id === 's-cita') st.cita = +e.target.value;
+  else if (id === 's-pl') { st.pl = e.target.value; st.valores = {}; st.extras = []; render(); }
+  else if (id === 's-fact') st.facturar = e.target.checked;
+});
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-k]');
+  if (!t) return;
+  var k = t.dataset.k, i = +t.dataset.i;
+  if (k === 'save') guardar('Guardada');
+  else if (k === 'draft') guardar('Borrador');
+  else if (k === 'file') { recoger(); var next = POOL.filter(function (x) { return st.files.indexOf(x) < 0; })[0]; if (next) { st.files.push(next); render(); Kit.toast(next + ' subido'); } else Kit.toast('Ya subiste todos los archivos de ejemplo'); }
+  else if (k === 'rmf') { recoger(); st.files.splice(i, 1); render(); }
+  else if (k === 'ver') { var a = Fichas.atenciones().filter(function (x) { return x.pacienteKey === st.pac && x.estado === 'Guardada'; })[i]; Kit.modal({ title: a.plantillaNombre, body: '<div class="kv"><span>Fecha</span><span>' + a.fecha + '</span></div><div class="kv"><span>Especialidad</span><span>' + esc(a.especialidad) + '</span></div>' + Fichas.detalleHtml(a), foot: [{ label: 'Cerrar', cls: 'navy' }] }); }
+  else if (k === 'extra') {
+    recoger();
+    Kit.modal({ title: 'Campo solo para esta atención', size: 'sm',
+      body: '<div class="fg"><div class="field full"><label for="x-n">Nombre del campo</label><input id="x-n" placeholder="Ej: Medicamentos actuales"></div><div class="field full"><label for="x-t">Tipo</label><select id="x-t"><option value="texto">Texto corto</option><option value="parrafo">Texto largo</option><option value="numero">Número</option><option value="fecha">Fecha</option></select></div></div>',
+      foot: [{ label: 'Cancelar' }, { label: 'Agregar', cls: 'mint', onClick: function (ov) {
+        var n = ov.querySelector('#x-n').value.trim();
+        if (!n) { ov.querySelector('#x-n').focus(); return false; }
+        st.extras.push(Fichas.nuevoCampo(ov.querySelector('#x-t').value, n)); render(); return true; } }] });
+  }
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="tema-claro.js?v=10"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Agenda</title>
+<script src="./support.js?v=1791470019"></script>
+<script src="./prototipo.js?v=1791470022"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+h1,h2,h3{font-family:'Neue Montreal','Plus Jakarta Sans',-apple-system,sans-serif}
+body{margin:0;font-family:'Corporative','Plus Jakarta Sans',-apple-system,"Helvetica Neue",Arial,sans-serif;color:#E9F4F6;background:#083048;-webkit-font-smoothing:antialiased}
+a{color:#C5FDFF}a:hover{color:#FFFFFF}
+.navd:hover{color:#C5FDFF!important;background:#105974!important}
+.primary:hover{background:#146F8B!important;border-color:#6DB6C5!important;color:#FFFFFF!important}
+.navp:hover{color:#C5FDFF!important}
+.navyb:hover{background:#0D4963!important;color:#FFFFFF!important}
+.mint:hover{background:#E9F4F6!important;color:#FFFFFF!important}
+.outline:hover{background:#105974!important}
+.ghost:hover{background:#105974!important}
+.gdark:hover{background:rgba(255,255,255,0.12)!important}
+.tile{transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px)}
+.row:hover{background:#105974!important}
+.card-h:hover{border-color:#6DB6C5!important}
+.slot:hover{filter:brightness(.95)}
+.fl:hover{color:#FFFFFF!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#6DB6C5!important;box-shadow:0 0 0 4px rgba(20,111,139,.16)}
+input::placeholder,textarea::placeholder{color:#8BA2AD}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1260px; display: flex; flex-direction: column; background: #083048; overflow: hidden; position: relative">
+<div style="position: relative; z-index: 3; flex-shrink: 0"><header style="position: relative; z-index: 3; height: 80px; box-sizing: border-box; background: #0D4963; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: center"><div style="width: 1360px; display: flex; align-items: center; justify-content: space-between">
+<a href="P_Inicio.dc.html" aria-label="Vibinet, inicio" style="display: flex; align-items: center; text-decoration: none"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 26px; width: auto; display: block"></a>
+<nav aria-label="Principal" style="display: flex; gap: 28px; align-items: center">
+<a class="navp" href="P_Inicio.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>Inicio</a>
+<a class="navp" href="P_Agenda.dc.html" aria-current="page" style="position: relative; height: 40px; font-size: 16px; color: #C5FDFF; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>Agenda<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; border-radius: 3px; background: #ACFEC0"></span></a>
+<a class="navp" href="P_Clientes.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Clientes</a>
+<a class="navp" href="P_Facturacion.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M14 8h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3M12 7v1M12 14v1"></path></svg>Facturación</a>
+<a class="navp" href="P_Atenciones.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg>Atenciones</a>
+<a class="navp" href="P_ConfPerfil.dc.html" style="position: relative; height: 40px; font-size: 16px; color: #FFFFFF; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>Configuración</a>
+</nav>
+<a class="outline" href="P_MiPerfil.dc.html" style="height: 48px; padding: 0 14px 0 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); text-decoration: none; display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<span style="width: 38px; height: 38px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">VM</span>
+<span style="font-size: 14px; font-weight: 600">Dra. Valeria Mora</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+</div></header></div>
+<section style="position: relative; flex-shrink: 0; width: 1360px; margin: 44px auto 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 42px; font-weight: 600; color: #FFFFFF">Agenda</h1>
+<p style="margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: #B8C9D0; max-width: 620px">Consulta y organiza tus citas programadas.</p>
+</div>
+<a class="mint" href="P_CrearCita.dc.html" style="height: 46px; padding: 0 20px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; border: 1px solid #ACFEC0; font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; "><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Crear cita</a>
+</section>
+<main style="flex-shrink: 0; display: flex; justify-content: center; padding: 32px 0 56px"><div style="width: 1360px; display: flex; flex-direction: column; gap: 20px"><div style="display: flex; gap: 20px; align-items: flex-start"><div style="width: 252px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px"><div style="background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 16px; box-sizing: border-box; "><div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">{{ moLabel }}</span><span style="display: flex"><button class="ghost" type="button" onClick="{{ prevM }}" aria-label="Mes anterior" style="width: 34px; height: 34px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button class="ghost" type="button" onClick="{{ nextM }}" aria-label="Mes siguiente" style="width: 34px; height: 34px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center"><span style="font-size: 12px; font-weight: 700; color: #B8C9D0; padding-bottom: 4px">L</span><span style="font-size: 12px; font-weight: 700; color: #B8C9D0; padding-bottom: 4px">M</span><span style="font-size: 12px; font-weight: 700; color: #B8C9D0; padding-bottom: 4px">M</span><span style="font-size: 12px; font-weight: 700; color: #B8C9D0; padding-bottom: 4px">J</span><span style="font-size: 12px; font-weight: 700; color: #B8C9D0; padding-bottom: 4px">V</span><span style="font-size: 12px; font-weight: 700; color: #B8C9D0; padding-bottom: 4px">S</span><span style="font-size: 12px; font-weight: 700; color: #B8C9D0; padding-bottom: 4px">D</span><sc-for list="{{ mdays }}" as="md" hint-placeholder-count="35"><button type="button" onClick="{{ md.pick }}" aria-label="{{ md.aria }}" style="{{ md.style }}">{{ md.n }}</button></sc-for></div></div><div style="background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 16px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span style="font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase; color: #C5FDFF">Tipos de cita</span><button class="outline" type="button" onClick="{{ toggleEdit }}" style="height: 30px; padding: 0 12px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{ editLabel }}</button></div>
+<sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><button class="row" type="button" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}" style="{{ t.rowS }}"><span style="{{ t.dotS }}"></span><span style="flex-grow: 1; text-align: left; font-size: 14px; font-weight: 600; color: #FFFFFF; {{ t.nameS }}">{{ t.name }}</span><span style="font-size: 14px; font-weight: 800; color: #B8C9D0">{{ t.count }}</span></button></sc-for>
+</div><p style="margin: 10px 0 0; font-size: 12px; line-height: var(--interlineado-texto); color: #B8C9D0">Toca un tipo para mostrarlo u ocultarlo en el calendario.</p></sc-if>
+<sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.07)">
+<div style="display: flex; align-items: center; gap: 8px"><span style="{{ t.dotS }}"></span><input type="text" aria-label="Nombre del tipo de cita" value="{{ t.name }}" onInput="{{ t.rename }}" maxlength="24" style="flex-grow: 1; min-width: 0; height: 36px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 14px; color: #FFFFFF; background: #0D4963"><button class="ghost cancelar" type="button" onClick="{{ t.remove }}" aria-label="Eliminar tipo" style="width: 30px; height: 30px; border: none; border-radius: 999px; background: transparent; color: #B8C9D0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div style="display: flex; gap: 6px; padding-left: 22px"><sc-for list="{{ t.swatches }}" as="w" hint-placeholder-count="6"><button type="button" onClick="{{ w.pick }}" aria-label="{{ w.aria }}" style="{{ w.style }}"></button></sc-for></div>
+</div></sc-for>
+<button class="outline" type="button" onClick="{{ addType }}" style="height: 36px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px dashed rgba(255,255,255,0.3); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">+ Añadir tipo de cita</button>
+</div></sc-if>
+</div><div style="background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 20px; box-sizing: border-box; "><div style="font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase; color: #C5FDFF; margin-bottom: 12px">Esta semana</div><div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: #FFFFFF"><span>Citas confirmadas</span><span style="font-weight: 800">{{ lgConf }}</span></div><div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: #FFFFFF"><span>Completadas</span><span style="font-weight: 800">{{ lgDone }}</span></div><div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: #FFFFFF"><span>Horas disponibles</span><span style="font-weight: 800">{{ lgHrs }}</span></div></div></div>
+<div style="flex-grow: 1; min-width: 0; background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; overflow: hidden"><div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.12)"><div style="display: flex; align-items: center; gap: 8px"><button class="ghost" type="button" onClick="{{ prevW }}" aria-label="Anterior" style="width: 34px; height: 34px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button class="ghost" type="button" onClick="{{ nextW }}" aria-label="Siguiente" style="width: 34px; height: 34px; border: none; border-radius: 999px; background: transparent; color: #C5FDFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><span style="font-size: 16px; font-weight: 700; color: #FFFFFF; margin-left: 4px">{{ rangeLabel }}</span><button class="outline" type="button" onClick="{{ goToday }}" style="height: 36px; padding: 0 14px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Hoy</button></div><div style="display: flex; gap: 10px; align-items: center"><select aria-label="Filtrar por estado" onChange="{{ onEst }}" style="height: 48px; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: #FFFFFF; background: #0D4963; width: 100%; cursor: pointer; width: 190px; height: 44px"><option>Todos los estados</option><option>Confirmadas</option><option>Completadas</option></select><div role="tablist" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #105974"><button type="button" onClick="{{ vDay }}" style="{{ vDayS }}">Día</button><button type="button" onClick="{{ vWeek }}" style="{{ vWeekS }}">Semana</button><button type="button" onClick="{{ vList }}" style="{{ vListS }}">Lista</button></div></div></div><sc-if value="{{ isWeek }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 60px repeat(7, minmax(0, 1fr)); padding: 0 12px 16px 0">
+<div><div style="height: 72px"></div><div style="position: relative; height: 720px"><sc-for list="{{ hourLabels }}" as="hl" hint-placeholder-count="11"><div style="{{ hl.style }}">{{ hl.t }}</div></sc-for></div></div>
+<sc-for list="{{ cols }}" as="c" hint-placeholder-count="7"><div style="{{ c.colS }}">
+<div style="height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #B8C9D0">{{ c.name }}</span><span style="{{ c.numS }}">{{ c.num }}</span></div>
+<div style="{{ c.bodyS }}">
+<sc-for list="{{ c.evs }}" as="e" hint-placeholder-count="2"><a class="slot" href="P_Expediente.dc.html" title="{{ e.title }}" style="{{ e.style }}"><span style="display: block; font-size: 14px; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ e.name }}</span><span style="display: block; font-size: 12px; color: #D7E4E8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ e.sub }}</span></a></sc-for>
+<sc-for list="{{ c.blocks }}" as="b" hint-placeholder-count="0"><div style="{{ b.style }}"><span style="display: block; font-size: 14px; font-weight: 700; color: #B8C9D0">{{ b.label }}</span><span style="display: block; font-size: 12px; color: #B8C9D0">{{ b.sub }}</span></div></sc-for>
+<sc-if value="{{ c.hasNow }}" hint-placeholder-val="{{ false }}"><div style="{{ c.nowS }}"><span style="position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; border-radius: 999px; background: #D92D20"></span></div></sc-if>
+<sc-if value="{{ c.off }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #B8C9D0">No disponible</div></sc-if>
+</div></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isListish }}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 24px 24px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="4"><a class="row" href="P_Expediente.dc.html" style="display: flex; align-items: center; gap: 16px; padding: 14px 8px; border-top: 1px solid rgba(255,255,255,0.07); text-decoration: none"><span style="width: 120px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #B8C9D0">{{ it.day }}</span><span style="font-size: 16px; font-weight: 800; color: #FFFFFF">{{ it.time }}</span></span><span style="{{ it.barS }}"></span><span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; background: #146F8B; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ it.ini }}</span><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #FFFFFF">{{ it.name }}</span><span style="font-size: 14px; color: #B8C9D0">{{ it.svc }} · {{ it.typeName }}</span></span><span style="{{ it.chipS }}">{{ it.state }}</span></a></sc-for>
+<sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}"><div style="padding: 48px 0; text-align: center; font-size: 16px; color: #B8C9D0">No hay citas en este periodo.</div></sc-if>
+</div></sc-if></div></div></div></main><footer style="height: 64px; flex-shrink: 0; margin-top: auto; background: #083048; display: flex; justify-content: center">
+<div style="width: 1360px; display: flex; align-items: center; justify-content: space-between">
+<img src="img/logo-vibinet-blanco.svg" alt="Vibinet" style="height: 20px; width: auto; display: block">
+<div style="font-size: 14px; color: #B8C9D0">2026 © Vibinet · Todos los derechos reservados</div>
+</div>
+</footer>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 40; height: 52px; padding: 0 22px 0 10px; border-radius: 999px; background: #083048; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 50px rgba(8,48,72,0.35); white-space: nowrap"><span style="width: 32px; height: 32px; border-radius: 999px; background: #ACFEC0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ toastMsg }}</div></sc-if>
+<sc-if value="{{ hasCf }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 200px">
+<div role="alertdialog" aria-label="{{ cf.title }}" style="width: 440px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 18px; background: rgba(255,138,128,0.14); color: #FF8A80; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ cf.title }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ cf.body }}</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px"><button class="outline" type="button" onClick="{{ cfNo }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #0D4963; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Volver</button><sc-if value="{{ cfBtn }}" hint-placeholder-val="{{ true }}"><button class="primary peligro" type="button" onClick="{{ cfYes }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ cf.ok }}</button></sc-if><sc-if value="{{ cfLink }}" hint-placeholder-val="{{ false }}"><a class="primary" href="{{ cf.href }}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #FF8A80; background: #B42318; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; display: flex; align-items: center; box-sizing: border-box">{{ cf.ok }}</a></sc-if></div>
+</div></div></sc-if>
+<sc-if value="{{ hasInfo }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 30; background: rgba(8,48,72,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 170px">
+<div role="dialog" aria-label="{{ info.title }}" style="width: 500px; background: #0D4963; border-radius: 28px; box-shadow: 0 30px 80px rgba(8,48,72,0.35); overflow: hidden">
+<div style="padding: 24px 28px 0; display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF">{{ info.title }}</h2><button class="ghost" type="button" onClick="{{ infoClose }}" aria-label="Cerrar" style="width: 36px; height: 36px; border: none; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div style="padding: 18px 28px 24px; display: flex; flex-direction: column">
+<sc-for list="{{ info.rows }}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 14px"><span style="color: #B8C9D0">{{ r.k }}</span><span style="font-weight: 700; color: #FFFFFF; text-align: right">{{ r.v }}</span></div></sc-for>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 14px 16px; border-radius: 16px; background: #105974; font-size: 14px; line-height: var(--interlineado-texto); color: #E9F4F6">{{ info.note }}</p></sc-if>
+</div>
+<div style="padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: flex-end"><button class="primary" type="button" onClick="{{ infoClose }}" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #083048; color: #FFFFFF; border: 1px solid rgba(233,244,246,0.45); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; box-sizing: border-box; ">Cerrar</button></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1260}}'>
+class Component extends DCLogic {
+  say(m) { this.setState({ toastMsg: m }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toastMsg: null }), 2600); }
+  componentWillUnmount() { clearTimeout(this._tt); }
+  renderVals() {
+    const st = this.state || {};
+    const v = this.vals ? this.vals() : {};
+    const A = {};
+    const RS = {};
+    const q = (st.q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    const gone = st.gone || {};
+    const rs = {}, cnt = {};
+    Object.keys(RS).forEach((k) => { const hide = !!gone[k] || (!!q && !!RS[k] && !RS[k].includes(q)); rs[k] = hide ? 'display: none;' : ''; const g = k.split('_')[0]; cnt[g] = (cnt[g] || 0) + (hide ? 0 : 1); });
+    const acts = {};
+    Object.keys(A).forEach((n) => { const a = A[n]; acts[n] = () => {
+      if (a.ask) this.setState({ cf: { title: a.ask[0], body: a.ask[1], ok: a.ask[2], say: a.say || '', rm: a.rm || '', href: a.href || '' } });
+      else if (a.info) this.setState({ info: { title: a.info[0], rows: a.info[1].map((r) => ({ k: r[0], v: r[1] })), note: a.info[2] || '' } });
+      else { if (a.then && typeof v[a.then] === 'function') v[a.then](); if (a.rm) this.setState({ gone: { ...(this.state.gone || {}), [a.rm]: true } }); if (a.say) this.say(a.say); }
+    }; });
+    const cf = st.cf || { title: '', body: '', ok: '', href: '' };
+    const info = st.info || { title: '', rows: [], note: '' };
+    return Object.assign({
+      hasToast: !!st.toastMsg, toastMsg: st.toastMsg || '',
+      hasCf: !!st.cf, cfLink: !!cf.href, cfBtn: !cf.href, cf,
+      cfNo: () => this.setState({ cf: null }),
+      cfYes: () => { const c = this.state.cf; const patch = { cf: null }; if (c && c.rm) patch.gone = { ...(this.state.gone || {}), [c.rm]: true }; this.setState(patch); if (c && c.say) this.say(c.say); },
+      hasInfo: !!st.info, info, hasNote: !!info.note, infoClose: () => this.setState({ info: null }),
+      rs, cnt, onQ: (e) => this.setState({ q: e.target.value })
+    }, acts, v);
+  }
+  constructor(p) {
+    super(p);
+    const TIPOS = [{ id: 'c1', name: 'Consulta', color: '#19C3E6' }, { id: 'c2', name: 'Control', color: '#2EE59D' }, { id: 'c3', name: 'Procedimiento', color: '#FF8F4D' }, { id: 'c4', name: 'Teleconsulta', color: '#A38BFF' }];
+    let types = TIPOS;
+    try { const g = JSON.parse(localStorage.getItem('vibinet-agenda-tipos-v3') || 'null'); if (Array.isArray(g) && g.length) types = g; } catch (e) {}
+    this.state = { wk: 0, view: (window.innerWidth <= 760 ? 'list' : 'week'), mo: 0, est: 'Todos los estados', types, hidden: {}, edit: false };
+  }
+  saveTypes(types) { this.setState({ types }); try { localStorage.setItem('vibinet-agenda-tipos-v3', JSON.stringify(types)); } catch (e) {} }
+  vals() {
+    const S = this.state;
+    const MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const MONL = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const DAYL = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const base = new Date(2026, 8, 28);
+    const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const ws = add(base, S.wk * 7), we = add(ws, 6);
+    const HH = 72, H0 = 8, H1 = 18, NOW = 9.5;
+    const fs = (h) => { const hr = Math.floor(h), mi = Math.round((h - hr) * 60); return (hr % 12 === 0 ? 12 : hr % 12) + ':' + String(mi).padStart(2, '0'); };
+    const fmt = (h) => { const hr = Math.floor(h), mi = Math.round((h - hr) * 60); const h12 = hr % 12 === 0 ? 12 : hr % 12; return h12 + ':' + String(mi).padStart(2, '0') + ' ' + (hr < 12 ? 'a. m.' : 'p. m.'); };
+    // [día, hora inicio, duración (h), iniciales, paciente, servicio, estado, tipo]
+    const W0 = [[0, 8.5, 1, 'CM', 'Carlos Méndez Ruiz', 'Consulta', 'Completada', 'c1'], [0, 10, 1.5, 'SR', 'Sofía Ramírez Solís', 'Valoración preoperatoria', 'Confirmada', 'c3'], [0, 11.5, 1, 'JC', 'Jorge Castillo Vega', 'Consulta', 'Confirmada', 'c1'], [1, 11.5, 1, 'ML', 'Mariana López Ruiz', 'Consulta', 'Confirmada', 'c1'], [2, 8.5, 1, 'ML', 'Mariana López Ruiz', 'Control', 'Confirmada', 'c2'], [3, 9, 1, 'CM', 'Carlos Méndez Ruiz', 'Seguimiento', 'Confirmada', 'c2'], [4, 10.5, 0.5, 'RL', 'Roberto López', 'Consulta', 'Confirmada', 'c1']];
+    const W1 = [[0, 8.5, 1, 'CM', 'Carlos Méndez Ruiz', 'Seguimiento', 'Confirmada', 'c2'], [1, 10, 1, 'SR', 'Sofía Ramírez Solís', 'Control postoperatorio', 'Confirmada', 'c2'], [3, 9.5, 0.5, 'JC', 'Jorge Castillo Vega', 'Resultados', 'Confirmada', 'c4']];
+    const BLK = S.wk === 0 ? [[2, 14, 1.5, 'Bloqueado', 'Almuerzo largo']] : [];
+    const types = S.types;
+    const tOf = (id) => types.find((t) => t.id === id) || types[0];
+    const hidden = S.hidden || {};
+    let all = S.wk === 0 ? W0 : S.wk === 1 ? W1 : [];
+    if (S.est === 'Confirmadas') all = all.filter((r) => r[6] === 'Confirmada');
+    if (S.est === 'Completadas') all = all.filter((r) => r[6] === 'Completada');
+    const shown = all.filter((r) => !hidden[tOf(r[7]).id]);
+    const cnt = {}; (S.wk === 0 ? W0 : S.wk === 1 ? W1 : []).forEach((r) => { const id = tOf(r[7]).id; cnt[id] = (cnt[id] || 0) + 1; });
+    const src = S.view === 'day' ? shown.filter((r) => r[0] === 0) : shown;
+    const items = src.map((r) => { const d = add(ws, r[0]); const t = tOf(r[7]); return { day: DAYL[(d.getDay())] + ' ' + d.getDate() + ' ' + MON[d.getMonth()], time: fmt(r[1]), ini: r[3], name: r[4], svc: r[5], typeName: t.name, state: r[6],
+      barS: 'width: 4px; height: 40px; border-radius: 3px; background: ' + t.color + ';',
+      chipS: 'height: 26px; padding: 0 10px; border-radius: 999px; background: ' + (r[6] === 'Completada' ? '#146F8B' : '#ACFEC0') + '; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap;' }; });
+    const hourLabels = []; for (let h = H0; h <= H1; h++) hourLabels.push({ t: (h % 12 === 0 ? 12 : h % 12) + ':00', style: 'position: absolute; right: 0; top: ' + ((h - H0) * HH - 8) + 'px; width: 100%; padding-right: 10px; box-sizing: border-box; text-align: right; font-size: 12px; color: #B8C9D0;' });
+    const grid = 'background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.09) 0 1px, transparent 1px ' + HH + 'px), repeating-linear-gradient(to bottom, transparent 0 ' + (HH / 2) + 'px, rgba(255,255,255,0.04) ' + (HH / 2) + 'px ' + (HH / 2 + 1) + 'px, transparent ' + (HH / 2 + 1) + 'px ' + HH + 'px);';
+    const cols = [];
+    for (let i = 0; i < 7; i++) {
+      const d = add(ws, i), off = i > 4, isT = S.wk === 0 && i === 0;
+      const evs = shown.filter((r) => r[0] === i).map((r) => { const t = tOf(r[7]); const done = r[6] === 'Completada';
+        const short = r[4].split(' ').slice(0, 2).join(' '); const one = r[2] <= 0.5;
+        return { name: one ? fs(r[1]) + ' · ' + short : short, sub: one ? '' : fs(r[1]) + '–' + fs(r[1] + r[2]) + ' · ' + r[5], title: r[4] + ' · ' + r[5] + ' · ' + t.name + ' · ' + r[6],
+          style: 'position: absolute; left: 4px; right: 4px; top: ' + ((r[1] - H0) * HH + 2) + 'px; height: ' + (r[2] * HH - 4) + 'px; border-radius: 10px; background: ' + t.color + (done ? '59' : '99') + '; border-left: 5px solid ' + t.color + '; padding: 6px 8px; box-sizing: border-box; overflow: hidden; text-decoration: none; display: block;' + (done ? ' opacity: .75;' : '') }; });
+      const blocks = BLK.filter((b) => b[0] === i).map((b) => ({ label: b[3], sub: b[4], style: 'position: absolute; left: 4px; right: 4px; top: ' + ((b[1] - H0) * HH + 2) + 'px; height: ' + (b[2] * HH - 4) + 'px; border-radius: 10px; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 8px, #0D4963 8px 16px); padding: 6px 8px; box-sizing: border-box; overflow: hidden;' }));
+      cols.push({ name: DAYL[d.getDay()], num: String(d.getDate()), off, hasNow: isT, nowS: 'position: absolute; left: 0; right: 0; top: ' + ((NOW - H0) * HH) + 'px; height: 2px; background: #D92D20; z-index: 2;',
+        colS: 'border-left: 1px solid rgba(255,255,255,0.12);' + (off ? ' background: #105974;' : isT ? ' background: rgba(197,253,255,0.05);' : ''),
+        numS: 'width: 34px; height: 34px; border-radius: 999px; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; ' + (isT ? 'background: #083048; color: #FFFFFF;' : off ? 'color: #B8C9D0;' : 'color: #FFFFFF;'),
+        bodyS: 'position: relative; height: ' + ((H1 - H0) * HH) + 'px; ' + grid, evs, blocks });
+    }
+    const SW = ['#19C3E6', '#2EE59D', '#FF8F4D', '#A38BFF', '#F25CA8', '#F5C518'];
+    const upd = (id, patch) => this.saveTypes(types.map((t) => t.id === id ? { ...t, ...patch } : t));
+    const typesUI = types.map((t) => { const on = !hidden[t.id]; return { name: t.name, count: String(cnt[t.id] || 0), on,
+      dotS: 'width: 14px; height: 14px; border-radius: 5px; flex-shrink: 0; background: ' + t.color + ';',
+      rowS: 'display: flex; align-items: center; gap: 10px; padding: 8px 8px; border: none; border-radius: 12px; background: transparent; font: inherit; cursor: pointer;' + (on ? '' : ' opacity: .45;'),
+      nameS: on ? '' : 'text-decoration: line-through;',
+      toggle: () => this.setState({ hidden: { ...hidden, [t.id]: on } }),
+      rename: (e) => upd(t.id, { name: e.target.value }),
+      remove: () => { if (types.length > 1) this.saveTypes(types.filter((x) => x.id !== t.id)); },
+      swatches: SW.map((c) => ({ aria: 'Color ' + c, style: 'width: 22px; height: 22px; border-radius: 999px; cursor: pointer; background: ' + c + '; border: 2px solid ' + (c === t.color ? '#FFFFFF' : 'transparent') + ';', pick: () => upd(t.id, { color: c }) })) }; });
+    const tOn = 'height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: #083048; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;';
+    const tOff = 'height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: transparent; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;';
+    const range = S.view === 'day' ? DAYL[1] + ' ' + ws.getDate() + ' ' + MON[ws.getMonth()] + ' ' + ws.getFullYear() : ws.getDate() + ' ' + MON[ws.getMonth()] + ' – ' + we.getDate() + ' ' + MON[we.getMonth()] + ' ' + we.getFullYear();
+    const mFirst = new Date(2026, 8 + S.mo, 1);
+    const lead = (mFirst.getDay() + 6) % 7;
+    const gStart = add(mFirst, -lead);
+    const mdays = [];
+    for (let i = 0; i < 35; i++) {
+      const d = add(gStart, i);
+      const inM = d.getMonth() === mFirst.getMonth();
+      const isToday = d.getTime() === base.getTime();
+      const inWk = d >= ws && d <= we;
+      const wkOf = Math.floor((add(d, -((d.getDay() + 6) % 7)) - base) / 604800000 + 0.01);
+      const st = 'height: 28px; width: 100%; border: none; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; ' + (isToday ? 'background: #083048; color: #FFFFFF; font-weight: 800;' : inWk ? 'background: #105974; color: #FFFFFF; font-weight: 700;' : inM ? 'background: transparent; color: #FFFFFF; font-weight: 500;' : 'background: transparent; color: #8BA2AD; font-weight: 500;');
+      mdays.push({ n: String(d.getDate()), aria: d.getDate() + ' ' + MONL[d.getMonth()], style: st, pick: () => this.setState({ wk: wkOf }) });
+    }
+    return {
+      cols, hourLabels, types: typesUI, isEdit: !!S.edit, notEdit: !S.edit, editLabel: S.edit ? 'Listo' : 'Personalizar',
+      toggleEdit: () => this.setState({ edit: !S.edit }),
+      addType: () => this.saveTypes([...types, { id: 't' + Date.now(), name: 'Nuevo tipo', color: SW[types.length % SW.length] }]),
+      rangeLabel: range,
+      isWeek: S.view === 'week', isListish: S.view !== 'week', items, noItems: items.length === 0,
+      vDayS: S.view === 'day' ? tOn : tOff, vWeekS: S.view === 'week' ? tOn : tOff, vListS: S.view === 'list' ? tOn : tOff,
+      vDay: () => this.setState({ view: 'day' }), vWeek: () => this.setState({ view: 'week' }), vList: () => this.setState({ view: 'list' }),
+      prevW: () => this.setState({ wk: S.wk - 1 }), nextW: () => this.setState({ wk: S.wk + 1 }), goToday: () => this.setState({ wk: 0, mo: 0 }),
+      onEst: (e) => this.setState({ est: e.target.value }),
+      moLabel: MONL[mFirst.getMonth()] + ' ' + mFirst.getFullYear(), mdays,
+      prevM: () => this.setState({ mo: S.mo - 1 }), nextM: () => this.setState({ mo: S.mo + 1 }),
+      lgConf: String((S.wk === 0 ? W0 : S.wk === 1 ? W1 : []).filter((r) => r[6] === 'Confirmada').length), lgDone: String(S.wk === 0 ? 1 : 0), lgHrs: S.wk === 0 ? '22 h' : '30 h'
+    };
+  }
+}
+</script>
+</body>
+</html>

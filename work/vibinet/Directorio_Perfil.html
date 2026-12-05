@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Dra. Valeria Mora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kit.css?v=1791470021">
+<link rel="stylesheet" href="tema.css?v=11">
+<script src="animaciones.js?v=5"></script>
+<style>
+/* Perfil público del profesional (19 oct 2026). Es la misma página que se abre desde el directorio (tarjeta o pin del mapa),
+   desde "Ver mi perfil público" del portal profesional y en la vista previa del perfil (?vista=previa).
+   Izquierda: la tarjeta del profesional (foto, nombre, valoración, datos clave y redes con los colores de cada marca) y sus secciones.
+   Derecha: la tarjeta para agendar, fija al hacer scroll. El sitio público va siempre en oscuro: colores de la paleta directos. */
+.pf { --card: #0D4963; --card2: #105974; --deep: #083048; --blanco: #FFFFFF; --texto: #E9F4F6; --suave: #B8C9D0; --tenue: #7D96A3; --menta: #ACFEC0; --linea: rgba(255,255,255,0.08);
+  display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; margin-top: 20px; color: var(--texto); }
+.pf-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.pf-card { background: var(--card); border-radius: 16px; padding: 28px; }
+.pf-card h2 { margin: 0 0 18px; font-size: 22px; font-weight: 500; color: var(--blanco); display: flex; align-items: baseline; gap: 10px; }
+.pf-card h2 small { font-size: 15px; color: var(--suave); font-weight: 400; }
+
+/* Tarjeta del profesional */
+.pf-id { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: center;
+  background: radial-gradient(60% 80% at 100% 0%, rgba(172,254,192,0.10), transparent 70%), linear-gradient(160deg, #105974, #0D4963 60%); }
+/* Bandera del país donde atiende: arriba a la derecha, a la altura del nombre */
+.pf-info { position: relative; }
+.pf-pais { position: absolute; top: 16px; right: 0; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+.pf-pais svg { display: block; width: 100%; height: 100%; }
+.pf-foto { width: 200px; aspect-ratio: 4 / 5; border-radius: 12px; object-fit: cover; object-position: center 15%; display: block; background: var(--card2); }
+.pf-verif { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--menta); }
+.pf-nombre { margin: 10px 0 0; font-size: clamp(32px, 3.2vw, 46px); font-weight: 500; line-height: var(--interlineado-titular); color: var(--blanco); }
+.pf-sub { margin: 8px 0 0; font-size: 17px; color: var(--suave); }
+.pf-nota { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 15px; color: var(--suave); }
+.pf-nota b { font-size: 20px; font-weight: 500; color: var(--blanco); }
+.pf-nota a { color: var(--suave); text-decoration: underline; text-underline-offset: 3px; }
+.pf-nota a:hover { color: var(--menta); }
+.stars { color: #FFC857; display: inline-flex; gap: 2px; }
+.stars svg { fill: currentColor; }
+.pf-datos { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--linea); }
+.pf-datos span { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--texto); }
+.pf-datos svg { color: var(--menta); }
+/* Redes: solo el logo, con el color de cada marca */
+.pf-redes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.pf-redes a { width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; color: #FFFFFF; transition: transform .3s cubic-bezier(.2,.7,.1,1), filter .3s; }
+.pf-redes a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.pf-redes .ig { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+.pf-redes .fb { background: #1877F2; }
+.pf-redes .in { background: #0A66C2; }
+.pf-redes .wa { background: #25D366; }
+.pf-redes .web { background: #FFFFFF; color: #083048; }
+.pf-redes .comp { background: rgba(255,255,255,0.08); color: var(--texto); }
+
+/* Agendar (derecha, fija) */
+.book { position: sticky; top: 104px; background: var(--deep); border: 1px solid var(--linea); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.book-precio { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--linea); }
+.book-precio small { display: block; font-size: 14px; color: var(--suave); }
+.book-precio b { display: block; font-size: 30px; font-weight: 500; color: var(--blanco); line-height: 1.1; margin-top: 2px; }
+.book-precio span { font-size: 14px; color: var(--suave); display: inline-flex; align-items: center; gap: 6px; }
+.book h2 { margin: 0; font-size: 24px; font-weight: 500; color: var(--blanco); }
+.book .lugar { margin-top: -10px; font-size: 14px; color: var(--suave); display: flex; align-items: center; gap: 6px; }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.days button, .slots button { border: 0; background: rgba(255,255,255,0.06); color: var(--blanco); border-radius: 6px; cursor: pointer; font: inherit; transition: background-color .25s, color .25s; }
+.days button { height: 56px; font-size: 15px; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.days button small { font-size: 12px; font-weight: 400; color: inherit; opacity: .75; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.slots button { height: 40px; font-size: 14px; }
+.days button:hover, .slots button:hover { background: rgba(255,255,255,0.11); }
+.days button[aria-pressed="true"], .slots button[aria-pressed="true"] { background: var(--menta); color: #083048; }
+.book-btn { height: 54px; border-radius: 6px; border: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; text-decoration: none; }
+.book-btn.agendar { background: var(--menta); color: #083048; }
+.book-btn.agendar[disabled] { opacity: .5; cursor: not-allowed; }
+.book-btn.wa { background: #FFFFFF; color: #083048; height: 50px; }
+.book-btn.wa .logo-wa { width: 22px; height: 22px; color: #25D366; }
+.book-nota { margin: -6px 0 0; font-size: 13px; color: var(--tenue); text-align: center; }
+
+/* Dónde atiende */
+.locs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.locs button { height: 40px; padding: 0 16px; border-radius: 6px; border: 0; background: rgba(255,255,255,0.06); color: var(--texto); font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.locs button[aria-pressed="true"] { background: var(--menta); color: #083048; }
+.loc-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.loc-datos div { padding: 16px; border-radius: 12px; background: var(--deep); }
+.loc-datos small { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--suave); }
+.loc-datos b { display: block; margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--blanco); }
+
+/* Servicios */
+.svc { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 20px; align-items: center; padding: 16px 0; border-top: 1px solid var(--linea); }
+.svc:first-of-type { border-top: 0; padding-top: 0; }
+.svc b { display: block; font-size: 16px; font-weight: 500; color: var(--blanco); }
+.svc p { margin: 4px 0 0; font-size: 14px; color: var(--suave); }
+.svc .dur { font-size: 14px; color: var(--suave); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.svc .pr { font-size: 17px; font-weight: 500; color: var(--blanco); white-space: nowrap; min-width: 72px; text-align: right; }
+
+/* Reseñas: resumen con barras y la lista */
+.res-resumen { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 28px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--linea); }
+.res-resumen .grande { font-size: 52px; font-weight: 500; line-height: 1; color: var(--blanco); }
+.res-resumen small { display: block; margin-top: 8px; font-size: 14px; color: var(--suave); }
+.barras { display: flex; flex-direction: column; gap: 6px; }
+.barras div { display: grid; grid-template-columns: 14px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px; color: var(--suave); }
+.barras i { height: 6px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden; display: block; }
+.barras i::after { content: ''; display: block; height: 100%; width: var(--p); background: #FFC857; border-radius: 6px; }
+.rev { padding: 18px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.rev + .rev { margin-top: 18px; border-top: 1px solid var(--linea); }
+.rev .cab { display: flex; align-items: center; gap: 10px; }
+.rev .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); color: var(--blanco); font-size: 13px; font-weight: 500; }
+.rev .cab b { font-size: 15px; font-weight: 500; color: var(--blanco); }
+.rev .cab small { margin-left: auto; font-size: 13px; color: var(--tenue); }
+.rev p { margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: var(--texto); }
+
+/* Sobre mí, formación e idiomas */
+.pf-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pf-texto { margin: 0; font-size: 16px; line-height: var(--interlineado-texto); color: var(--texto); }
+.lst { display: flex; flex-direction: column; gap: 14px; }
+.lst div { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: var(--interlineado-texto); color: var(--texto); }
+.lst div > span:first-child { width: 32px; height: 32px; border-radius: 6px; background: rgba(172,254,192,0.10); color: var(--menta); display: grid; place-items: center; flex-shrink: 0; }
+.idiomas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.idiomas span { height: 32px; padding: 0 12px; border-radius: 6px; background: rgba(255,255,255,0.06); font-size: 14px; color: var(--texto); display: inline-flex; align-items: center; }
+
+/* Ajustes: la foto ocupa todo el alto de la tarjeta; "Elige un horario" se ve como indicación, no como botón apagado */
+.pf-id { grid-template-columns: 240px minmax(0, 1fr); align-items: stretch; padding: 12px 28px 12px 12px; }
+.pf-id > div { padding: 16px 0; }
+.pf-foto { width: 240px; height: 100%; aspect-ratio: auto; min-height: 300px; }
+.book-btn.agendar[disabled] { opacity: 1; background: rgba(172,254,192,0.12); color: var(--menta); }
+.pf-redes a.comp { margin-left: 4px; }
+@media (max-width: 1100px) {
+  .pf { grid-template-columns: 1fr; }
+  .book { position: static; }
+  .pf-dos { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .pf-card { padding: 20px; }
+  .pf-id { grid-template-columns: 1fr; gap: 20px; padding: 12px; }
+  .pf-id > div { padding: 0 8px 12px; }
+  .pf-pais { top: 0; right: 8px; }
+  .pf-foto { width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
+  .loc-datos { grid-template-columns: 1fr; }
+  .svc { grid-template-columns: minmax(0, 1fr) auto; }
+  .svc .dur { grid-column: 1; grid-row: 2; }
+  .svc .pr { grid-row: 1 / span 2; grid-column: 2; }
+  .res-resumen { grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="kit.js?v=1791470022"></script>
+<script>
+var ic = Kit.ic, esc = Kit.esc;
+// Si la profesional editó su perfil (P_ConfPerfil), se muestra lo que guardó. En la vista previa (?vista=previa) se ve lo que está escribiendo.
+var PREVIA = /[?&]vista=previa/.test(location.search);
+var P = (function () { var d = null; try { d = (PREVIA && JSON.parse(localStorage.getItem('vibinet-perfil-pro-previa'))) || JSON.parse(localStorage.getItem('vibinet-perfil-pro')); } catch (e) {} return d || {}; })();
+// País donde atiende: bandera de Nicaragua en un circulito, arriba a la derecha junto al nombre
+var BANDERA = '<span class="pf-pais" title="Atiende en Nicaragua"><svg viewBox="0 0 30 30" role="img" aria-label="Atiende en Nicaragua"><rect width="30" height="10" fill="#0067C6"/><rect y="10" width="30" height="10" fill="#fff"/><rect y="20" width="30" height="10" fill="#0067C6"/><path d="M15 11.6l3.2 5.6h-6.4z" fill="none" stroke="#0067C6" stroke-width=".9"/><path d="M13.2 16.4h3.6" stroke="#3E9A47" stroke-width=".9"/></svg></span>';
+function pv(k, def) { return P[k] != null && P[k] !== '' ? P[k] : def; }
+var NOMBRE = pv('nombre', 'Dra. Valeria Mora Quesada'), CORTO = NOMBRE.split(' ').slice(0, 3).join(' ');
+var ESPECIALIDAD = pv('especialidad', 'Anestesia Pediátrica'), AREAS = pv('areas', ['Anestesiología']);
+var ESTUDIOS = P.estudios ? P.estudios.map(function (e) { return e[0] + (e[1] ? ' · ' + e[1] : ''); }) : ['Especialidad en Anestesiología · UNAN-Managua', 'Subespecialidad en Anestesia Pediátrica · Hospital Infantil de México'];
+var IDIOMAS_P = P.idiomas ? P.idiomas.map(function (i) { return i[0]; }) : ['Español', 'Inglés'];
+var LOCS = [
+  { n: 'Centro Médico Alameda', d: 'Masaya · Frente al parque central', h: 'Lun a vie · 8:00 a. m. – 4:00 p. m.', t: '+505 2522-4410', ic: 'pin' },
+  { n: 'Clínica Bolonia', d: 'Managua · De la Rotonda El Güegüense 2 c. al sur', h: 'Sáb · 8:00 a. m. – 12:00 m.', t: '+505 2266-1010', ic: 'pin' },
+  { n: 'Virtual / Videoconsulta', d: 'Te enviamos el enlace por correo al confirmar', h: 'Mar y jue · 5:00 p. m. – 7:00 p. m.', t: '', ic: 'video' }
+];
+var DAYS = [['Mié', '30 sept'], ['Jue', '1 oct'], ['Vie', '2 oct'], ['Sáb', '3 oct']];
+var SLOTS = [['8:00 a. m.', '8:30 a. m.', '9:00 a. m.', '9:30 a. m.', '10:00 a. m.', '10:30 a. m.'], ['8:30 a. m.', '9:00 a. m.', '11:00 a. m.'], ['8:00 a. m.', '2:00 p. m.', '2:30 p. m.', '3:00 p. m.'], ['8:00 a. m.', '9:00 a. m.']];
+var st = { loc: 0, day: 0, slot: -1 };
+function star(n, t) { var h = ''; for (var i = 0; i < 5; i++) h += i < n ? ic('star', t || 14) : '<span style="opacity:.25">' + ic('star', t || 14) + '</span>'; return '<span class="stars">' + h + '</span>'; }
+// Logos de las redes (dibujo simplificado de cada marca, en blanco sobre su color)
+var LOGO = {
+  ig: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  fb: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg>',
+  in: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.3 8.6H2.2V21h3.1zM3.8 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM21.8 13.9c0-3.4-1.8-5.5-4.7-5.5-1.6 0-2.7.9-3.2 1.7V8.6h-3V21H14v-6.3c0-1.6.6-3 2.3-3 1.7 0 2.3 1.4 2.3 3.1V21h3.2z"/></svg>',
+  wa: '<svg class="logo-wa" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.4-1.3-3.3-2.9-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>'
+};
+var WA = pv('whatsapp', '+505 8939-3939'), WA_URL = 'https://wa.me/' + WA.replace(/\D/g, '');
+var PREC = { min: 'C$800', dur: '30 min' };
+function book() {
+  var L = LOCS[st.loc];
+  return '<aside class="book" id="book">' +
+    '<div class="book-precio"><div><small>Consulta desde</small><b>' + PREC.min + '</b></div><span>' + ic('clock', 14) + PREC.dur + '</span></div>' +
+    '<h2>Agendar cita</h2><div class="lugar">' + ic(L.ic, 14) + esc(L.n) + '</div>' +
+    '<div class="days">' + DAYS.map(function (d, i) { return '<button type="button" data-day="' + i + '" aria-pressed="' + (st.day === i) + '">' + d[0] + '<small>' + d[1] + '</small></button>'; }).join('') + '</div>' +
+    '<div class="slots">' + SLOTS[st.day].map(function (s, i) { return '<button type="button" data-slot="' + i + '" aria-pressed="' + (st.slot === i) + '">' + s + '</button>'; }).join('') + '</div>' +
+    '<button class="book-btn agendar" type="button" data-book' + (st.slot < 0 ? ' disabled' : '') + '>' + ic('calendar', 18) +
+      (st.slot < 0 ? 'Elige un horario' : 'Agendar · ' + DAYS[st.day][0] + ' ' + DAYS[st.day][1] + ', ' + SLOTS[st.day][st.slot]) + '</button>' +
+    '<a class="book-btn wa" href="' + WA_URL + '">' + LOGO.wa + 'Escribir por WhatsApp</a>' +
+    '<p class="book-nota">Agendar es gratis. Pagas la consulta en el lugar.</p></aside>';
+}
+function render() {
+  var L = LOCS[st.loc];
+  var redes = [['web', 'Sitio web', ic('globe', 19), '#'], ['ig', 'Instagram', LOGO.ig, '#'], ['fb', 'Facebook', LOGO.fb, '#'], ['in', 'LinkedIn', LOGO.in, '#'], ['wa', 'WhatsApp', LOGO.wa.replace('class="logo-wa" ', ''), WA_URL]];
+  Kit.page({ portal: 'pub', active: 'directorio', title: CORTO, body:
+    '<nav class="crumb"><a href="Directorio.dc.html">' + ic('arrowL', 14) + ' Directorio</a></nav>' +
+    '<div class="pf"><div class="pf-col">' +
+      // Tarjeta del profesional
+      '<section class="pf-card pf-id"><img class="pf-foto" src="img/pro-valeria-mora.jpg" alt="Foto de ' + esc(NOMBRE) + '"><div class="pf-info">' + BANDERA +
+        '<span class="pf-verif">' + ic('shield', 16) + 'Perfil verificado · Cód. ' + esc(pv('cedula', 'MINSA-10452')) + '</span>' +
+        '<h1 class="pf-nombre">' + esc(NOMBRE) + '</h1>' +
+        '<p class="pf-sub">' + esc(pv('titular', 'Anestesióloga pediátrica')) + ' · Masaya y Managua</p>' +
+        '<div class="pf-nota"><b>4.9</b>' + star(5, 16) + '<a href="#resenas">38 reseñas</a></div>' +
+        '<div class="pf-datos"><span>' + ic('award', 16) + pv('anios', '12') + ' años de experiencia</span><span>' + ic('video', 16) + 'Presencial y virtual</span><span>' + ic('lang', 16) + esc(IDIOMAS_P.join(' e ').toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); })) + '</span></div>' +
+        '<div class="pf-redes">' + redes.map(function (r) { return '<a class="' + r[0] + '" href="' + r[3] + '" aria-label="' + r[1] + '" title="' + r[1] + '">' + r[2] + '</a>'; }).join('') +
+          '<a class="comp" href="#" data-share aria-label="Compartir perfil" title="Compartir perfil">' + ic('share', 18) + '</a></div>' +
+      '</div></section>' +
+      // Dónde atiende
+      '<section class="pf-card"><h2>Dónde atiende</h2>' +
+        '<div class="locs">' + LOCS.map(function (l, i) { return '<button type="button" data-loc="' + i + '" aria-pressed="' + (st.loc === i) + '">' + ic(l.ic, 14) + esc(l.n) + '</button>'; }).join('') + '</div>' +
+        '<div class="loc-datos">' + [['Dirección', L.d, 'pin'], ['Horario', L.h, 'clock'], ['Teléfono', L.t || 'Por videollamada', L.t ? 'phone' : 'video']].map(function (x) {
+          return '<div><small>' + ic(x[2], 13) + x[0] + '</small><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div></section>' +
+      // Servicios
+      '<section class="pf-card"><h2>Servicios</h2>' +
+        [['Consulta', 'Consulta general de anestesiología pediátrica.', '30 min', 'C$800'], ['Valoración preoperatoria', 'Evaluación previa a procedimientos con sedación.', '45 min', 'C$1,500'], ['Control postoperatorio', 'Seguimiento después del procedimiento.', '30 min', 'C$600']].map(function (s) {
+          return '<div class="svc"><div><b>' + s[0] + '</b><p>' + s[1] + '</p></div><span class="dur">' + ic('clock', 13) + s[2] + '</span><span class="pr">' + s[3] + '</span></div>';
+        }).join('') + '</section>' +
+      // Sobre mí + formación
+      '<div class="pf-dos">' +
+        '<section class="pf-card"><h2>Sobre mí</h2><p class="pf-texto">' + esc(pv('sobre', 'Acompaño a niñas, niños y a sus familias antes, durante y después de cada procedimiento. Mi prioridad es que lleguen tranquilos y que salgan seguros.')) + '</p>' +
+          '<div class="idiomas">' + IDIOMAS_P.map(function (i) { return '<span>' + esc(i) + '</span>'; }).join('') + '</div></section>' +
+        '<section class="pf-card"><h2>Formación</h2><div class="lst">' + ESTUDIOS.map(function (t) { return '<div><span>' + ic('award', 15) + '</span><span>' + esc(t) + '</span></div>'; }).join('') + '</div></section>' +
+      '</div>' +
+      // Reseñas
+      '<section class="pf-card" id="resenas"><h2>Reseñas</h2>' +
+        '<div class="res-resumen"><div><div class="grande">4.9</div>' + star(5, 16) + '<small>38 reseñas</small></div><div class="barras">' +
+          [[5, 34], [4, 3], [3, 1], [2, 0], [1, 0]].map(function (b) { return '<div><span>' + b[0] + '</span><i style="--p:' + Math.round(b[1] / 38 * 100) + '%"></i><span>' + b[1] + '</span></div>'; }).join('') + '</div></div>' +
+        [['Mariana L.', 5, 'Hace 2 semanas', 'Muy paciente con mi hija y nos explicó todo antes del procedimiento. Nos sentimos en buenas manos.'],
+         ['Carlos M.', 5, 'Hace 1 mes', 'Puntual y muy clara en sus indicaciones. Agendar por Vibinet fue rapidísimo.'],
+         ['Sofía R.', 4, 'Hace 2 meses', 'Excelente atención. La sala de espera estaba llena, pero valió la pena.']].map(function (r) {
+          return '<div class="rev"><div class="cab"><span class="av">' + Kit.ini(r[0]) + '</span><b>' + r[0] + '</b>' + star(r[1], 13) + '<small>' + r[2] + '</small></div><p>' + r[3] + '</p></div>';
+        }).join('') + '</section>' +
+    '</div>' + book() + '</div>'
+  });
+}
+render();
+document.addEventListener('click', function (e) {
+  var t;
+  // En la vista previa se puede mirar y cambiar de lugar o de día, pero no se sale del perfil ni se agenda
+  if (PREVIA && (e.target.closest('a[href]') || e.target.closest('[data-book]') || e.target.closest('[data-share]'))) { e.preventDefault(); return; }
+  if ((t = e.target.closest('[data-loc]'))) { st.loc = +t.dataset.loc; render(); return; }
+  if ((t = e.target.closest('[data-day]'))) { st.day = +t.dataset.day; st.slot = -1; render(); return; }
+  if ((t = e.target.closest('[data-slot]'))) { st.slot = +t.dataset.slot; render(); return; }
+  if (e.target.closest('[data-share]')) {
+    e.preventDefault();
+    try { navigator.clipboard.writeText(location.href); Kit.toast('Enlace del perfil copiado.'); } catch (x) { Kit.toast('Enlace del perfil copiado.'); }
+    return;
+  }
+  if (e.target.closest('[data-book]') && st.slot >= 0) {
+    Kit.modal({ title: 'Confirmar cita', size: 'sm', body:
+      [['Profesional', NOMBRE], ['Servicio', 'Consulta · 30 min'], ['Lugar', LOCS[st.loc].n], ['Fecha', DAYS[st.day][0] + ' ' + DAYS[st.day][1] + ' · ' + SLOTS[st.day][st.slot]], ['Precio', 'C$800']].map(function (x) {
+        return '<div class="kv"><span>' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') +
+      '<p style="font-size:14px;color:var(--mut)">Inicia sesión o crea tu cuenta gratis para confirmar.</p>',
+      foot: [{ label: 'Cancelar' }, { label: 'Confirmar con mi cuenta', cls: 'navy', onClick: function () { location.href = 'U_Login.dc.html'; } }] });
+  }
+});
+</script>
+</body>
+</html>

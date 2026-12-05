@@ -1,0 +1,447 @@
+/* Modo responsive del prototipo.
+   prototipo.js agrega al <html>:
+   - r-fl  (< 1440px): el lienzo se vuelve fluido (anchos y altos se ajustan a la ventana).
+   - r-nav (<= 1180px): el menú del encabezado pasa a hamburguesa.
+   - r-on  (<= 900px): celular/tablet, todo en una columna.
+   y marca los elementos con clases r-*.
+   Todo usa !important porque el diseño viene con estilos en línea. */
+
+.r-burger { display: none; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* ---------- Fluido (< 1440px) ---------- */
+.r-fl, .r-fl body { overflow-x: clip; }
+.r-fl .sc-host > div { width: 100% !important; height: auto !important; min-height: 100vh; overflow: visible !important; }
+.r-fl [style*="width: 1200px"] {
+  width: 100% !important; max-width: 1248px !important; padding-left: 24px !important; padding-right: 24px !important; box-sizing: border-box !important;
+}
+.r-fl [style*="width: 1200px"] > * { min-width: 0; }
+.r-fl .r-w { max-width: 100% !important; min-width: 0 !important; flex-shrink: 1 !important; box-sizing: border-box !important; }
+.r-fl .r-wimg, .r-fl .r-imgabs { max-width: 100% !important; }
+.r-fl .r-wimg { height: auto !important; }
+.r-fl .r-h { height: auto !important; }
+.r-fl section.r-h, .r-fl footer.r-h { padding-top: 72px !important; padding-bottom: 72px !important; }
+.r-fl .r-absbig { max-width: 46% !important; }
+.r-on .r-absbig { max-width: 100% !important; }
+
+.r-on, .r-on body { overflow-x: clip; }
+
+/* Lienzo: ancho de la ventana y alto según el contenido */
+.r-on .sc-host > div {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+/* Contenedores centrados de 1200px: fluidos con margen lateral */
+.r-on [style*="width: 1200px"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Hijos de los contenedores centrados: nunca más anchos que la pantalla */
+.r-on [style*="width: 1200px"] > * { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+
+/* Anchos fijos grandes: fluidos */
+.r-on .r-w {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex-shrink: 1 !important;
+  box-sizing: border-box !important;
+}
+.r-on .r-imgabs { max-width: 100% !important; max-height: 100% !important; }
+.r-on .r-wimg { width: 100% !important; max-width: 100% !important; height: auto !important; }
+
+/* Altos fijos: según el contenido */
+.r-on .r-h { height: auto !important; min-height: 0 !important; }
+.r-on section.r-h,
+.r-on footer.r-h { padding-top: 48px !important; padding-bottom: 48px !important; }
+
+/* Cajas de alto fijo con todo absoluto (fotos compuestas): alto acotado */
+.r-on .r-hbox { height: 380px !important; max-height: 380px; }
+.r-on .r-absbig { position: relative !important; inset: auto !important; width: 100% !important; height: 300px !important; margin-bottom: 24px; }
+.r-on .r-hbox > [style*="position: absolute"][style*="left: 50px"] { left: 0 !important; right: 0 !important; }
+
+/* Contenedores absolutos convertidos en flujo normal */
+.r-fl .r-flow { display: flex !important; flex-direction: column !important; gap: 16px !important; }
+.r-fl .r-flow > * {
+  position: relative !important; inset: auto !important; transform: none !important;
+  width: 100% !important; max-width: 100% !important; height: auto !important; margin: 0 !important;
+}
+.r-fl .r-flow > img { height: 260px !important; max-height: none !important; }
+
+/* Filas que no caben: en columna o envolviendo */
+.r-on .r-col {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+}
+.r-fl .r-wrap { flex-wrap: wrap !important; row-gap: 12px !important; }
+
+/* Rejillas */
+.r-on .r-g1 { grid-template-columns: minmax(0, 1fr) !important; }
+.r-on .r-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.r-on .r-g1 > *, .r-on .r-g2 > * { grid-column: auto !important; min-width: 0; }
+.r-on .r-g1 > [style*="span 2"] { grid-row: auto !important; }
+.r-on .r-g1 > img { height: 200px !important; min-height: 0 !important; }
+
+.r-on .r-gscroll { min-width: 760px; }
+.r-on .r-gscroll-p { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+.r-on .r-gbtn { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.r-on .r-grows { grid-template-rows: none !important; grid-auto-rows: minmax(var(--r-row, 180px), auto) !important; }
+.r-on .r-gsmall { grid-template-columns: 64px minmax(0, 1fr) !important; gap: 16px !important; }
+.r-on .r-gsmall > img { grid-column: 2 !important; width: 100% !important; height: 160px !important; }
+@media (max-width: 560px) {
+  .r-on .r-g2 { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Títulos grandes */
+.r-on .r-f1 { font-size: 36px !important; line-height: var(--interlineado-titular) !important; }
+.r-on .r-f2 { font-size: 28px !important; line-height: var(--interlineado-titular) !important; }
+.r-on .r-f3 { font-size: 22px !important; line-height: var(--interlineado-titular) !important; }
+.r-on .r-f1 [style*="nowrap"], .r-on .r-f2 [style*="nowrap"] { white-space: normal !important; }
+
+/* Decoración absoluta grande: fuera */
+.r-on .r-deco { display: none !important; }
+
+/* Modales y avisos: fijos a la ventana */
+.r-fl .r-modal { position: fixed !important; padding: 16px !important; box-sizing: border-box; overflow-y: auto; }
+.r-fl [role="status"][style*="position: absolute"] { position: fixed !important; max-width: calc(100vw - 32px); }
+
+/* ---------- Encabezado ---------- */
+.r-nav header { height: auto !important; min-height: 64px; }
+.r-nav header > div { flex-wrap: wrap !important; row-gap: 0 !important; padding-top: 12px !important; padding-bottom: 12px !important; }
+.r-nav header nav { display: none !important; }
+.r-nav header > div > div { margin-left: auto; gap: 10px !important; }
+.r-nav header > div > div > a.navp { display: none !important; }
+
+.r-nav .r-burger {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; margin-left: 8px; padding: 0 11px;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; background: #0D4963; cursor: pointer;
+}
+.r-nav .r-burger span { display: block; height: 2px; border-radius: 2px; background: #FFFFFF; transition: transform .2s, opacity .2s; }
+.r-nav.r-menu .r-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.r-nav.r-menu .r-burger span:nth-child(2) { opacity: 0; }
+.r-nav.r-menu .r-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.r-nav.r-menu header nav {
+  display: flex !important; order: 10; width: 100%;
+  flex-direction: column !important; align-items: stretch !important; gap: 0 !important;
+  margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);
+}
+.r-nav.r-menu header nav > * { padding: 14px 4px !important; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.r-nav.r-menu header nav > * > span[aria-hidden="true"] { display: none !important; }
+.r-nav.r-menu header > div > div > a.navp { display: flex !important; }
+.r-nav.r-menu header > div > .r-burger { margin-left: auto; }
+.r-nav.r-menu header > div > div:not(nav) {
+  order: 11; width: 100%; margin: 14px 0 4px !important; justify-content: space-between;
+}
+
+/* Pestañas en píldora: deslizables */
+.r-fl nav[style*="inline-flex"][style*="border-radius: 999px"],
+.r-fl [role="tablist"][style*="inline-flex"] {
+  max-width: 100% !important; overflow-x: auto !important; scrollbar-width: none; flex-wrap: nowrap !important;
+}
+.r-fl nav[style*="inline-flex"][style*="border-radius: 999px"] > *,
+.r-fl [role="tablist"][style*="inline-flex"] > * { flex-shrink: 0 !important; white-space: nowrap; }
+
+/* Píldora de usuario en los portales: solo el avatar */
+.r-nav header a.outline[style*="border-radius: 999px"] > span:not(:first-child),
+.r-nav header a.outline[style*="border-radius: 999px"] > svg { display: none !important; }
+.r-nav header a.outline[style*="border-radius: 999px"] { padding: 0 4px !important; margin-left: auto; }
+
+/* Tablas como tarjetas */
+.r-on .r-table, .r-on .r-table tbody, .r-on .r-table tr, .r-on .r-table td { display: block !important; width: 100% !important; box-sizing: border-box; }
+.r-on .r-table thead { display: none !important; }
+.r-on .r-table tbody tr {
+  background: #0D4963; border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 6px 16px !important; margin: 0 0 12px;
+}
+.r-on .r-table td {
+  display: flex !important; justify-content: space-between; align-items: center; gap: 16px; text-align: right;
+  padding: 10px 0 !important; border-bottom: 1px solid rgba(255,255,255,0.07) !important; min-height: 0 !important; height: auto !important;
+}
+.r-on .r-table td:last-child { border-bottom: none !important; }
+.r-on .r-table td::before {
+  content: attr(data-l); font-size: 12px; font-weight: 700; --tracking: var(--tracking-mayus); text-transform: uppercase;
+  color: #B8C9D0; text-align: left; flex-shrink: 0;
+}
+.r-on .r-table td[data-l=""]::before { display: none; }
+.r-on .r-table td[data-l=""] { justify-content: flex-end; }
+.r-on .r-table td > * { min-width: 0; }
+.r-on [style*="border-radius: 24px"][style*="overflow: hidden"]:has(> .r-table),
+.r-on [style*="border-radius"]:has(> .r-table) { background: transparent !important; border: none !important; overflow: visible !important; }
+
+/* Panel de ingreso: sin la foto en celular */
+.r-on img[src*="img/login-"], .r-on img[src*="img/registro-"] { display: none !important; }
+
+/* Barra superior de contacto (solo sitio público): fuera */
+
+/* ---------- Ajustes por pantalla ---------- */
+
+/* Inicio: héroe */
+.r-on [data-sc-name="Main"] section:first-of-type [style*="padding-top: 92px"] { padding-top: 32px !important; }
+.r-on [data-sc-name="Main"] [style*="height: 88px"] {
+  height: auto !important; flex-direction: column !important; align-items: stretch !important;
+  padding: 8px 12px 12px !important; border-radius: 0 22px 22px 22px !important; gap: 4px;
+}
+.r-on [data-sc-name="Main"] [style*="height: 88px"] > div { padding: 10px 4px !important; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.r-on [data-sc-name="Main"] [style*="height: 88px"] > span[aria-hidden="true"] { display: none !important; }
+.r-on [data-sc-name="Main"] [style*="height: 88px"] > a { justify-content: center; margin-top: 8px; }
+.r-on [data-sc-name="Main"] section:first-of-type > div[style*="bottom: 34px"] {
+  position: static !important; background: #083048; padding: 18px 0 !important;
+}
+.r-on [data-sc-name="Main"] section:first-of-type > div[style*="bottom: 34px"] > div { flex-direction: column !important; gap: 12px !important; }
+.r-on [data-sc-name="Main"] section:first-of-type { flex-direction: column !important; padding-bottom: 0 !important; }
+
+/* Directorio: categorías en fila, lista y mapa debajo */
+.r-on [data-sc-name="Directorio"] main > nav {
+  width: 100% !important; flex-direction: row !important; overflow-x: auto;
+  padding: 8px 12px !important; justify-content: flex-start !important; box-sizing: border-box;
+}
+.r-on [data-sc-name="Directorio"] main > nav > button { flex-shrink: 0 !important; }
+.r-on [data-sc-name="Directorio"] aside { border-right: none !important; }
+.r-on [data-sc-name="Directorio"] aside > div:first-child { padding: 20px 16px 14px !important; }
+.r-on [data-sc-name="Directorio"] aside > div:last-child { padding: 16px !important; overflow: visible !important; }
+.r-on [data-sc-name="Directorio"] aside [style*="height: 56px"] { flex-wrap: nowrap !important; }
+.r-on [data-sc-name="Directorio"] aside [style*="height: 56px"] input { width: auto !important; min-width: 0 !important; flex: 1 1 0 !important; }
+.r-on [data-sc-name="Directorio"] main > div:last-child { height: 420px !important; flex: none !important; }
+.r-on [data-sc-name="Directorio"] main svg.r-deco { display: block !important; }
+.r-on [data-sc-name="Directorio"] main .r-absbig {
+  position: absolute !important; top: auto !important; left: 12px !important; right: 12px !important; bottom: 12px !important;
+  width: auto !important; height: auto !important; margin: 0 !important;
+}
+
+.r-on [data-sc-name="Directorio"] article [role="button"] { flex-wrap: nowrap !important; }
+.r-on [data-sc-name="Directorio"] article [role="button"] > div > div:first-child { flex-wrap: wrap !important; }
+.r-on [data-sc-name="Directorio"] article [role="button"] > div > div:first-child > span { white-space: normal !important; }
+
+/* Facturar cita: conceptos en dos líneas (nombre + total / cantidad + precio) */
+.r-on [data-sc-name="P_FacturarCita"] [style*="1fr 130px 120px 120px 44px"][style*="uppercase"] { display: none !important; }
+.r-on [data-sc-name="P_FacturarCita"] .r-g2[style*="1fr 130px 120px 120px 44px"] {
+  grid-template-columns: minmax(0, 1fr) auto 36px !important; row-gap: 8px !important;
+}
+.r-on [data-sc-name="P_FacturarCita"] .r-g2[style*="1fr 130px"] > :nth-child(1) { grid-column: 1 !important; grid-row: 1; font-weight: 700; color: #FFFFFF; }
+.r-on [data-sc-name="P_FacturarCita"] .r-g2[style*="1fr 130px"] > :nth-child(2) { grid-column: 1 !important; grid-row: 2; justify-content: flex-start !important; }
+.r-on [data-sc-name="P_FacturarCita"] .r-g2[style*="1fr 130px"] > :nth-child(3) { grid-column: 2 !important; grid-row: 2; color: #B8C9D0; font-size: 14px; text-align: right; }
+.r-on [data-sc-name="P_FacturarCita"] .r-g2[style*="1fr 130px"] > :nth-child(4) { grid-column: 2 !important; grid-row: 1; text-align: right; }
+.r-on [data-sc-name="P_FacturarCita"] .r-g2[style*="1fr 130px"] > :nth-child(5) { grid-column: 3 !important; grid-row: 1 / span 2; }
+
+/* Botones en rejilla (método de pago, modalidad) */
+.r-on .r-gbtn > button { padding-left: 6px !important; padding-right: 6px !important; font-size: 14px !important; min-width: 0; }
+
+/* Pestañas con role="tablist": deslizables */
+.r-fl [role="tablist"] { max-width: 100% !important; overflow-x: auto !important; scrollbar-width: none; flex-wrap: nowrap !important; }
+.r-fl [role="tablist"] > * { flex-shrink: 0 !important; }
+
+/* Panel oscuro de ingreso/registro: compacto en celular */
+.r-on section[style*="width: 640px"][style*="background: #083048"],
+.r-on section[style*="width: 640px"][style*="background: rgb(8, 48, 72)"],
+.r-on section[style*="width: 640px"][style*="background: #F4FAFB"],
+.r-on section[style*="width: 640px"][style*="background: #E9F4F6"] { padding: 28px !important; gap: 18px !important; }
+
+/* Inicio, anchos intermedios (<= 1180px): héroe en columna para que el buscador tenga todo el ancho */
+.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] { flex-direction: column !important; align-items: stretch !important; }
+.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div { width: 100% !important; }
+.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div:last-child { height: 460px !important; }
+.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div:last-child > div[style*="left: 50px"] { left: 50% !important; transform: translateX(-50%) scale(.75); transform-origin: bottom center; }
+.r-nav [data-sc-name="Main"] section:first-of-type [style*="right: -40px"] { right: 24px !important; }
+.r-nav [data-sc-name="Main"] section:first-of-type [style*="width: 740px"] { width: 100% !important; }
+
+/* Directorio: el mapa se alinea por la derecha (donde están Managua y Masaya) a cualquier ancho */
+.r-fl [data-sc-name="Directorio"] main svg[width="1440"] { left: auto !important; right: -36px !important; }
+
+/* ---------- Diagramación en celular ---------- */
+
+/* Rejillas con filas fijas: alto según contenido, sin huecos */
+.r-on .r-grows { grid-auto-rows: auto !important; }
+.r-on .r-grows > * { min-height: 150px; }
+.r-on .r-grows > [style*="span 2"] { min-height: 340px; }
+
+/* Tarjetas escalonadas (margin-top distinto en cada una): alineadas */
+.r-on .r-g1 > [style*="margin-top"], .r-on .r-g2 > [style*="margin-top"] { margin-top: 0 !important; }
+
+/* Acordeones: la pregunta respira y no se corta */
+.r-on button[style*="min-height: 72px"] { padding: 14px 14px 14px 18px !important; text-align: left; line-height: 1.3 !important; }
+
+/* Inicio: héroe compacto con la foto sobre su círculo */
+.r-on [data-sc-name="Main"] section:first-of-type { padding-top: 0 !important; }
+.r-on.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div:last-child {
+  height: 340px !important; max-height: none !important; margin-top: 8px;
+}
+.r-on.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div:last-child > div[style*="left: 50px"] {
+  left: 50% !important; right: auto !important; transform: translateX(-50%) scale(.55) !important; transform-origin: bottom center;
+}
+.r-on [data-sc-name="Main"] section:first-of-type [style*="width: 460px"][style*="height: 620px"] { width: 460px !important; height: 620px !important; }
+.r-on [data-sc-name="Main"] section:first-of-type [style*="width: 460px"][style*="height: 620px"] > .r-deco { display: block !important; }
+.r-on.r-nav [data-sc-name="Main"] section:first-of-type [style*="right: -40px"] {
+  display: flex !important; right: 0 !important; top: 36px !important; transform: scale(.82); transform-origin: top right;
+}
+.r-on [data-sc-name="Main"] .r-absbig > div[style*="left: 120px"] { left: 16px !important; top: 16px !important; right: auto !important; }
+
+/* Fotos compuestas (héroes de Sobre nosotros, Contacto…): foto sobre su arco/círculo y sin hueco arriba */
+.r-on .r-hbox { height: 320px !important; max-height: 320px; overflow: hidden; }
+.r-on .r-hbox > .r-deco, .r-on .r-hbox > div > .r-deco { display: block !important; max-width: 92% !important; max-height: 92% !important; }
+.r-on .r-hbox img.r-imgabs { max-height: 100% !important; width: auto !important; }
+
+/* Bloques de color a lo ancho (CTA "¿Quieres saber más?"…): con margen y aire interno */
+.r-on [style*="width: 1200px"][style*="border-radius"] {
+  width: auto !important; margin-left: 16px !important; margin-right: 16px !important; padding: 32px 22px !important;
+}
+
+/* Sobre nosotros: pasos de verificación (número · título · check / descripción) */
+.r-on [data-sc-name="Sobre"] div[style*="padding: 26px 0"][style*="border-top"] {
+  display: grid !important; grid-template-columns: 44px minmax(0, 1fr) 36px; column-gap: 12px !important; row-gap: 6px !important;
+  align-items: center !important; padding: 20px 0 !important;
+}
+.r-on [data-sc-name="Sobre"] div[style*="padding: 26px 0"] > :nth-child(1) { grid-column: 1; grid-row: 1; width: auto !important; font-size: 24px !important; }
+.r-on [data-sc-name="Sobre"] div[style*="padding: 26px 0"] > :nth-child(2) { grid-column: 2; grid-row: 1; width: auto !important; }
+.r-on [data-sc-name="Sobre"] div[style*="padding: 26px 0"] > :nth-child(3) { grid-column: 2 / 4; grid-row: 2; }
+.r-on [data-sc-name="Sobre"] div[style*="padding: 26px 0"] > :nth-child(4) { grid-column: 3; grid-row: 1; width: 36px !important; height: 36px !important; }
+
+/* Ícono/foto + texto: el texto se encoge al lado del ícono */
+.r-on .r-shrink { flex-wrap: wrap !important; row-gap: 12px !important; }
+.r-on .r-shrink > :nth-child(2) { min-width: 0 !important; flex: 1 1 calc(100% - 96px) !important; }
+.r-on .r-shrink > :nth-child(n+3) { flex: 0 1 auto !important; }
+.r-on .r-shrink > :first-child { flex-shrink: 0 !important; }
+.r-on .r-shrink [style*="nowrap"] { white-space: normal !important; }
+
+/* Campos de búsqueda en filas que envuelven: a todo el ancho */
+.r-on .r-wrap > div:has(> input), .r-on .r-wrap > label:has(input), .r-on .r-wrap > div:has(> span + input) { flex: 1 1 100% !important; width: 100% !important; }
+
+/* Celdas de tabla-tarjeta con varias líneas: etiqueta a la izquierda, contenido apilado a la derecha */
+.r-on .r-table td { flex-wrap: wrap !important; row-gap: 2px; }
+.r-on .r-table td > * { flex: 1 1 55%; min-width: 0; text-align: right; justify-content: flex-end; }
+
+.r-on .r-table td[data-l=""] > * { flex: 0 0 auto; }
+.r-on .r-col > div:has(> input), .r-on .r-col > label:has(input) { width: 100% !important; max-width: 100% !important; }
+
+/* Pies de página: logo y texto se apilan si no caben */
+.r-on footer [style*="justify-content: space-between"] { flex-wrap: wrap !important; row-gap: 8px !important; }
+.r-on .r-table td::before { margin-right: auto; }
+.r-on .r-table td > button, .r-on .r-table td > a { flex: 0 0 auto !important; }
+
+/* Encabezados de página (título + botón): el botón baja si no cabe, el título no se parte */
+.r-on [style*="width: 1200px"][style*="space-between"] { flex-wrap: wrap !important; row-gap: 16px !important; }
+.r-on h1 { overflow-wrap: normal !important; word-break: normal !important; }
+
+/* Chips de estado/duración en tablas-tarjeta: tamaño natural */
+.r-on .r-table td > span[style*="border-radius: 999px"] { flex: 0 0 auto !important; }
+
+/* Los textos de los botones no se parten: si no caben, la fila los acomoda */
+.r-on button[style*="border-radius: 999px"], .r-on a[style*="border-radius: 999px"] { white-space: nowrap; }
+.r-on button[style*="min-height: 72px"], .r-on button[style*="min-height: 72px"] * { white-space: normal !important; }
+
+/* Panel oscuro de ingreso/recuperar: sin las tarjetas flotantes decorativas */
+.r-on section[style*="width: 640px"] > div[style*="position: absolute"] { display: none !important; }
+/* Selector de días (7 botones): compacto */
+.r-on [style*="repeat(7"] > button { padding-left: 0 !important; padding-right: 0 !important; font-size: 12px !important; min-width: 0; }
+/* Bloques Desde / Hasta / borrar: se quedan en una fila */
+.r-on .r-g1[style*="1fr 1fr 44px"] { grid-template-columns: 1fr 1fr 44px !important; }
+.r-on .r-wrap[style*="flex-end"] { justify-content: flex-end !important; }
+.r-on .r-g1[style*="1fr 1fr 44px"] select { padding-left: 12px !important; padding-right: 4px !important; font-size: 14px !important; }
+/* Enlaces con ícono (p. ej. "Cómo funciona"): en una línea */
+.r-on a.r-shrink > :nth-child(2), .r-on button.r-shrink > :nth-child(2) { flex: 0 1 auto !important; white-space: nowrap !important; }
+.r-on a[style*="inline-flex"] { white-space: nowrap; }
+.r-on [style*="width: 1200px"] div:has(> a.navyb + a[style*="inline-flex"]) { flex-wrap: wrap !important; row-gap: 12px !important; }
+
+/* ===== Pulido de diagramación (celular) ===== */
+
+/* Inicio · foto del héroe: círculo perfecto, centrada y pegada al buscador */
+.r-on.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div:last-child {
+  height: 330px !important; max-height: none !important; margin-top: 0 !important; width: 100% !important;
+}
+.r-on.r-nav [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div:last-child > div[style*="left: 50px"] {
+  left: 0 !important; right: 0 !important; bottom: 0 !important; transform: none !important; width: 100% !important; height: 100% !important;
+}
+.r-on [data-sc-name="Main"] section:first-of-type [style*="width: 460px"][style*="height: 620px"] {
+  width: 100% !important; height: 100% !important; max-height: none !important;
+}
+.r-on [data-sc-name="Main"] section:first-of-type [style*="width: 440px"][style*="height: 440px"] {
+  display: block !important; width: 280px !important; height: 280px !important; max-width: none !important; max-height: none !important;
+}
+.r-on [data-sc-name="Main"] section:first-of-type [style*="width: 350px"][style*="height: 350px"] {
+  display: block !important; width: 220px !important; height: 220px !important; max-width: none !important; max-height: none !important;
+}
+.r-on [data-sc-name="Main"] section:first-of-type img[src*="hero-inicio"] { height: 100% !important; max-height: none !important; width: auto !important; }
+.r-on.r-nav [data-sc-name="Main"] section:first-of-type [style*="right: -40px"] {
+  top: 20px !important; right: 0 !important; transform: scale(.85) !important; transform-origin: top right;
+}
+.r-on [data-sc-name="Main"] section:first-of-type > div[style*="width: 1200px"] > div:first-child { padding-bottom: 8px !important; }
+
+/* Títulos de sección con flechas/botón al lado: el título ocupa la línea y los controles bajan */
+.r-on [style*="width: 1200px"] > div[style*="justify-content: space-between"][style*="align-items: flex-end"] {
+  flex-wrap: wrap !important; row-gap: 16px !important;
+}
+.r-on [style*="width: 1200px"] > div[style*="justify-content: space-between"][style*="align-items: flex-end"] > div:first-child { flex: 1 1 100% !important; }
+
+/* Botón + "¿Tienes dudas? teléfono": se apilan en vez de apretar el teléfono */
+.r-on div:has(> a.navyb + div), .r-on div:has(> a.navyb + span) { flex-wrap: wrap !important; row-gap: 16px !important; }
+.r-on div:has(> a.navyb + div) > div, .r-on div:has(> a.navyb + span) > span { flex: 0 0 auto !important; white-space: nowrap; }
+.r-on div:has(> a.navyb + div) > div *, .r-on div:has(> a.navyb + span) > span * { white-space: nowrap; }
+
+/* "Así de simple": número + texto arriba, foto a todo el ancho debajo */
+.r-on [data-sc-name="Main"] .r-gsmall { grid-template-columns: 52px minmax(0, 1fr) !important; column-gap: 14px !important; row-gap: 14px !important; }
+.r-on [data-sc-name="Main"] .r-gsmall > img { grid-column: 1 / -1 !important; height: 180px !important; border-radius: 18px !important; }
+.r-on [data-sc-name="Main"] .r-gsmall > span:first-of-type { width: 52px !important; height: 52px !important; font-size: 16px !important; }
+.r-on [data-sc-name="Main"] .r-gsmall > span[aria-hidden="true"] { display: none !important; }
+.r-on [data-sc-name="Main"] section#como [style*="padding: 40px"] { padding: 22px !important; gap: 32px !important; }
+
+/* Tarjetas grandes con texto sobre foto: título algo menor */
+.r-on .r-grows > a [style*="font-size: 24px"] { font-size: 20px !important; line-height: var(--interlineado-titular) !important; }
+.r-on .r-grows > a [style*="font-size: 64px"] { font-size: 48px !important; }
+
+/* Aire vertical uniforme entre secciones */
+.r-on section.r-h, .r-on section[style*="justify-content: center"] { padding-top: 56px !important; padding-bottom: 56px !important; }
+.r-on [data-sc-name="Main"] section:first-of-type { padding-top: 0 !important; padding-bottom: 0 !important; }
+
+/* Botones sueltos en columnas: tamaño natural, no estirados */
+.r-on .r-col > a[style*="border-radius: 999px"], .r-on .r-col > button[style*="border-radius: 999px"],
+.r-on [style*="flex-direction: column"] > a.navyb, .r-on [style*="flex-direction: column"] > a.mint { align-self: flex-start !important; width: auto !important; }
+
+/* Inicio: etiqueta "Especialistas verificados" abajo a la derecha de la foto */
+.r-on.r-nav [data-sc-name="Main"] section:first-of-type [style*="right: -40px"] { top: auto !important; bottom: 40px !important; transform-origin: bottom right; }
+
+/* Pasos: separación entre el número y el texto */
+.r-on [data-sc-name="Main"] .r-gsmall > div { padding-left: 4px; }
+
+/* Datos cortos en 2-3 columnas */
+.r-on .r-gstat { grid-template-columns: repeat(var(--r-cols, 2), minmax(0, 1fr)) !important; gap: 10px !important; }
+.r-on .r-gstat > * { min-width: 0; padding-left: 14px !important; padding-right: 14px !important; }
+.r-on .r-gstat [style*="font-size: 28px"], .r-on .r-gstat [style*="font-size: 30px"] { font-size: 22px !important; }
+
+.r-on .r-godd > :last-child { grid-column: 1 / -1 !important; }
+.r-on .r-gstat * { overflow-wrap: normal !important; word-break: normal !important; }
+.r-on .r-gstat { gap: 16px 12px !important; }
+
+/* Directorio: buscador en dos líneas (nombre / ciudad + botón) */
+.r-on [data-sc-name="Directorio"] aside [style*="height: 56px"] {
+  height: auto !important; flex-wrap: wrap !important; padding: 6px 6px 6px 14px !important; row-gap: 0 !important;
+}
+.r-on [data-sc-name="Directorio"] aside [style*="height: 56px"] > input[aria-label="Buscar"] { flex: 1 1 calc(100% - 40px) !important; border-bottom: 1px solid rgba(255,255,255,0.12) !important; border-radius: 0 !important; }
+.r-on [data-sc-name="Directorio"] aside [style*="height: 56px"] > span[style*="width: 1px"] { display: none !important; }
+
+/* Horas de la agenda de hoy: en una línea */
+.r-on [data-sc-name="P_Inicio"] [style*="font-size: 16px"][style*="font-weight: 700"] { white-space: nowrap; }
+
+/* Tablas-tarjeta: sin la fila "#"; el primer dato hace de título de la tarjeta */
+.r-on .r-table td[data-l="#"] { display: none !important; }
+.r-on .r-table tr:has(> td[data-l="#"]) > td:nth-child(2) { justify-content: flex-start !important; padding-top: 14px !important; font-size: 16px !important; }
+.r-on .r-table tr:has(> td[data-l="#"]) > td:nth-child(2) > * { justify-content: flex-start !important; text-align: left !important; flex: 1 1 auto !important; }
+.r-on .r-table tr:has(> td[data-l="#"]) > td:nth-child(2)::before { display: none !important; }
+/* Textos largos: debajo de su etiqueta, alineados a la izquierda */
+.r-on .r-table td.r-td-long { flex-direction: column !important; align-items: flex-start !important; text-align: left !important; gap: 4px !important; }
+.r-on .r-table td.r-td-long > * { text-align: left !important; justify-content: flex-start !important; }
+
+/* ===== Pantallas anchas: contenido centrado con ancho máximo ===== */
+html.r-fl .sc-host [style*="width: 1200px"] {
+  max-width: 1248px !important; margin-left: auto !important; margin-right: auto !important;
+}
+html.r-fl .sc-host [style*="width: 1200px"][style*="margin: 44px auto 0"] { margin-top: 44px !important; }
+/* Pantallas que eran un lienzo completo (login, registro, directorio): también con ancho máximo */
+html.r-fl .sc-host > div > div[style*="flex-grow: 1"][style*="padding: 16px"] { width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; }

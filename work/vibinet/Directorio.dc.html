@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibinet · Directorio</title>
+<!-- Directorio: página propia (no usa support.js). Toma el estilo de sitio.css; sus estilos, datos e interacciones están en este archivo. Sin animaciones de scroll. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="sitio.css?v=62">
+<link rel="stylesheet" href="botones.css?v=4">
+</head>
+<body class="dir">
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="Main.dc.html" aria-label="Vibinet, inicio"><img src="img/logo-vibinet-blanco.svg" alt="Vibinet"></a>
+    <nav aria-label="Principal">
+      <a href="Main.dc.html">Inicio</a>
+      <a href="Directorio.dc.html" aria-current="page">Directorio</a>
+      <a href="Sobre.dc.html">Sobre nosotros</a>
+      <a href="Contacto.dc.html">Contacto</a>
+    </nav>
+    <div class="acts">
+      <a class="entrar" href="U_Login.dc.html">Iniciar sesión</a>
+      <a class="btn btn-mint" href="U_Registro.dc.html"><span>Registrarme</span><span class="flecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="menu-movil" aria-label="Menú">
+  <a href="Main.dc.html">Inicio</a>
+  <a href="Directorio.dc.html">Directorio</a>
+  <a href="Sobre.dc.html">Sobre nosotros</a>
+  <a href="Contacto.dc.html">Contacto</a>
+  <a href="U_Login.dc.html">Iniciar sesión</a>
+</nav>
+
+<style>
+/* ---------- Directorio: lista a la izquierda, mapa fijo a la derecha ---------- */
+body.dir { height: 100svh; overflow: hidden; }
+.dir .hd { background: rgba(8,48,72,0.92); border-bottom-color: var(--line2); }
+.dir-app { position: fixed; inset: 80px 0 0 0; display: grid; grid-template-columns: minmax(440px, 660px) 1fr; }
+.panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--navy); border-right: 1px solid var(--line2); }
+
+/* Encabezado del panel: título, buscador y pestañas */
+.panel-cab { padding: 28px 32px 0; display: flex; flex-direction: column; gap: 20px; border-bottom: 1px solid var(--line2); }
+.panel-cab h1 { font-size: clamp(26px, 2.2vw, 32px); }
+.panel-cab h1 em { font-style: normal; color: var(--mint); }
+.cuenta { margin-top: 8px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.cuenta::before { content: ''; width: 6px; height: 6px; border-radius: 9px; background: var(--mint); flex-shrink: 0; }
+
+/* Buscador: una sola barra con divisor y botón con texto */
+.dir .buscador { margin: 0; width: 100%; gap: 0; padding: 4px; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 10px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.dir .buscador:focus-within { border-color: var(--mint); }
+.dir .buscador label { height: 44px; padding: 0 14px; background: transparent; border-radius: 6px; }
+.dir .buscador label + label { border-left: 1px solid #D2DDDF; border-radius: 0; }
+.dir .buscador label:first-of-type { flex: 1.5; }
+.dir .buscador .btn { height: 44px; padding: 0 18px; gap: 8px; }
+.dir .buscador .btn svg { flex-shrink: 0; }
+
+/* Pestañas de categoría: subrayadas, con el número de resultados */
+.cats { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 0 -32px; padding: 0 32px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+.cats::-webkit-scrollbar { display: none; }
+.cat { flex-shrink: 0; position: relative; height: 44px; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13.5px; transition: color .3s; }
+.cat::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--mint); transform: scaleX(0); transition: transform .35s var(--ease); }
+.cat:hover { color: var(--white); }
+.cat[aria-pressed="true"] { color: var(--white); }
+.cat[aria-pressed="true"]::after { transform: scaleX(1); }
+.cat .n { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 10px; background: var(--card); color: var(--muted); font-size: 12px; display: inline-grid; place-items: center; }
+.cat[aria-pressed="true"] .n { background: rgba(172,254,192,0.16); color: var(--mint); }
+
+/* Barra de filtros */
+.filtros { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; border-bottom: 1px solid var(--line2); }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex-shrink: 0; height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); font-size: 14px; transition: background-color .3s, color .3s, border-color .3s; }
+.chip:hover { color: var(--white); border-color: rgba(233,244,246,0.3); }
+.chip[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--navy); }
+.orden { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 6px; font-size: 14px; color: var(--muted); }
+.orden b { font-weight: 500; color: var(--white); }
+.orden:hover { background: var(--card); }
+
+.lista { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; scrollbar-color: var(--card2) transparent; }
+.vacio { padding: 64px 0; text-align: center; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.vacio h3 { font-size: 24px; }
+
+/* ---------- Tarjeta de resultado ---------- */
+.res { position: relative; background: var(--card); border: 1px solid transparent; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px;
+  transition: border-color .3s, background-color .3s; animation: entra .5s var(--ease) both; animation-delay: var(--i, 0s); }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+.res:hover, .res.foco { border-color: rgba(172,254,192,0.4); }
+.res-top { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+.res .avatar { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; object-position: center 15%; background: var(--card2); }
+.res .ico-lugar { width: 72px; height: 72px; border-radius: 12px; display: grid; place-items: center; }
+.res h3 { font-size: 16px; font-weight: 500; }
+.res .rubro { font-size: 14px; color: var(--text); margin-top: 2px; }
+.res .donde { font-size: 14px; color: var(--muted); margin-top: 6px; display: flex; align-items: flex-start; gap: 6px; }
+.res .donde svg, .res .dato svg { color: var(--dim); flex-shrink: 0; margin-top: 2px; }
+.res .verif { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px; border-radius: 6px; background: rgba(172,254,192,0.12); color: var(--mint); font-size: 12px; }
+.res .precio { text-align: right; white-space: nowrap; }
+.res .precio small { display: block; font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--dim); }
+.res .precio b { display: block; margin-top: 4px; font-size: 22px; font-weight: 500; color: var(--white); }
+
+/* Horarios: días como selector segmentado y horas en una grilla pareja */
+.agenda { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line2); }
+.agenda-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.etq { font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--dim); }
+.dias { display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--deep); }
+.dia { height: 30px; padding: 0 12px; border-radius: 6px; color: var(--muted); font-size: 14px; transition: background-color .3s, color .3s; }
+.dia b { font-weight: 500; }
+.dia:hover { color: var(--white); }
+.dia[aria-pressed="true"] { background: var(--card2); color: var(--white); }
+.horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.hora { height: 38px; border-radius: 6px; border: 1px solid var(--line); color: var(--white); font-size: 14px; transition: background-color .3s, color .3s, border-color .3s; }
+.hora:hover { border-color: rgba(172,254,192,0.6); }
+.hora[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--navy); }
+.sin-horas { font-size: 14px; color: var(--dim); padding: 6px 0; }
+.reserva { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 10px; background: var(--deep); animation: entra .4s var(--ease); }
+.reserva > span { font-size: 14px; color: var(--text); }
+.reserva > span small { display: block; font-size: 12px; --tracking: var(--tracking-etiqueta); text-transform: uppercase; color: var(--dim); }
+.reserva .acc-r { display: flex; gap: 6px; }
+.reserva .btn { height: 40px; padding-left: 16px; }
+.reserva .btn .flecha { width: 28px; height: 28px; }
+.reserva .quitar { width: 40px; height: 40px; border-radius: 6px; background: var(--card2); display: grid; place-items: center; color: var(--muted); }
+.reserva .quitar:hover { color: var(--white); }
+.reserva.ok { background: rgba(172,254,192,0.12); }
+.reserva.ok > span { color: var(--mint); display: flex; align-items: center; gap: 8px; }
+
+/* Pie de la tarjeta */
+.res-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.res .prox { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.res .prox b { font-weight: 500; color: var(--white); }
+.res .prox::before { content: ''; width: 6px; height: 6px; border-radius: 9px; background: var(--mint); flex-shrink: 0; }
+.res .perfil { font-size: 14px; color: var(--cyan); display: inline-flex; align-items: center; gap: 6px; }
+.res .perfil:hover { color: var(--mint); }
+
+/* Lugares */
+.estado { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12px; background: rgba(172,254,192,0.12); color: var(--mint); white-space: nowrap; }
+.estado::before { content: ''; width: 6px; height: 6px; border-radius: 9px; background: currentColor; animation: late 2s ease-in-out infinite; }
+@keyframes late { 50% { opacity: .3; } }
+.datos { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line2); }
+.dato { font-size: 14px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.etiquetas span { height: 26px; padding: 0 10px; border-radius: 6px; background: var(--deep); font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; }
+.acciones-lugar { display: flex; gap: 8px; }
+.acciones-lugar .btn { height: 40px; padding-left: 16px; }
+.acciones-lugar .btn .flecha { width: 28px; height: 28px; }
+.dir .res .btn-line { background: var(--card2); border-color: var(--card2); }
+.dir .res .btn-line:hover { background: var(--deep); }
+
+/* ---------- Mapa ---------- */
+.mapa { position: relative; overflow: hidden; background: #0A3952; }
+.mapa-base { position: absolute; inset: 0; }
+.pines { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.pines .pin { pointer-events: auto; }
+.mapa .maplibregl-canvas { outline: none; }
+.mapa .maplibregl-ctrl-attrib { background: rgba(8,48,72,0.72); color: var(--muted); font-size: 12px; border-radius: 6px 0 0 6px; }
+.mapa .maplibregl-ctrl-attrib a { color: var(--muted); }
+.mapa .maplibregl-ctrl-attrib-button { filter: invert(1); opacity: .6; }
+.mapa .maplibregl-ctrl-top-right { top: auto; bottom: 0; }
+.mapa-error { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; color: var(--muted); z-index: 3; }
+.mapa.sin-mapa .mapa-error { display: grid; }
+/* Pin: etiqueta con foto (o ícono) y precio, con el radio de los botones; apunta a su lugar con un punto menta */
+.pin {
+  position: absolute; transform: translate(-50%, calc(-100% - 10px)); transform-origin: 50% 100%; z-index: 2; height: 38px; padding: 0 14px 0 4px; border-radius: 6px;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--white);
+  background: var(--deep); border: 1px solid var(--line); transition: transform .35s var(--ease), background-color .3s, border-color .3s, color .3s;
+}
+.pin::before { content: ''; position: absolute; left: 50%; bottom: -14px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--mint); border: 2px solid var(--deep); }
+.pin img { width: 30px; height: 30px; border-radius: 4px; object-fit: cover; object-position: center 15%; }
+.pin .pi { width: 30px; height: 30px; border-radius: 4px; display: grid; place-items: center; }
+.pin:hover, .pin.foco { z-index: 4; transform: translate(-50%, calc(-100% - 10px)) scale(1.06); background: var(--mint); color: var(--navy); border-color: var(--mint); }
+.mapa-ui { position: absolute; z-index: 5; }
+.zona { top: 20px; left: 50%; transform: translateX(-50%); height: 40px; padding: 0 16px; border-radius: 6px; background: rgba(8,48,72,0.9); backdrop-filter: blur(10px); border: 1px solid var(--line); font-size: 14px; color: var(--white); display: inline-flex; align-items: center; gap: 8px; }
+.zona:hover { border-color: var(--mint); }
+.zoom { right: 20px; bottom: 20px; display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: rgba(8,48,72,0.9); backdrop-filter: blur(10px); }
+.zoom button { width: 40px; height: 40px; display: grid; place-items: center; color: var(--white); }
+.zoom button + button { border-top: 1px solid var(--line); }
+.zoom button:hover { background: rgba(255,255,255,0.06); color: var(--mint); }
+.ficha { left: 20px; bottom: 20px; width: min(380px, calc(100% - 100px)); padding: 14px; border-radius: 12px; background: rgba(8,48,72,0.94); backdrop-filter: blur(12px); border: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; animation: entra .4s var(--ease); }
+.ficha img, .ficha .pi { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; object-position: center 15%; display: grid; place-items: center; }
+.ficha b { display: block; font-weight: 500; color: var(--white); font-size: 16px; }
+.ficha small { font-size: 14px; color: var(--muted); }
+.ficha .cerrar { width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center; color: var(--muted); }
+.ficha .cerrar:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+
+.aviso { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 18px; border-radius: 8px; background: var(--mint); color: var(--navy); font-size: 14px; transition: opacity .35s, transform .45s var(--ease); }
+.aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+.cambiar-vista { display: none; }
+
+/* ---------- Tablet y celular: lista o mapa, uno a la vez ---------- */
+@media (max-width: 900px) {
+  .dir-app { grid-template-columns: minmax(0, 1fr); }
+  .panel-cab { padding: 20px 20px 0; gap: 16px; }
+  .cats { margin: 0 -20px; padding: 0 20px; gap: 20px; }
+  .filtros { padding: 12px 20px; }
+  .lista { padding: 16px 20px 110px; }
+  .mapa { display: none; }
+  .ver-mapa .mapa { display: block; }
+  .ver-mapa .panel { display: none; }
+  .cambiar-vista { display: inline-flex; position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20; height: 48px; padding: 0 20px; border-radius: 6px; background: var(--mint); color: var(--navy); font-size: 14px; --tracking: var(--tracking-mayus); text-transform: uppercase; align-items: center; gap: 8px; }
+  .ficha { width: calc(100% - 40px); bottom: 90px; }
+  .zoom { bottom: 90px; }
+}
+@media (max-width: 520px) {
+  .dir .buscador { flex-direction: column; align-items: stretch; padding: 4px; }
+  .dir .buscador label { flex: none; }
+  .dir .buscador label + label { border-left: 0; border-top: 1px solid #D2DDDF; }
+  .dir .buscador .btn { justify-content: center; }
+  .res { padding: 18px; }
+  .res-top { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; }
+  .res .avatar, .res .ico-lugar { width: 56px; height: 56px; }
+  .res .precio, .res-top .estado { grid-column: 2; justify-self: start; text-align: left; }
+  .res .precio { display: flex; align-items: baseline; gap: 8px; }
+  .res .precio b { margin: 0; font-size: 16px; }
+  .agenda-cab { flex-direction: column; align-items: stretch; }
+  .dias { display: flex; }
+  .dia { flex: 1; }
+  .reserva { flex-direction: column; align-items: stretch; }
+  .acciones-lugar .btn { flex: 1; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .res, .reserva, .ficha { animation: none; }
+  .estado::before { animation: none; }
+}
+/* ---------- Pulido (19 oct): más aire, menos etiquetas en mayúsculas y menos cajas ---------- */
+.panel-cab { padding: 32px 36px 0; gap: 22px; }
+.cats { margin: 0 -36px; padding: 0 36px; gap: 22px; }
+.cat { font-size: 14px; gap: 8px; }
+/* El número iba corrido hacia abajo: ahora va centrado en su píldora */
+.cat .n { display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 6px; line-height: 1; font-size: 12px; font-variant-numeric: tabular-nums; --tracking: 0; vertical-align: middle; }
+.filtros { padding: 16px 36px; }
+.chip { height: 34px; padding: 0 14px; border-color: transparent; background: rgba(255,255,255,0.04); }
+.lista { padding: 24px 36px 48px; gap: 20px; }
+.res { padding: 24px; gap: 20px; }
+.res h3 { font-size: 17px; }
+.res .rubro { color: var(--muted); }
+.res .donde { color: var(--dim); }
+.res .verif { background: none; padding: 0; height: auto; margin-top: 8px; font-size: 13px; }
+.res .precio small, .etq, .reserva > span small { text-transform: none; --tracking: 0; font-size: 13px; color: var(--dim); }
+.res .precio b { font-size: 20px; }
+.agenda { border-top-color: var(--line2); gap: 14px; }
+.hora { border-color: transparent; background: rgba(255,255,255,0.05); }
+/* Horarios plegados: solo se ve el título con su flechita hasta que se abre */
+.desplegar { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0; background: none; border: 0; cursor: pointer; transition: color .3s; }
+.desplegar:hover { color: var(--white); }
+.desplegar svg { transition: transform .3s var(--ease); }
+.desplegar[aria-expanded="true"] svg { transform: rotate(180deg); }
+.agenda.abierta .horas, .agenda.abierta .sin-horas { animation: entra .4s var(--ease); }
+.hora:hover { background: rgba(255,255,255,0.09); border-color: transparent; }
+.res-pie { padding-top: 4px; }
+.res .prox::before { display: none; }
+@media (max-width: 900px) {
+  .panel-cab { padding: 20px 20px 0; }
+  .cats { margin: 0 -20px; padding: 0 20px; }
+  .filtros { padding: 12px 20px; }
+  .lista { padding: 16px 20px 110px; }
+  .cambiar-vista { text-transform: none; --tracking: 0; font-size: 15px; }
+}
+</style>
+
+<div class="dir-app">
+  <section class="panel" aria-label="Resultados">
+    <div class="panel-cab">
+      <div class="titulo">
+        <div>
+          <h1 id="titulo">Especialistas <em>cerca de ti</em></h1>
+          <p class="cuenta" id="cuenta" aria-live="polite"></p>
+        </div>
+      </div>
+      <form class="buscador" id="buscar" role="search">
+        <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar</span><input id="q" name="q" placeholder="Nombre o especialidad" autocomplete="off"></label>
+        <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="sr">Ciudad</span><input id="ciudad" name="ciudad" placeholder="Ciudad" autocomplete="off"></label>
+        <button class="btn btn-mint" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span></button>
+      </form>
+      <div class="cats" id="cats" role="group" aria-label="Categoría"></div>
+    </div>
+    <div class="filtros">
+      <div class="chips" id="chips" role="group" aria-label="Filtros"></div>
+      <button class="orden" id="orden" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg><span></span></button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </section>
+
+  <section class="mapa" id="mapa" aria-label="Mapa">
+    <div class="mapa-base" id="mapabase"></div>
+    <div class="mapa-error"><p>No se pudo cargar el mapa.<br>Revisa tu conexión a internet.</p></div>
+    <div class="pines" id="pines"></div>
+    <button class="mapa-ui zona" id="zona" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Buscar en esta zona</button>
+    <div class="mapa-ui zoom"><button type="button" id="mas" aria-label="Acercar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="menos" aria-label="Alejar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+    <div id="ficha"></div>
+  </section>
+</div>
+<button class="cambiar-vista" id="vista" type="button"></button>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+// Directorio: estado en memoria y la lista y los pines se vuelven a pintar cuando algo cambia.
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var norm = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var svg = function (d, t) { return '<svg width="' + (t || 18) + '" height="' + (t || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var IC = {
+    users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+    building: 'M6 2h12a2 2 0 0 1 2 2v18H4V4a2 2 0 0 1 2-2zM9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01',
+    pill: 'm10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7',
+    flask: 'M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2M8.5 2h7M7 16h10',
+    cross: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+    check: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
+    clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+    pin: 'M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5',
+    phone: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z',
+    arrow: 'M5 12h14M13 6l6 6-6 6', x: 'M18 6 6 18M6 6l12 12', ok: 'm5 12 5 5L20 7', chev: 'm6 9 6 6 6-6', mapa: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', lista: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'
+  };
+  var flecha = '<span class="flecha">' + svg(IC.arrow, 16) + '</span>';
+
+  var DIAS = [['Mié', '30 sept'], ['Jue', '1 oct'], ['Vie', '2 oct']];
+  var PROS = [
+    { id: 'vm', img: 'img/pro-valeria-mora.jpg', name: 'Dra. Valeria Mora Quesada', spec: 'Anestesia Pediátrica', corto: 'Anestesia', city: 'Masaya', addr: 'Centro Médico Alameda · Masaya', price: 'C$800', x: 80, y: 80,
+      days: [['8:00', '8:30', '9:00', '9:30', '10:00'], ['9:30', '10:00', '10:30'], ['8:00', '8:30', '11:00', '11:30']] },
+    { id: 'lh', img: 'img/pro-lucia-herrera.jpg', name: 'Dra. Lucía Herrera Solís', spec: 'Cardiología', corto: 'Cardiología', city: 'Managua', addr: 'Clínica Bolonia · Managua', price: 'C$1,200', x: 38, y: 19,
+      days: [['8:00', '8:30', '9:00'], ['8:00', '8:30', '9:00', '9:30'], []] },
+    { id: 'av', img: 'img/pro-andres-vargas.jpg', name: 'Lic. Andrés Vargas Rojas', spec: 'Fisioterapia Deportiva', corto: 'Fisioterapia', city: 'Managua', addr: 'Centro de Rehabilitación Santa Fe · Managua', price: 'US$40', x: 45, y: 31,
+      days: [['9:30', '10:00', '10:30', '11:00'], ['8:00', '8:30', '9:30'], ['8:00', '9:00', '10:00']] }
+  ];
+  // [categoría, nombre, tipo, dirección, distancia, días, horario, 24h, etiquetas, x, y]
+  var LUGARES = [
+    ['cli', 'Clínica Bolonia', 'Clínica privada · Consulta externa y especialidades', 'Bolonia, Managua', '2.1 km', 'lun-sab', '7:00 a. m. – 8:00 p. m.', false, ['Laboratorio', 'Rayos X'], 37, 22],
+    ['cli', 'Centro Médico Alameda', 'Centro médico · Especialidades', 'Masaya centro', '24 km', 'lun-sab', '7:00 a. m. – 7:00 p. m.', false, ['Pediatría'], 80, 80],
+    ['cli', 'Centro de Rehabilitación Santa Fe', 'Rehabilitación y fisioterapia', 'Villa Santa Fe, Managua', '3.4 km', 'lun-vie', '8:00 a. m. – 5:00 p. m.', false, ['Fisioterapia'], 46, 31],
+    ['far', 'Farmacia Vitalia 24/7', 'Farmacia', 'Carretera a Masaya, Managua', '1.4 km', '24', 'Abierta las 24 horas', true, ['Entrega a domicilio'], 55, 42],
+    ['far', 'Farmacia Buena Salud', 'Farmacia', 'Villa Libertad, Managua', '4.8 km', 'lun-dom', '8:00 a. m. – 10:00 p. m.', false, ['Genéricos'], 70, 30],
+    ['far', 'Farmacia El Roble 24/7', 'Farmacia', 'Masaya centro', '23 km', '24', 'Abierta las 24 horas', true, ['Entrega a domicilio', 'Vacunas'], 84, 86],
+    ['far', 'Farmacia Nova', 'Farmacia', 'Monte Tabor, Managua', '6.2 km', 'lun-sab', '7:00 a. m. – 9:00 p. m.', false, [], 22, 44],
+    ['lab', 'Laboratorio Clínico Diagnos', 'Laboratorio clínico', 'Los Robles, Managua', '2.6 km', 'lun-sab', '6:00 a. m. – 5:00 p. m.', false, ['Toma a domicilio'], 42, 38],
+    ['lab', 'LabCentro Masaya', 'Laboratorio clínico', 'Masaya centro', '24 km', 'lun-sab', '6:30 a. m. – 4:00 p. m.', false, ['Resultados en línea'], 76, 84],
+    ['urg', 'Hospital Santa Clara', 'Hospital · Emergencias', 'Carretera Norte, Managua', '5.0 km', '24', 'Emergencias 24 horas', true, ['Ambulancia'], 56, 18],
+    ['urg', 'Centro de Urgencias Ticuantepe', 'Urgencias', 'Ticuantepe', '11 km', '24', 'Emergencias 24 horas', true, [], 58, 58]
+  ].map(function (p) { return { cat: p[0], name: p[1], kind: p[2], addr: p[3], dist: p[4], dias: p[5], horario: p[6], h24: p[7], tags: p[8], x: p[9], y: p[10] }; });
+  var CATS = [['esp', 'Especialistas', 'users', 'Nombre o especialidad'], ['cli', 'Clínicas', 'building', 'Nombre de la clínica'], ['far', 'Farmacias', 'pill', 'Nombre de la farmacia'], ['lab', 'Laboratorios', 'flask', 'Nombre del laboratorio'], ['urg', 'Urgencias', 'cross', 'Hospital o centro de urgencias']];
+  var COLOR = { cli: ['#105974', '#C5FDFF'], far: ['#146F8B', '#ACFEC0'], lab: ['#146F8B', '#ACFEC0'], urg: ['rgba(255,138,128,0.14)', '#FF8A80'] };
+  var ICAT = { cli: 'building', far: 'pill', lab: 'flask', urg: 'cross' };
+
+  var params = new URLSearchParams(location.search);
+  var S = { cat: 'esp', q: params.get('q') || '', city: params.get('ciudad') || '', filtro: '', orden: 'rel', foco: null, dia: {}, sel: null, hecho: {}, abierto: {} };
+  $('#q').value = S.q; $('#ciudad').value = S.city;
+
+  var avisoT;
+  function avisar(t) { var a = $('#aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(function () { a.classList.remove('ver'); }, 2400); }
+
+  function resultados() {
+    var nq = norm(S.q), nc = norm(S.city);
+    if (S.cat === 'esp') {
+      var l = PROS.filter(function (p) { return (!nq || norm(p.name + ' ' + p.spec).indexOf(nq) >= 0) && (!nc || norm(p.city + ' ' + p.addr).indexOf(nc) >= 0) && (!S.filtro || p.spec === S.filtro); });
+      if (S.orden === 'az') l = l.slice().sort(function (a, b) { return a.name.split(' ').slice(1).join(' ').localeCompare(b.name.split(' ').slice(1).join(' ')); });
+      return l;
+    }
+    var r = LUGARES.filter(function (p) { return p.cat === S.cat && (!nq || norm(p.name + ' ' + p.kind).indexOf(nq) >= 0) && (!nc || norm(p.addr).indexOf(nc) >= 0); });
+    if (S.filtro === '24') r = r.filter(function (p) { return p.h24; });
+    if (S.filtro === 'dom') r = r.filter(function (p) { return p.tags.some(function (t) { return /domicilio/i.test(t); }); });
+    return r.slice().sort(S.orden === 'az' ? function (a, b) { return a.name.localeCompare(b.name); } : function (a, b) { return parseFloat(a.dist) - parseFloat(b.dist); });
+  }
+  // Los datos traen la posición como porcentaje de un croquis; se convierte a coordenadas reales (Managua – Masaya)
+  var lng = function (p) { return (-86.251 + (p.x * 8.2 - 390) * 0.000523).toFixed(5); };
+  var lat = function (p) { return (12.136 - (p.y * 8 - 232) * 0.000354).toFixed(5); };
+  var idDe = function (r) { return r.id || r.name; };
+  var am = function (t) { return t + ' a. m.'; };
+  function proximo(p) { var i = p.days.findIndex(function (d) { return d.length; }); return i < 0 ? 'Sin horarios' : DIAS[i][0] + ' ' + DIAS[i][1] + ' · ' + am(p.days[i][0]); }
+  function horarioLugar(p) { return p.dias === '24' ? 'Todos los días · 24 horas' : (p.dias === 'lun-vie' ? 'Lun a vie · ' : p.dias === 'lun-dom' ? 'Todos los días · ' : 'Lun a sáb · ') + p.horario; }
+
+  function tarjetaPro(p, i) {
+    var di = S.dia[p.id] || 0, mia = S.sel && S.sel.pro === p.id, hecho = !!S.hecho[p.id], abierto = !!S.abierto[p.id];
+    var dias = DIAS.map(function (d, k) { return '<button type="button" class="dia" data-dia="' + k + '" aria-pressed="' + (di === k) + '" aria-label="' + d[0] + ' ' + d[1] + '"><b>' + d[0] + '</b> ' + d[1].split(' ')[0] + '</button>'; }).join('');
+    var horas = p.days[di].length ? '<div class="horas">' + p.days[di].map(function (t) {
+      var on = mia && S.sel.dia === di && S.sel.t === t;
+      return '<button type="button" class="hora" data-hora="' + t + '" aria-pressed="' + !!on + '">' + am(t) + '</button>';
+    }).join('') + '</div>' : '<p class="sin-horas">Sin horarios libres este día. Prueba otro día.</p>';
+    var etiqueta = mia ? DIAS[S.sel.dia][0] + ' ' + DIAS[S.sel.dia][1] + ' · ' + am(S.sel.t) : '';
+    var reserva = mia ? (hecho
+      ? '<div class="reserva ok"><span>' + svg(IC.ok, 16) + 'Cita reservada · ' + etiqueta + '</span></div>'
+      : '<div class="reserva"><span><small>Tu horario</small>' + etiqueta + '</span><div class="acc-r"><button type="button" class="quitar" data-quitar aria-label="Quitar horario">' + svg(IC.x, 16) + '</button><button type="button" class="btn btn-mint" data-confirmar><span>Confirmar</span>' + flecha + '</button></div></div>') : '';
+    return '<article class="res' + (S.foco === p.id ? ' foco' : '') + '" data-id="' + p.id + '" style="--i:' + (i * 0.06) + 's">' +
+      '<div class="res-top"><img class="avatar" src="' + p.img + '" alt="">' +
+      '<div><h3>' + esc(p.name) + '</h3><p class="rubro">' + esc(p.spec) + '</p>' +
+      '<p class="donde">' + svg(IC.pin, 14) + '<span>' + esc(p.addr) + '</span></p>' +
+      '<span class="verif">' + svg(IC.check, 13) + 'Perfil verificado</span></div>' +
+      '<div class="precio"><small>Consulta</small><b>' + p.price + '</b></div></div>' +
+      '<div class="agenda' + (abierto ? ' abierta' : '') + '"><div class="agenda-cab"><button type="button" class="etq desplegar" data-desplegar aria-expanded="' + abierto + '">Horarios disponibles' + svg(IC.chev, 16) + '</button>' + (abierto ? '<div class="dias" role="group" aria-label="Día">' + dias + '</div>' : '') + '</div>' + (abierto ? horas : '') + '</div>' +
+      reserva +
+      '<div class="res-pie"><span class="prox">Próxima cita: <b>' + proximo(p) + '</b></span><a class="perfil" href="Directorio_Perfil.html">Ver perfil ' + svg(IC.arrow, 13) + '</a></div></article>';
+  }
+  function tarjetaLugar(p, i) {
+    var c = COLOR[p.cat];
+    return '<article class="res' + (S.foco === p.name ? ' foco' : '') + '" data-id="' + esc(p.name) + '" style="--i:' + (i * 0.06) + 's">' +
+      '<div class="res-top"><span class="ico-lugar" style="background:' + c[0] + ';color:' + c[1] + '">' + svg(IC[ICAT[p.cat]], 26) + '</span>' +
+      '<div><h3>' + esc(p.name) + '</h3><p class="rubro">' + esc(p.kind) + '</p>' +
+      '<p class="donde">' + svg(IC.pin, 14) + '<span>' + esc(p.addr) + ' · ' + p.dist + '</span></p></div>' +
+      '<span class="estado">' + (p.h24 ? 'Abierto 24/7' : 'Abierto ahora') + '</span></div>' +
+      '<div class="datos"><p class="dato">' + svg(IC.clock, 14) + '<span>' + horarioLugar(p) + '</span></p>' +
+      (p.tags.length ? '<div class="etiquetas">' + p.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="acciones-lugar"><a class="btn btn-line" href="tel:+50522000000"><span>Llamar</span><span class="flecha">' + svg(IC.phone, 14) + '</span></a>' +
+      '<a class="btn btn-mint" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + p.addr) + '"><span>Cómo llegar</span>' + flecha + '</a></div></article>';
+  }
+
+  function pintar(animar) {
+    var cat = CATS.filter(function (c) { return c[0] === S.cat; })[0];
+    var r = resultados(), pros = S.cat === 'esp';
+    $('#titulo').innerHTML = cat[1] + ' <em>cerca de ti</em>';
+    $('#q').placeholder = cat[3];
+    $('#cuenta').textContent = pros
+      ? r.length + (r.length === 1 ? ' profesional disponible' : ' profesionales disponibles') + ' esta semana'
+      : r.length + (r.length === 1 ? ' lugar encontrado' : ' lugares encontrados') + ' · ordenados por ' + (S.orden === 'az' ? 'nombre' : 'distancia');
+    $('#cats').innerHTML = CATS.map(function (c) {
+      var n = c[0] === 'esp' ? PROS.length : LUGARES.filter(function (l) { return l.cat === c[0]; }).length;
+      return '<button type="button" class="cat" data-cat="' + c[0] + '" aria-pressed="' + (S.cat === c[0]) + '">' + c[1] + '<span class="n">' + n + '</span></button>';
+    }).join('');
+    var chips = pros ? [['', 'Todas']].concat(PROS.map(function (p) { return [p.spec, p.corto]; }))
+      : S.cat === 'far' ? [['', 'Todas'], ['24', 'Abiertas 24/7'], ['dom', 'Entrega a domicilio']] : S.cat === 'urg' ? [['', 'Todas']] : [['', 'Todas'], ['24', 'Abiertas 24/7']];
+    $('#chips').innerHTML = chips.map(function (c) { return '<button type="button" class="chip" data-filtro="' + esc(c[0]) + '" aria-pressed="' + (S.filtro === c[0]) + '">' + c[1] + '</button>'; }).join('');
+    $('#orden span').innerHTML = 'Ordenar: <b>' + (S.orden === 'az' ? 'Nombre A–Z' : (pros ? 'Relevancia' : 'Distancia')) + '</b>';
+
+    var lista = $('#lista');
+    lista.innerHTML = r.length ? r.map(pros ? tarjetaPro : tarjetaLugar).join('')
+      : '<div class="vacio"><h3>Sin resultados</h3><p>Prueba con otra especialidad, ciudad o filtro.</p><button type="button" class="btn btn-line" data-limpiar><span>Limpiar búsqueda</span>' + flecha + '</button></div>';
+    if (!animar) lista.querySelectorAll('.res').forEach(function (a) { a.style.animation = 'none'; });
+
+    $('#pines').innerHTML = r.map(function (p) {
+      var id = idDe(p), on = S.foco === id;
+      var cara = pros ? '<img src="' + p.img + '" alt="">' + p.price
+        : '<span class="pi" style="background:' + COLOR[p.cat][0] + ';color:' + COLOR[p.cat][1] + '">' + svg(IC[ICAT[p.cat]], 16) + '</span>' + esc(p.name.replace(/^(Farmacia|Laboratorio Clínico|Centro de|Centro|Clínica|Hospital) /, ''));
+      return '<button type="button" class="pin' + (on ? ' foco' : '') + '" data-id="' + esc(id) + '" aria-label="' + esc(p.name) + '" data-lng="' + lng(p) + '" data-lat="' + lat(p) + '">' + cara + '</button>';
+    }).join('');
+
+    var f = r.filter(function (p) { return idDe(p) === S.foco; })[0];
+    $('#ficha').innerHTML = f ? '<div class="mapa-ui ficha">' + (pros ? '<img src="' + f.img + '" alt="">' : '<span class="pi" style="background:' + COLOR[f.cat][0] + ';color:' + COLOR[f.cat][1] + '">' + svg(IC[ICAT[f.cat]], 22) + '</span>') +
+      '<div><b>' + esc(f.name) + '</b><small>' + (pros ? esc(f.spec) + ' · ' + proximo(f) : esc(f.addr) + ' · ' + f.dist) + '</small></div><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">' + svg(IC.x, 16) + '</button></div>' : '';
+    posicionar();
+    if (animar) encuadrar(r);
+    vista();
+  }
+
+  // Resaltar sin volver a pintar todo (al pasar el mouse)
+  function resaltar(id) {
+    document.querySelectorAll('.pin').forEach(function (p) { p.classList.toggle('foco', p.getAttribute('data-id') === (id || S.foco)); });
+  }
+  function enfocar(id, desdeMapa) {
+    S.foco = id; pintar(false);
+    var card = document.querySelector('.res[data-id="' + CSS.escape(id) + '"]');
+    if (card && desdeMapa) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    var pin = document.querySelector('.pin[data-id="' + CSS.escape(id) + '"]');
+    if (pin && gl && !desdeMapa) gl.easeTo({ center: [+pin.getAttribute('data-lng'), +pin.getAttribute('data-lat')], duration: 600 });
+  }
+
+  // ---------- Eventos de la lista ----------
+  $('#buscar').addEventListener('submit', function (e) {
+    e.preventDefault(); S.q = $('#q').value; S.city = $('#ciudad').value; S.foco = null; pintar(true);
+    var n = resultados().length; avisar(n ? 'Mostrando ' + n + (n === 1 ? ' resultado' : ' resultados') : 'Sin resultados para esa búsqueda');
+  });
+  $('#q').addEventListener('input', function () { S.q = this.value; pintar(false); });
+  $('#ciudad').addEventListener('input', function () { S.city = this.value; pintar(false); });
+  $('#orden').addEventListener('click', function () { S.orden = S.orden === 'az' ? 'rel' : 'az'; pintar(true); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-desplegar],[data-cat],[data-filtro],[data-dia],[data-hora],[data-quitar],[data-confirmar],[data-limpiar],[data-cerrar],.pin');
+    if (!t) return;
+    var card = t.closest('.res'), id = card && card.getAttribute('data-id');
+    if (t.hasAttribute('data-desplegar')) { S.abierto[id] = !S.abierto[id]; pintar(false); }
+    else if (t.hasAttribute('data-cat')) { S.cat = t.getAttribute('data-cat'); S.filtro = ''; S.foco = null; S.q = ''; $('#q').value = ''; pintar(true); }
+    else if (t.hasAttribute('data-filtro')) { S.filtro = t.getAttribute('data-filtro'); S.foco = null; pintar(true); }
+    else if (t.hasAttribute('data-dia')) { S.dia[id] = +t.getAttribute('data-dia'); S.foco = id; pintar(false); }
+    else if (t.hasAttribute('data-hora')) { S.sel = { pro: id, dia: S.dia[id] || 0, t: t.getAttribute('data-hora') }; S.hecho[id] = false; S.foco = id; pintar(false); }
+    else if (t.hasAttribute('data-quitar')) { S.sel = null; pintar(false); }
+    else if (t.hasAttribute('data-confirmar')) { S.hecho[id] = true; pintar(false); avisar('¡Listo! Te enviamos la confirmación por correo'); }
+    else if (t.hasAttribute('data-limpiar')) { S.q = S.city = S.filtro = ''; $('#q').value = $('#ciudad').value = ''; pintar(true); }
+    else if (t.hasAttribute('data-cerrar')) { S.foco = null; pintar(false); }
+    else if (t.classList.contains('pin')) { if (!arrastre.movio) { if (S.cat === 'esp') { location.href = 'Directorio_Perfil.html'; return; } enfocar(t.getAttribute('data-id'), true); } } // un especialista lleva a su perfil
+  });
+  $('#lista').addEventListener('mouseover', function (e) { var c = e.target.closest('.res'); resaltar(c && c.getAttribute('data-id')); });
+  $('#lista').addEventListener('mouseleave', function () { resaltar(null); });
+
+  // ---------- Mapa real (MapLibre + OpenStreetMap) con los colores de Vibinet ----------
+  var mapa = $('#mapa'), pines = $('#pines'), arrastre = { movio: false }, gl = null, glListo = false;
+  var COLORES = {
+    oscuro: {
+      tierra: '#0B3B55', urbano: '#0D4560', verde: '#0C4A4F', parque: '#0F5A55', agua: '#146F8B', edificio: '#10506C',
+      calle: '#1A5C7A', calle2: '#23708F', principal: '#2F86A6', autopista: '#4FA5BF', borde: '#083048', pista: '#1A5C7A',
+      texto: '#B8C9D0', textoFuerte: '#FFFFFF', textoAgua: '#8ED3E0', halo: '#083048', limite: '#3A7C97', hospital: '#12566A'
+    },
+    claro: {
+      tierra: '#EAF5F2', urbano: '#E1F0EE', verde: '#CFEBDD', parque: '#BFE6D2', agua: '#A6D8E4', edificio: '#D5E6EA',
+      calle: '#FFFFFF', calle2: '#FFFFFF', principal: '#FFFFFF', autopista: '#FFFFFF', borde: '#BCD3D8', pista: '#F6FBFA',
+      texto: '#35606A', textoFuerte: '#083048', textoAgua: '#146F8B', halo: '#F7FDFA', limite: '#8FB3BE', hospital: '#D3F0EA'
+    }
+  };
+  var ESTILO_URL = 'https://tiles.openfreemap.org/styles/liberty';
+  var estiloBase = null;
+
+  // Toma el estilo "liberty" y le cambia cada color por la paleta; quita lo que estorba (transporte, POI, 3D)
+  function estilo(P) {
+    var st = JSON.parse(JSON.stringify(estiloBase));
+    delete st.sources.natural_earth;
+    st.layers = st.layers.filter(function (l) {
+      return !/^(natural_earth|building-3d|poi_|road_one_way|road_shield|highway-shield|.*rail|.*transit|boundary_3|boundary_disputed|waterway_line_label)/.test(l.id);
+    });
+    st.layers.forEach(function (l) {
+      var id = l.id, pt = l.paint = l.paint || {};
+      function fill(c) { pt['fill-color'] = c; delete pt['fill-pattern']; }
+      function line(c) { pt['line-color'] = c; }
+      if (l.type === 'background') pt['background-color'] = P.tierra;
+      else if (l.type === 'fill') {
+        if (id === 'water') fill(P.agua);
+        else if (id === 'park') fill(P.parque);
+        else if (/landcover|landuse_(pitch|track|cemetery)/.test(id)) fill(P.verde);
+        else if (id === 'landuse_residential') fill(P.urbano);
+        else if (id === 'landuse_hospital') fill(P.hospital);
+        else if (id === 'landuse_school') fill(P.urbano);
+        else if (/^aeroway/.test(id)) fill(P.pista);
+        else if (id === 'building') { fill(P.edificio); pt['fill-outline-color'] = P.edificio; }
+        else if (id === 'road_area_pattern') pt['fill-opacity'] = 0;
+      } else if (l.type === 'line') {
+        if (/^waterway/.test(id)) line(P.agua);
+        else if (id === 'park_outline') { line(P.parque); pt['line-opacity'] = 0.5; }
+        else if (/^boundary/.test(id)) line(P.limite);
+        else if (/casing/.test(id)) line(P.borde);
+        else if (/motorway/.test(id)) line(P.autopista);
+        else if (/trunk_primary/.test(id)) line(P.principal);
+        else if (/secondary_tertiary/.test(id)) line(P.calle2);
+        else if (/^aeroway/.test(id)) line(P.calle);
+        else line(P.calle);
+      } else if (l.type === 'symbol') {
+        var agua = /water/.test(id), fuerte = /label_(city|state|country)/.test(id);
+        pt['text-color'] = agua ? P.textoAgua : fuerte ? P.textoFuerte : P.texto;
+        pt['text-halo-color'] = P.halo; pt['text-halo-width'] = 1.6; pt['text-halo-blur'] = 0.4;
+        delete pt['icon-color'];
+      }
+    });
+    return st;
+  }
+  var esClaro = function () { return document.documentElement.getAttribute('data-tema') === 'claro'; };
+
+  function posicionar() {
+    if (!gl) return;
+    pines.querySelectorAll('.pin').forEach(function (b) {
+      var q = gl.project([+b.getAttribute('data-lng'), +b.getAttribute('data-lat')]);
+      b.style.left = q.x + 'px'; b.style.top = q.y + 'px';
+    });
+  }
+  // Encuadra el mapa en los resultados (o en toda la zona si no hay ninguno)
+  function encuadrar(lista) {
+    if (!gl || !mapa.clientWidth) return;
+    var r = lista || resultados();
+    if (!r.length) { gl.easeTo({ center: [-86.17, 12.05], zoom: 10.2, duration: 600 }); return; }
+    var b = new maplibregl.LngLatBounds();
+    r.forEach(function (p) { b.extend([+lng(p), +lat(p)]); });
+    gl.fitBounds(b, { padding: { top: 90, bottom: 90, left: 90, right: 90 }, maxZoom: 13, duration: 800 });
+  }
+
+  function iniciarMapa() {
+    if (!window.maplibregl) { mapa.classList.add('sin-mapa'); return; }
+    fetch(ESTILO_URL).then(function (r) { return r.json(); }).then(function (js) {
+      estiloBase = js;
+      gl = new maplibregl.Map({
+        container: 'mapabase', style: estilo(COLORES[esClaro() ? 'claro' : 'oscuro']), center: [-86.17, 12.05], zoom: 10.2,
+        minZoom: 8, maxZoom: 17, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false
+      });
+      gl.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
+      gl.on('move', posicionar);
+      gl.on('resize', posicionar);
+      gl.on('dragstart', function () { arrastre.movio = true; });
+      gl.on('dragend', function () { setTimeout(function () { arrastre.movio = false; }, 0); });
+      gl.on('load', function () { glListo = true; posicionar(); encuadrar(); });
+      // Si cambian el modo claro/oscuro, se vuelve a colorear el mapa
+      addEventListener('vibinet-tema', function () { gl.setStyle(estilo(COLORES[esClaro() ? 'claro' : 'oscuro'])); });
+      addEventListener('resize', function () { gl.resize(); });
+    }).catch(function () { mapa.classList.add('sin-mapa'); });
+  }
+  $('#mas').addEventListener('click', function () { if (gl) gl.zoomIn({ duration: 400 }); });
+  $('#menos').addEventListener('click', function () { if (gl) gl.zoomOut({ duration: 400 }); });
+  $('#zona').addEventListener('click', function () { avisar('Resultados actualizados para esta zona'); });
+
+  // ---------- Celular: lista o mapa ----------
+  var enMapa = false;
+  function vista() {
+    document.body.classList.toggle('ver-mapa', enMapa);
+    $('#vista').innerHTML = enMapa ? svg(IC.lista, 16) + 'Ver lista' : svg(IC.mapa, 16) + 'Ver mapa';
+    if (enMapa && gl) setTimeout(function () { gl.resize(); posicionar(); }, 0);
+  }
+  $('#vista').addEventListener('click', function () { enMapa = !enMapa; vista(); });
+
+  // Menú del celular
+  var burger = $('.burger');
+  if (burger) burger.addEventListener('click', function () { var a = document.body.classList.toggle('menu-abierto'); burger.setAttribute('aria-expanded', a); });
+
+  pintar(true);
+  iniciarMapa();
+  requestAnimationFrame(function () { document.body.classList.add('listo'); });
+})();
+</script>
+
+</body>
+</html>
