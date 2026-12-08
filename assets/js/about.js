@@ -16,7 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let curtT;
   curts.forEach((it) => {
     const tab = it.querySelector(".cv-curt__tab");
-    tab.addEventListener("click", () => openCurt(it));
+    // en iPad y celular (franjas apiladas) tocar la abierta la cierra: se pueden cerrar todas
+    tab.addEventListener("click", () => {
+      if (it.classList.contains("is-open") && matchMedia("(max-width: 860px)").matches) {
+        it.classList.remove("is-open"); tab.setAttribute("aria-expanded", "false");
+      } else openCurt(it);
+    });
     if (matchMedia("(hover: hover) and (min-width: 861px)").matches) {
       it.addEventListener("pointerenter", () => { clearTimeout(curtT); curtT = setTimeout(() => openCurt(it), 160); });
       it.addEventListener("pointerleave", () => clearTimeout(curtT));

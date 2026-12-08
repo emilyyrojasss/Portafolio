@@ -2,6 +2,9 @@
    hola, mazo de cartas, herramientas, proyectos, referentes, contacto y pie. */
 (() => {
   const D = window.ER, P = D.proyectos, reduce = D.reduce;
+  // "Descargar CV": se oculta mientras el PDF no esté en assets/cv/ (así nunca queda un enlace roto)
+  const cvLink = document.getElementById("cvLink");
+  if (cvLink) fetch(cvLink.getAttribute("href"), { method: "HEAD" }).then((r) => { if (!r.ok) cvLink.hidden = true; }).catch(() => { cvLink.hidden = true; });
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s) => document.querySelector(s);
   const byslug = (s) => P.find((p) => p.slug === s);
@@ -352,11 +355,11 @@
 
   /* ---------- Proyectos ---------- */
   const OBRAS = [
-    ["eatsy", "Eatsy", "Rediseño Web", "var(--h-frambuesa)", "cover-eatsy.jpg?v=3"],
-    ["yellowmaps", "Yellowmaps", "Diseño integral de producto digital", "var(--h-naranja)", "cover-yellowmaps.jpg"],
-    ["sybe", "Sybe", "Rediseño Web", "var(--h-oliva)", "cover-sybe.jpg"],
-    ["a3-sports", "A3Sports", "Diseño integral de producto digital", "var(--h-baya)", "cover-a3sports.jpg"],
-    ["vibinet", "Vibinet", "Diseño integral de producto digital", "var(--h-lavanda)", "cover-vibinet.jpg"]
+    ["eatsy", "Eatsy", "Rediseño Web", "var(--h-frambuesa)", "home-eatsy.jpg"],
+    ["yellowmaps", "Yellowmaps", "Diseño integral de producto digital", "var(--h-naranja)", "home-yellowmaps.jpg"],
+    ["sybe", "Sybe", "Rediseño Web", "var(--h-oliva)", "home-sybe.jpg?v=2"],
+    ["a3-sports", "A3Sports", "Diseño integral de producto digital", "var(--h-baya)", "home-a3sports.jpg"],
+    ["vibinet", "Vibinet", "Diseño integral de producto digital", "var(--h-lavanda)", "home-vibinet.jpg?v=2"]
   ];
   $("#obras").innerHTML = OBRAS.map(([slug, n, t, c, img]) => `
     <a class="h-obra h-rv" href="${slug}.html" style="--c:${c}">
@@ -368,7 +371,7 @@
       <span class="h-obra__img" aria-hidden="true">
         <span><img src="assets/img/mockups/cover-yellowmaps-wide.jpg" alt="" loading="lazy"></span>
         <span><img src="assets/img/mockups/cover-vibinet.jpg" alt="" loading="lazy"></span>
-        <span><img src="assets/img/mockups/cover-leapmotor.jpg" alt="" loading="lazy"></span>
+        <span><img src="assets/img/mockups/home-leapmotor.jpg" alt="" loading="lazy"></span>
       </span>
       <span class="h-obra__mas">${D.t("ver más proyectos")}</span>
     </a>`;

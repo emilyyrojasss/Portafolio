@@ -2019,6 +2019,7 @@ body::after {
 .cv-hero__copy p { margin: 0 0 1.35em; font-size: clamp(1rem, 1.9vw, 1.7rem); line-height: 1.45; max-width: 20.5em; }
 .cv-hero__copy b { font-weight: 700; }
 /* Imagen exportada de Canva tal cual (panel baya + flor + foto); la mano cruza un poquito al lado frambuesa */
+.cv-hero__pic { display: contents; }
 .cv-hero__img { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none; }
 
 /* 2 · Intro */
@@ -2175,7 +2176,9 @@ body::after {
   .cv-curt__meta { margin: 0; }
   .cv-curt__org { max-width: none; }
   .cv-curt__cred { grid-area: auto; }
-  .cv-curt__pic { aspect-ratio: 323 / 219; }
+  /* el certificado entero, sin recortar (antes el marco fijo 323/219 le cortaba arriba y abajo) */
+  .cv-curt__pic { aspect-ratio: auto; }
+  .cv-curt__pic img { height: auto; object-fit: contain; }
   .cv-curt.is-open:not(:last-child) .cv-curt__panel { padding-right: 22px; padding-bottom: calc(26px + var(--r)); }
 }
 
@@ -2334,7 +2337,9 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .ft a { color: inherit; text-decoration: none; transition: color .25s; }
 .ft a:hover, .ft__col a[aria-current] { color: #E3A73E; }
 .ft__iso { position: absolute; z-index: -1; left: -.3%; top: -6.5%; width: 28vw; height: auto; fill: #fff; stroke: #fff; stroke-width: 4; stroke-linejoin: round; opacity: .1; overflow: visible; pointer-events: none; }
-.ft__name { margin: .35vw 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.98vw; line-height: 1; letter-spacing: .03em; }
+.ft__by { margin: .35vw 0 0; }
+.ft__pre { margin: 0 0 .6vw; font-family: var(--font-body); font-weight: 400; font-size: max(.95vw, 9px); line-height: 1; letter-spacing: .01em; opacity: .85; }
+.ft__name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.98vw; line-height: 1; letter-spacing: .03em; }
 .ft__col { display: flex; flex-direction: column; align-items: flex-start; padding-top: 1.25vw; }
 .ft__k { margin: 0 0 1.58vw; font-family: var(--font-display); font-weight: 700; font-size: 1.54vw; line-height: 1; }
 .ft__col a { font-size: max(.83vw, 9px); font-weight: 400; line-height: 1.4; }
@@ -2347,7 +2352,9 @@ body, button, input, textarea, select { font-family: var(--font-body); }
   /* iPad vertical y celular: misma composición que en compu, solo escalada */
   .ft { height: auto; grid-template-columns: 1fr auto auto; column-gap: max(3vw, 22px); row-gap: 14px;
     padding: max(4.3vw, 28px) 4.6vw calc(16.3vw * .72 + 22px); }
+  .ft__by { margin: 0; }
   .ft__name { margin: 0; font-size: max(1.98vw, 13px); }
+  .ft__pre { margin-bottom: 6px; font-size: max(1.1vw, 9.5px); }
   .ft__col { grid-row: 1 / 3; padding-top: 0; }
   .ft__k { margin-bottom: 8px; font-size: max(1.54vw, 11px); }
   .ft__col a { font-size: max(1.2vw, 10px); }
@@ -2366,17 +2373,21 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .ct-sel::after { right: clamp(26px, 2.85vw, 42px); width: 10px; height: 10px; border-color: #fff; border-width: 0 1.5px 1.5px 0; }
 
 /* ---------- "¿tienes algo en mente?" único (réplica del Canva) — medidas a 1558px de ancho ---------- */
-.mt { position: relative; overflow: hidden; isolation: isolate; background: #E35602; color: #fff; text-align: center;
+/* el color de fondo y de la flor cambia por página; todo lo demás es igual en todas */
+.mt { --mt-bg: #E35602; --mt-flor: #CC4F04; --mt-pill: #E3A73E; }
+.pg .mt { --mt-bg: #D4C10F; --mt-flor: #C2B00B; --mt-pill: #E35602; }  /* Proyectos: amarillo oliva de la paleta */
+.cv .mt { --mt-bg: #800244; --mt-flor: #6A0138; }  /* Sobre mí: baya */
+.mt { position: relative; overflow: hidden; isolation: isolate; background: var(--mt-bg); color: #fff; text-align: center;
   display: flex; flex-direction: column; align-items: center; padding: 5.3vw var(--gutter) 5.1vw; font-family: var(--font-body); }
 .mt__flor { position: absolute; z-index: -1; left: 50%; top: 0; height: 100%; aspect-ratio: 1480 / 1068; translate: -50% 0;
-  background: #CC4F04; -webkit-mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat; mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat; pointer-events: none; }
+  background: var(--mt-flor); -webkit-mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat; mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat; pointer-events: none; }
 .mt .mt__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 4.36vw; line-height: 1; letter-spacing: -.01em !important; }
 .mt .mt__text { margin: 2.4vw 0 0; font-size: 1.95vw; font-weight: 400; line-height: 1; }
 .mt__pill { margin-top: 1.75vw; display: inline-flex; align-items: center; justify-content: center; gap: .75em; letter-spacing: .01em;
-  width: 15.53vw; height: 4.04vw; border-radius: 999px; background: #E3A73E; color: #fff; text-decoration: none;
+  width: 15.53vw; height: 4.04vw; border-radius: 999px; background: var(--mt-pill); color: #fff; text-decoration: none;
   font-family: var(--font-display); font-weight: 700; font-size: 1.85vw; transition: transform .35s var(--ease-out), background .3s, color .3s; }
 .mt__pill svg { width: .72em; height: .72em; stroke-width: 3.4; transition: transform .35s var(--ease-out); }
-.mt__pill:hover { background: #fff; color: #E35602; transform: translateY(-2px); }
+.mt__pill:hover { background: #fff; color: var(--mt-bg); transform: translateY(-2px); }
 .mt__pill:hover svg { transform: translateX(4px); }
 .mt__pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 900px) {
@@ -2754,7 +2765,7 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .nav-sheet .nav-sheet__talk { transition: background-color .25s; }
 .nav-sheet .nav-sheet__talk:hover { background: color-mix(in srgb, var(--turquesa), #000 var(--hover-dark)); }
 /* "¿tienes algo en mente?" */
-.mt__pill:hover { background: color-mix(in srgb, #E3A73E, #000 var(--hover-dark)); color: #fff; transform: none; }
+.mt__pill:hover { background: color-mix(in srgb, var(--mt-pill), #000 var(--hover-dark)); color: #fff; transform: none; }
 .mt__pill:hover svg { transform: none; }
 /* contacto (fondo fucsia, botones con borde blanco y fondo transparente → se oscurecen sobre el fucsia) */
 .ct-send:hover, .ct-send:focus-visible,
@@ -2943,3 +2954,289 @@ body, button, input, textarea, select { font-family: var(--font-body); }
   .pg-obra__name { margin-top: 8px; font-size: .85rem; }
   .pg-obra__tag { font-size: .85rem; line-height: 1.25; }
 }
+
+/* 5f · Certificaciones en iPad y celular (12-07): cada franja lleva una flechita a la derecha que apunta hacia abajo
+   (se abre hacia abajo) y gira hacia arriba cuando está abierta; tocar la abierta la cierra, así se pueden cerrar todas. */
+@media (max-width: 860px) {
+  .cv-curt__tab::after { content: ""; position: absolute; right: 26px; top: calc(32px - 8px); width: 10px; height: 10px;
+    border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; border-radius: 1px; rotate: 45deg;
+    transition: rotate .45s var(--ease-out), translate .45s var(--ease-out); }
+  .cv-curt.is-open .cv-curt__tab::after { rotate: -135deg; translate: 0 5px; }
+}
+@media (max-width: 760px) {
+  .cv-curt__tab::after { top: calc(25px - 8px); right: 22px; }
+}
+
+/* 5g · "AI & Beyond" en iPad y celular (12-07): una sola columna ordenada. El título y los dos párrafos comparten el
+   mismo borde izquierdo; el primero es la entrada (un poco más grande, sin salto forzado) y el segundo el detalle,
+   con el mismo ancho de lectura para que no quede uno angosto y otro ancho. */
+@media (max-width: 860px) {
+  .cv-ai { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .cv-ai__title { justify-self: start; }
+  .cv-ai p { max-width: 34em; text-align: left; text-wrap: pretty; }
+  .cv-ai .cv-ai__left { max-width: 22em; font-size: clamp(1.2rem, 3.4vw, 1.55rem); line-height: 1.38; text-wrap: balance; }
+  .cv-ai__left br { display: none; }
+  .cv-ai .cv-ai__right { font-size: clamp(1rem, 2.3vw, 1.15rem); line-height: 1.6; }
+}
+@media (max-width: 760px) {
+  .cv-ai { row-gap: 14px; }
+  .cv-ai__title { margin-bottom: 10px !important; }
+}
+
+/* 5h · skills (12-07): Berthold Block dibuja "skills:" más abajo dentro de su caja, así que el carrusel se veía
+   más arriba. Se baja un poquito (en em, sigue el tamaño en todas las pantallas) para que quede centrado ópticamente. */
+.cv-band .band__track > span { translate: 0 .2em; }
+
+/* 5i · Hero de Sobre mí en celular (12-07): la foto ya no queda chiquita en la esquina. Ocupa todo el ancho
+   (el panel vino de lado a lado, con la mano saliendo al fucsia como en compu) y queda pegada al texto. */
+@media (max-width: 760px) {
+  .cv-hero__copy { padding-bottom: 8px; }
+  /* foto propia para celular (su export de Canva 1080×1350): la cabeza sale por encima del panel vino */
+  .cv-hero__pic { display: contents; }
+  .cv-hero__img { display: block; width: 100%; max-width: 560px; height: auto; justify-self: center; margin-top: -9vw; }
+}
+
+/* 5j · Intro de Sobre mí en celular (12-07): las tarjetas más grandes y centradas (son la imagen protagonista),
+   menos aire entre foto y texto, y el párrafo CENTRADO (12-07, ella lo pidió) con medida cómoda y líneas parejas. */
+@media (max-width: 760px) {
+  .cv-intro { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 36px var(--gutter) 56px; gap: 22px; }
+  .cv-cards { width: 86%; max-width: 360px; margin-left: 4%; } /* las tarjetas están inclinadas a la derecha: se corre apenas para centrarlas a la vista */
+  /* justificado con la última línea centrada, y más aire a los lados */
+  .cv-intro__text { justify-self: center; max-width: 26em; padding: 0 clamp(14px, 5vw, 28px); text-align: justify; text-align-last: center;
+    hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 2; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 2;
+    word-spacing: -.02em; font-size: .92rem; line-height: 1.6; text-wrap: wrap; }
+}
+
+/* 5k · "¿cómo llegué hasta aquí?" (12-07, compu, iPad y celular): justificado con la última línea centrada,
+   igual que la intro en celular. Corte de palabras solo en las largas para que no queden huecos. */
+.cv-story p { text-align: justify; text-align-last: center; hyphens: auto; -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 2; text-wrap: wrap; }
+.cv-story p br { display: none; }
+@media (max-width: 760px) {
+  .cv-story p { max-width: 28em; font-size: .92rem; line-height: 1.6; padding: 0; }
+}
+
+/* Textos centrados → justificados con la última línea centrada (site.js pone .txt-just) */
+/* (12-07) retícula de lectura: todo texto centrado tiene el MISMO ancho máximo (--measure), centrado en su columna,
+   así ningún párrafo se ve más ancho que otro. Más angostos (tarjetas, columnas) se quedan como están. */
+:root { --measure: 60ch; }
+.txt-just { text-align: justify !important; text-align-last: center; max-width: min(100%, var(--measure)) !important; margin-inline: auto !important; }
+/* Ficha editorial: más contexto sin saturar — datos arriba + detalles que se abren en el punto activo */
+.pp-ed__meta { display: flex; flex-wrap: wrap; gap: .8vw 3vw; margin: 0 0 2vw; }
+.pp-ed__meta p { display: flex; flex-direction: column; gap: 2px; margin: 0; font-weight: 700; font-size: max(1vw, .9rem); color: #2b2b2b; }
+.pp-ed__meta span { font-weight: 400; font-size: .85em; opacity: .6; }
+.pp-ed__meta a { border-bottom: 1.5px solid currentColor; color: var(--p-acc); }
+.pp-ed__more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: 0fr; overflow: hidden; }
+.pp-ed__more { max-height: 0; opacity: 0; transition: max-height .6s var(--ease-out), opacity .4s, margin .6s var(--ease-out); }
+.pp-ed__list li.is-on .pp-ed__more { max-height: 12em; opacity: 1; margin-top: .9em; }
+.pp-ed__more li { all: unset; display: flex; gap: .6em; align-items: baseline; font-size: max(.95vw, .86rem); line-height: 1.5; color: #555; }
+.pp-ed__more li::before { content: ""; flex: none; width: .42em; height: .42em; border-radius: 50%; background: var(--p-acc); translate: 0 -.1em; }
+@media (max-width: 760px) { .pp-ed__more { max-height: none; opacity: 1; margin-top: .7em; } }
+/* el recorrido del iPhone llega justo al final de la landing, sea cual sea el ancho del celular */
+.pp-scroll__vp { container-type: inline-size; }
+@keyframes pp-recorre { 0%, 4% { transform: translateY(0); } 96%, 100% { transform: translateY(calc(-100% + 100cqw * 844 / 390)); } }
+/* Ficha editorial: a la derecha solo el celular con el prototipo, centrado junto a la lista */
+.pp-ed { align-items: center; }
+.pp-ed__list { position: static; }
+.pp-ed__device { display: grid; place-items: center; }
+.pp-ed__device .pp-scroll { width: min(330px, 26vw); }
+.pp-ed__list li { transition: opacity .45s var(--ease-out); }
+@media (max-width: 760px) { .pp-ed__device .pp-scroll { width: min(300px, 72vw); } }
+/* franja de estado del iPhone: la isla ya no tapa el menú del prototipo */
+.pp-ed__device .pp-scroll__vp { padding-top: 13%; background: #f6f7fb; }
+.pp-ed__device .pp-scroll__vp img { animation-name: pp-recorre-ed; }
+@keyframes pp-recorre-ed { 0%, 4% { transform: translateY(0); } 96%, 100% { transform: translateY(calc(-100% + 100cqw * 844 / 390 - 13cqw)); } }
+/* Celular = el mockup de referencia de Emily: marco fino morado titanio, bisel negro delgado,
+   botones laterales (acción + volumen a la izquierda, encendido a la derecha) y sombra en el piso */
+.pp-scroll, .pp-phone { padding: 8px; border-radius: 48px; background: #121212;
+  box-shadow: 0 0 0 1px #2e2230, 0 0 0 4.5px #7a6577, 0 0 0 6px #4b3a49,
+              0 48px 26px -30px rgba(0, 0, 0, .38), 0 26px 50px -30px rgba(0, 0, 0, .25); }
+.pp-scroll .pp-scroll__vp, .pp-phone .dev-vp { border-radius: 40px; }
+.pp-scroll::before, .pp-scroll::after, .pp-phone::before, .pp-phone::after { content: ""; position: absolute; width: 3px; box-shadow: none; }
+.pp-scroll::before, .pp-phone::before { left: -9px; top: 16%; height: 24.5%; border-radius: 2px 0 0 2px;
+  background: linear-gradient(#6f5b6c 0 13%, transparent 13% 30.6%, #6f5b6c 30.6% 61%, transparent 61% 69%, #6f5b6c 69% 100%); }
+.pp-scroll::after, .pp-phone::after { right: -9px; top: 25.7%; height: 12%; border-radius: 0 2px 2px 0; background: #6f5b6c; }
+.pp-scroll .pp-phone__island, .pp-phone .pp-phone__island { top: 18px; width: 23%; height: 22px; border-radius: 12px; background: #050505; }
+/* Compu = el mockup de referencia de Emily (MacBook gris de frente): su foto es el marco, con la pantalla
+   recortada (laptop-frame.png); el sitio vive detrás, ajustado exacto al hueco de la pantalla */
+.pp-laptop { position: relative; width: min(68vw, 900px); aspect-ratio: 872 / 603; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .18)); }
+.pp-laptop__lid { position: absolute; left: 10.78%; top: 4.643%; width: 78.44%; height: 68.988%; margin: 0; padding: 0; border-radius: 0; background: #000; box-shadow: none; }
+.pp-laptop__lid .dev-vp { aspect-ratio: auto; width: 100%; height: 100%; border-radius: 0; }
+.pp-laptop__frame { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 760px) { .pp-laptop { width: 100%; } }
+/* "Próximo proyecto": la tarjeta de siempre, pero sobre fondo blanco */
+.pp-nextwrap { background: #fff; }
+/* sombra de contacto en el piso: los mockups se ven apoyados, más reales */
+.pp-laptop { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .14)); }
+.pp-laptop::after { content: ""; position: absolute; z-index: -1; left: 3%; right: 3%; bottom: -4.5%; height: 9%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .42), rgba(0, 0, 0, .14) 55%, transparent 100%); filter: blur(6px); }
+.pp-scroll, .pp-phone { box-shadow: 0 0 0 1px #2e2230, 0 0 0 4.5px #7a6577, 0 0 0 6px #4b3a49,
+  0 62px 24px -38px rgba(0, 0, 0, .5), 0 40px 60px -30px rgba(0, 0, 0, .28); }
+/* compu / cel: píldora sólida del portafolio (Berthold, sin contorno) con un indicador que se desliza */
+.pp-tabs { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 5px; border: 0;
+  background: color-mix(in srgb, var(--p-ink) 16%, transparent); }
+.pp-tabs::before { content: ""; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 99px;
+  background: var(--p-ink); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .45); transition: translate .5s var(--ease-out); }
+.pp-tabs:has([data-target="mobile"][aria-selected="true"])::before { translate: 100% 0; }
+.pp-tabs button { position: relative; z-index: 1; font: 700 max(1.2vw, .95rem)/1 var(--font-display); letter-spacing: .01em; padding: .7em 2.2em; transition: color .35s; }
+.pp-tabs button[aria-selected="true"] { background: transparent; color: var(--p); }
+.pp-tabs button[aria-selected="false"]:hover { color: color-mix(in srgb, var(--p-ink) 75%, var(--p)); }
+/* el sitio en el celular arranca bajo la barra de estado: la isla ya no tapa su menú */
+.pp-phone .dev-vp { background: #fff; }
+.pp-phone .dev-vp iframe { top: calc(50px * var(--s)); height: calc((100% - 50px * var(--s)) / var(--s)) !important; }
+/* compu = su mockup nuevo en alta (1920px), con su propia sombra semitransparente → sin sombras extra */
+.pp-laptop { width: min(72vw, 1040px); aspect-ratio: 1157 / 819; filter: none; translate: 2.636% 0; }
+.pp-laptop::after { content: none; }
+.pp-laptop__lid { left: 9.939%; top: 3.907%; width: 75.108%; height: 64.469%; }
+@media (max-width: 760px) { .pp-laptop { width: 100%; } }
+/* celulares = sus mockups (iPhone titanio): de frente en la demo, inclinado en la ficha */
+.pp-phone { width: min(330px, 72vw); aspect-ratio: 586 / 1208; padding: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 28px 22px rgba(0, 0, 0, .22)); }
+.pp-phone::before, .pp-phone::after { content: none; }
+.pp-phone .dev-vp { position: absolute; left: 4.437%; top: 1.738%; width: 91.126%; height: 96.44%; aspect-ratio: auto; border-radius: 11% / 5.1%; }
+.pp-phone__frame { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.pp-tilt { position: relative; width: min(440px, 34vw); aspect-ratio: 939 / 1174; filter: drop-shadow(-18px 36px 26px rgba(0, 0, 0, .2)); }
+.pp-tilt__scr { position: absolute; left: 0; top: 0; width: 390px; height: 851px; transform-origin: 0 0; overflow: hidden; border-radius: 56px; background: #f6f7fb; padding-top: 50px; }
+.pp-tilt__scr img { display: block; width: 100%; height: auto; animation: pp-recorre-tilt 38s ease-in-out infinite alternate; }
+.pp-tilt:hover .pp-tilt__scr img { animation-play-state: paused; }
+@keyframes pp-recorre-tilt { 0%, 4% { transform: translateY(0); } 96%, 100% { transform: translateY(calc(-100% + 801px)); } }
+.pp-tilt__frame { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 760px) { .pp-tilt { width: min(380px, 86vw); } }
+@media (prefers-reduced-motion: reduce) { .pp-tilt__scr img { animation: none; } }
+
+/* 5l · "AI & Beyond" en compu (12-08): misma composición del Canva (título a la derecha, entrada a la izquierda,
+   detalle alineado a la derecha) pero más ordenada: menos aire entre título y texto, los dos párrafos arrancan a la
+   misma altura, la entrada un poco más grande y con líneas parejas (sin la palabra suelta), el detalle con medida cómoda. */
+@media (min-width: 861px) {
+  .cv-ai { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: clamp(48px, 8vw, 140px); align-items: start; }
+  .cv-ai__title { margin-bottom: clamp(32px, 3.6vw, 56px) !important; }
+  .cv-skills + .cv-ai { padding-top: clamp(72px, 8vw, 120px); }
+  .cv-ai .cv-ai__left { max-width: 14.5em; font-size: clamp(1.15rem, 1.95vw, 1.8rem); line-height: 1.38; text-wrap: balance; }
+  .cv-ai__left br { display: none; }
+  .cv-ai .cv-ai__right { justify-self: end; max-width: 31em; padding-top: .35em; text-wrap: pretty; }
+}
+
+/* 5m · "AI & Beyond" centrado (12-08, el de dos columnas no le gustó): misma línea que "¿cómo llegué hasta aquí?".
+   Título centrado con su logo como "&", la entrada grande y centrada (líneas parejas), un separador corto,
+   y el detalle justificado con la última línea centrada (site.js lo justifica solo por estar centrado). */
+.cv-ai, .cv-skills + .cv-ai { display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(80px, 9vw, 130px) var(--gutter) clamp(88px, 10vw, 140px); }
+.cv-ai .cv-ai__title { justify-self: auto; margin: 0 0 clamp(24px, 2.6vw, 36px) !important; font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+.cv-ai__title .cv-amp--inline { height: .95em; vertical-align: -.12em; margin: 0 .06em; }
+.cv-ai .cv-ai__left { max-width: 21em; margin: 0; text-align: center; font-size: clamp(1.2rem, 2.1vw, 1.85rem); line-height: 1.35; text-wrap: balance; }
+.cv-ai__left br { display: none; }
+.cv-ai .cv-ai__left::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 3px; margin: clamp(22px, 2.4vw, 34px) auto; background: var(--naranja); }
+.cv-ai .cv-ai__right { justify-self: auto; max-width: 36em; margin: 0; padding: 0; text-align: center; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.6; }
+@media (max-width: 760px) {
+  .cv-ai, .cv-skills + .cv-ai { padding: 56px calc(var(--gutter) + clamp(10px, 4vw, 22px)) 64px; }
+  .cv-ai .cv-ai__left { font-size: 1.15rem; }
+  .cv-ai .cv-ai__right { font-size: .92rem; max-width: 28em; hyphens: auto; -webkit-hyphens: auto; }
+}
+/* celulares: la misma sombra que trae el mockup de la compu (desplazada abajo-derecha, gris suave ~19%) */
+.pp-phone { filter: drop-shadow(22px 26px 14px rgba(0, 0, 0, .19)); }
+.pp-tilt { filter: drop-shadow(26px 30px 16px rgba(0, 0, 0, .19)); }
+/* HERO · título gigante (Eatsy primero): el nombre ocupa todo el ancho y la foto se monta encima */
+.pp-hero--big { padding: max(7.4vw, 118px) 4.4vw 4.4vw; overflow: hidden; }
+.pp-hero--big .pp-hero__title { margin: 0; font-size: 20vw; line-height: .8; letter-spacing: -.02em; white-space: nowrap; text-align: center; }
+.pp-hero--big .pp-hero__title span { display: inline-block; }
+.pp-hero--big .pp-hero__img { position: relative; z-index: 1; margin: calc(var(--fs, 20vw) * -.2) 1.6vw 0; aspect-ratio: 16 / 7; border-radius: 1.6vw;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .45); }
+.pp-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 4vw; margin: 2.6vw 1.6vw 0; }
+.pp-hero--big .pp-hero__lead { max-width: 24em; text-align: left; font-size: max(1.45vw, 1.05rem); }
+.pp-hero__tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5em; margin: 0; padding: 0; list-style: none; }
+.pp-hero__tags li { padding: .5em 1.1em; border-radius: 99px; background: color-mix(in srgb, var(--p-ink) 16%, transparent); font-weight: 700; font-size: max(.9vw, .8rem); white-space: nowrap; }
+/* entrada: el título sube, la foto aparece después */
+@media (prefers-reduced-motion: no-preference) {
+  .pp-hero--big .pp-hero__title span { animation: pp-sube 1s var(--ease-out) both; }
+  .pp-hero--big .pp-hero__img { animation: pp-sube 1.1s .25s var(--ease-out) both; }
+  .pp-hero--big .pp-hero__row { animation: pp-aparece .8s .6s both; }
+}
+@keyframes pp-sube { from { opacity: 0; transform: translateY(18%); } to { opacity: 1; transform: none; } }
+@keyframes pp-aparece { from { opacity: 0; } }
+@media (max-width: 760px) {
+  .pp-hero--big { padding: 110px 5vw 8vw; }
+  .pp-hero--big .pp-hero__img { margin-inline: 0; aspect-ratio: 4 / 3; border-radius: 4vw; }
+  .pp-hero__row { flex-direction: column; align-items: flex-start; margin-inline: 0; }
+  .pp-hero__tags { justify-content: flex-start; }
+}
+.pp-hero--big .pp-hero__title, .pp-hero--big .pp-hero__title span { transition: none !important; }
+/* hero gigante: en vez de foto, sus mockups (compu + celular de frente) flotando sobre el color del proyecto */
+.pp-hero__devs { position: relative; z-index: 1; margin: calc(var(--fs, 20vw) * -.2) 0 0; padding: 0 12% 0 4%; }
+.pp-hd-lap { position: relative; aspect-ratio: 1157 / 819; }
+.pp-hd-ph { position: absolute; right: 7%; bottom: 0; width: 19%; aspect-ratio: 586 / 1208; filter: drop-shadow(22px 26px 14px rgba(0, 0, 0, .22)); }
+.pp-hd__frame { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.pp-hd-lap .pp-hd__scr { position: absolute; left: 9.939%; top: 3.907%; width: 75.108%; height: 64.469%; object-fit: cover; object-position: top; background: #fff; }
+.pp-hd-ph .pp-hd__scr { position: absolute; left: 4.437%; top: 1.738%; width: 91.126%; height: 96.44%; overflow: hidden; border-radius: 11% / 5.1%; background: #fff; padding-top: 11%; }
+.pp-hd-ph .pp-hd__scr img { display: block; width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pp-hd-lap { animation: pp-sube 1.1s .2s var(--ease-out) both; }
+  .pp-hd-ph { animation: pp-entra 1.1s .5s var(--ease-out) both; }
+}
+@keyframes pp-entra { from { opacity: 0; transform: translate(14%, 8%) rotate(4deg); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .pp-hero__devs { padding: 0 14% 0 0; } .pp-hd-ph { right: 0; width: 26%; } }
+.pp-hero__devs { width: min(76vw, 1000px); margin-inline: auto; padding: 0 15% 0 0; }
+.pp-hd-ph { right: 0; width: 22%; }
+@media (max-width: 760px) { .pp-hero__devs { width: 100%; padding: 0 14% 0 0; } .pp-hd-ph { width: 26%; } }
+/* HERO · su diagramación (ref. Yellowmaps): título grande a la izquierda, frase + etiquetas en texto,
+   y una mano sosteniendo el celular a la derecha, montada sobre el final del título */
+.pp-hero--hand { position: relative; overflow: hidden; min-height: max(100svh, 640px); display: flex; align-items: center; padding: max(7vw, 110px) 6vw 6vw; }
+.pp-hh__txt { position: relative; z-index: 1; width: 100%; }
+.pp-hero--hand .pp-hero__title { margin: 0; font-size: max(12.5vw, 4rem); line-height: .9; letter-spacing: -.01em; }
+.pp-hero--hand .pp-hero__lead { max-width: 30em; margin: 2.6vw 0 0; text-align: left; font-size: max(1.75vw, 1.05rem); line-height: 1.45; }
+.pp-hero--hand .pp-hero__tags { justify-content: flex-start; gap: 1em 5vw; margin-top: 3vw; }
+.pp-hero--hand .pp-hero__tags li { padding: 0; background: none; border-radius: 0; font-size: max(1.75vw, 1rem); }
+.pp-hh__hand { position: absolute; z-index: 2; right: 13vw; bottom: 0; width: auto; height: min(88%, 60vw); aspect-ratio: 691 / 1055; filter: none; }
+.pp-tilt__scr--still { background: #fff; }
+.pp-tilt__scr--still img { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pp-hero--hand .pp-hh__txt > * { animation: pp-sube .9s var(--ease-out) both; }
+  .pp-hero--hand .pp-hero__lead { animation-delay: .15s; }
+  .pp-hero--hand .pp-hero__tags { animation-delay: .25s; }
+  .pp-hh__hand { animation: pp-mano 1.3s .3s var(--ease-out) both; }
+}
+@keyframes pp-mano { from { opacity: 0; transform: translateY(22%) rotate(6deg); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .pp-hero--hand { align-items: flex-start; min-height: 0; padding: 120px 6vw 108vw; }
+  .pp-hh__hand { right: 2vw; height: 100vw; }
+  .pp-hero--hand .pp-hero__tags { gap: .6em 1.4em; }
+}
+.pp-hh__hand { height: min(80%, 56vw); right: 14vw; }
+/* el nombre se agiganta (JS) hasta quedar debajo del celular: el mockup va SOBRE el nombre */
+.pp-hero--hand .pp-hero__title { white-space: nowrap; transition: none !important; }
+.pp-hero--hand .pp-hero__title span { display: inline-block; }
+.pp-hh__txt { z-index: 1; }
+.pp-hh__hand { z-index: 3; }
+.pp-hero--hand .pp-hero__title span { transition: none !important; }
+.pp-hero--hand .pp-hero__tags { column-gap: max(3.4vw, 1.4em); }
+.pp-hh__hand { height: min(68%, 47vw); }
+.pp-hh__hand, .pp-hero--hand .pp-hero__lead, .pp-hero--hand .pp-hero__tags { transition: none !important; }
+/* hero con mano · CELULAR: tipo afiche — etiquetas y frase arriba, el nombre gigante abajo
+   y la mano sube desde el borde inferior con el celular montado sobre el final del nombre */
+@media (max-width: 760px) {
+  .pp-hero--hand { display: block; min-height: 0; padding: 108px 6vw 64vw; }
+  .pp-hh__txt { display: flex; flex-direction: column; }
+  .pp-hero--hand .pp-hero__tags { order: 1; margin: 0; gap: .4em 1.2em; }
+  .pp-hero--hand .pp-hero__tags li { font-size: .95rem; }
+  .pp-hero--hand .pp-hero__lead { order: 2; margin: .9em 0 0; font-size: 1.05rem; max-width: none !important; }
+  .pp-hero--hand .pp-hero__title { order: 3; margin-top: 8vw; line-height: .85; }
+  .pp-hh__hand { right: -6vw !important; height: 112vw; }
+}
+@media (max-width: 760px) {
+  .pp-hero--hand { padding-bottom: 50vw; }
+  .pp-hero--hand .pp-hero__title { margin-top: 13vw; }
+  .pp-hh__hand { right: 2vw !important; height: 80vw; }
+}
+@media (max-width: 760px) { .pp-hero--hand { padding-bottom: 46vw; } }
+/* galería · CELULAR: collage hacia abajo (site.js arma filas de 1 y 2); cada fila justificada, sin recortes */
+@media (max-width: 760px) {
+  .pp-gal { gap: 8px; padding: 6vw; }
+  .pp-gal__row { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+  .pp-gal figure { flex: var(--ar) 1 0; width: auto; aspect-ratio: var(--ar); border-radius: 12px; }
+}
+@media (max-width: 760px) { .pp-gal__row > figure:only-child { flex: none; width: 100%; } }
+/* pantalla provisoria (proyecto sin capturas todavía, p. ej. Kiriux): el color y el nombre de la marca */
+.pp-tilt__scr--ph { display: grid; place-items: center; padding: 0; background: var(--p); color: var(--p-ink); }
+.pp-tilt__scr--ph span { font-family: var(--font-display); font-weight: 700; font-size: 64px; }
+.pp-tilt__scr--ph { background: #fff; color: var(--p); }
+/* ficha: los 3 datos siempre en 3 columnas (los textos largos bajan dentro de su columna) */
+.pp-ed__meta { display: grid; grid-template-columns: 1.25fr 1fr 1fr; column-gap: 2vw; }
+.pp-ed__meta p { min-width: 0; }

@@ -44,7 +44,7 @@
     const cur = (f) => (here === f ? ' aria-current="page"' : "");
     footer.innerHTML = `
       ${isoSVG("ft__iso")}
-      <p class="ft__name">Emily Rojas Solórzano,</p>
+      <div class="ft__by"><p class="ft__pre">Diseñado &amp; desarrollado por</p><p class="ft__name">Emily Rojas Solórzano,</p></div>
       <nav class="ft__col ft__col--a" aria-label="Contacto">
         <p class="ft__k">contacto</p>
         <a href="${C.linkedin}" target="_blank" rel="noopener">Linkedin</a>
@@ -588,3 +588,49 @@ document.addEventListener("DOMContentLoaded", () => {
   pins.forEach((p) => ro.observe(p.el));
   if (D.reduce) document.documentElement.classList.add("stk-still");
 });
+
+/* ---------- Textos centrados = justificados (2026-12-07) ----------
+   Todo párrafo que ya esté centrado se justifica, con la última línea centrada.
+   Se decide por el estilo real (así sirve para cualquier texto nuevo, en cualquier tamaño de pantalla). */
+(() => {
+  const NO_JUST = ".cv-val, .h-ref, [data-no-just]";
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    document.querySelectorAll("p, blockquote, figcaption, dd").forEach((el) => {
+      el.classList.remove("txt-just");
+      // excepciones (no se justifican): textos de tarjetas, p. ej. "lo que me representa" (12-08, ella lo pidió)
+      if (el.closest(NO_JUST)) return;
+      if (getComputedStyle(el).textAlign === "center") el.classList.add("txt-just");
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
+  document.addEventListener("DOMContentLoaded", () => {
+    run();
+    new MutationObserver((list) => {
+      if (list.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1))) ask();
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  addEventListener("load", ask);
+  addEventListener("resize", ask);
+})();
+
+/* Galería de proyecto · CELULAR: collage hacia abajo — filas de 1 y 2 fotos alternadas (1·2·2·1·2·1…),
+   cada fila justificada con la proporción real de sus fotos (sin recortes). En compu vuelven sus filas originales. */
+(() => {
+  const gals = [...document.querySelectorAll(".pp-gal")];
+  if (!gals.length) return;
+  const mq = matchMedia("(max-width: 760px)");
+  const orig = gals.map((g) => [...g.querySelectorAll(".pp-gal__row")].map((r) => [...r.children]));
+  const pattern = [1, 2, 2];
+  const build = () => {
+    gals.forEach((g, gi) => {
+      const figs = orig[gi].flat();
+      g.querySelectorAll(".pp-gal__row").forEach((r) => r.remove());
+      const groups = mq.matches ? (() => { const out = []; let i = 0, k = 0; while (i < figs.length) { const n = Math.min(pattern[k++ % pattern.length], figs.length - i); out.push(figs.slice(i, i + n)); i += n; } return out; })() : orig[gi];
+      groups.forEach((grp) => { const row = document.createElement("div"); row.className = "pp-gal__row"; grp.forEach((f) => row.appendChild(f)); g.appendChild(row); });
+    });
+  };
+  build();
+  mq.addEventListener("change", build);
+})();

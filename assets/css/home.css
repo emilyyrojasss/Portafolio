@@ -33,9 +33,10 @@
 .h-v { position: absolute; inset: 0; }
 /* flor grande tono sobre tono (base del diseño de Emily, quieta) */
 .h-v__flor {
-  position: absolute; left: 50%; top: 44%; width: max(118vmin, 760px); aspect-ratio: 1; translate: -50% -50%;
+  /* misma silueta que "¿tienes algo en mente?" (remolino flor-mente.png), mismo encuadre: alto completo, centrada */
+  position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 1480 / 1068; translate: -50% 0;
   background: rgba(60, 0, 25, .16);
-  -webkit-mask: url("../img/brand/flor.svg") center / contain no-repeat; mask: url("../img/brand/flor.svg") center / contain no-repeat;
+  -webkit-mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat; mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat;
 }
 /* espiral de proyectos (la hélice de la versión anterior, ahora sobre el frambuesa): gira detrás del texto */
 .h-v__hx { position: absolute; inset: 0; perspective: 1500px; pointer-events: none; }
@@ -102,6 +103,12 @@
 /* hover estándar (12-04): solo se oscurece un tono, sin crecer ni subrayar */
 .h-hola__cta:hover, .h-hola__cta:focus-visible { color: color-mix(in srgb, var(--h-oliva-osc), #000 18%); }
 .h-hola__cta::after { display: none; }
+/* Hablemos + Descargar CV, uno a la par del otro */
+.h-hola__ctas { margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px clamp(28px, 4vw, 52px); }
+.h-hola__ctas .h-hola__cta { margin-top: 0; }
+.h-hola__cta--cv { display: inline-flex; align-items: center; gap: .3em; }
+.h-hola__cta--cv svg { width: .72em; height: .72em; }
+.h-hola__cta[hidden] { display: none; }
 
 /* ---------- Lo que me gusta hacer ---------- */
 .h-gusta { padding: clamp(64px, 7vw, 100px) 0 clamp(64px, 8vw, 110px); overflow: hidden; }
@@ -353,7 +360,7 @@
   .h-hola { padding: 48px var(--gutter) 52px; }
   .h-hola__iso { margin-bottom: 36px; }
   .h-hola__text { margin-top: 20px; }
-  .h-hola__cta { margin-top: 24px; }
+  .h-hola__ctas { margin-top: 24px; }
   .h-obras { padding: 44px 16px 52px; }
   .h-obras__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: 24px 14px; }
   .h-obra__name { margin-top: 8px; font-size: .85rem; }
