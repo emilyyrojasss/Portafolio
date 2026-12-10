@@ -371,7 +371,7 @@
       <span class="h-obra__img" aria-hidden="true">
         <span><img src="assets/img/mockups/cover-yellowmaps-wide.jpg" alt="" loading="lazy"></span>
         <span><img src="assets/img/mockups/cover-vibinet.jpg" alt="" loading="lazy"></span>
-        <span><img src="assets/img/mockups/home-leapmotor.jpg" alt="" loading="lazy"></span>
+        <span><img src="assets/img/mockups/home-sybe.jpg?v=2" alt="" loading="lazy"></span>
       </span>
       <span class="h-obra__mas">${D.t("ver más proyectos")}</span>
     </a>`;

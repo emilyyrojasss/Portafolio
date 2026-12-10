@@ -64,7 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
   gsap.from(".cv-values__title .cv-line > span", { yPercent: 110, duration: 1, ease: "power4.out", stagger: .12, scrollTrigger: st(".cv-values", "top 70%") });
 
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 861px)", () => {
+  // el mismo carrusel (animación + flechas + barritas) en compu, iPad y celular (12-10, ella lo pidió)
+  mm.add("all", () => {
     vSec.classList.add("is-auto");
     /* Carrusel en línea: el primer lugar siempre tiene la tarjeta grande. Avanza solo (la barrita de la tarjeta
        activa se va llenando para mostrar cuándo cambia) y también a mano: flechas, barritas, click en una tarjeta,
@@ -148,9 +149,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return () => { clearTimeout(timer); trig.kill(); ac.abort(); runBar(false);
       vSec.classList.remove("is-auto"); gsap.set([...cards, ...logos], { clearProps: "all" }); };
-  });
-  mm.add("(max-width: 860px)", () => {
-    gsap.from(cards, { x: 80, opacity: 0, duration: .9, ease: "power3.out", stagger: .1, scrollTrigger: st(".cv-values") });
   });
 
   // Hover: la tarjeta se inclina hacia el cursor y el brillo la sigue

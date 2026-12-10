@@ -589,11 +589,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (D.reduce) document.documentElement.classList.add("stk-still");
 });
 
-/* ---------- Textos centrados = justificados (2026-12-07) ----------
-   Todo párrafo que ya esté centrado se justifica, con la última línea centrada.
+/* ---------- Textos centrados: mismo ancho máximo (--measure) (2026-12-07; 12-10: ya NO se justifican) ----------
+   Todo párrafo centrado recibe .txt-just = centrado + ancho de lectura parejo.
    Se decide por el estilo real (así sirve para cualquier texto nuevo, en cualquier tamaño de pantalla). */
 (() => {
-  const NO_JUST = ".cv-val, .h-ref, [data-no-just]";
+  const NO_JUST = ".cv-val, .h-ref, .h-carta, [data-no-just]";
   let raf = 0;
   const run = () => {
     raf = 0;

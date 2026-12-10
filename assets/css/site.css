@@ -2709,7 +2709,7 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 /* 5e · "lo que me representa" también a mano (12-04): flechas + barritas bajo el título. La barrita de la tarjeta
    adelante se llena mientras espera, así se entiende que cambia sola; las de atrás se pueden clickear. */
 .cv-values__ctrl { display: none; }
-@media (min-width: 861px) {
+@media all {
   .cv-values__head { align-self: center; position: relative; z-index: 6; }
   .cv-values.is-auto .cv-values__ctrl { display: flex; align-items: center; gap: 14px; margin-top: clamp(28px, 3vw, 44px); }
   .cv-values__btn { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
@@ -3001,26 +3001,23 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 @media (max-width: 760px) {
   .cv-intro { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 36px var(--gutter) 56px; gap: 22px; }
   .cv-cards { width: 86%; max-width: 360px; margin-left: 4%; } /* las tarjetas están inclinadas a la derecha: se corre apenas para centrarlas a la vista */
-  /* justificado con la última línea centrada, y más aire a los lados */
-  .cv-intro__text { justify-self: center; max-width: 26em; padding: 0 clamp(14px, 5vw, 28px); text-align: justify; text-align-last: center;
-    hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 2; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 2;
-    word-spacing: -.02em; font-size: .92rem; line-height: 1.6; text-wrap: wrap; }
+  /* centrado (12-10: NUNCA justificado), con más aire a los lados */
+  .cv-intro__text { justify-self: center; max-width: 26em; padding: 0 clamp(14px, 5vw, 28px); text-align: center;
+    font-size: .92rem; line-height: 1.6; text-wrap: pretty; }
 }
 
-/* 5k · "¿cómo llegué hasta aquí?" (12-07, compu, iPad y celular): justificado con la última línea centrada,
-   igual que la intro en celular. Corte de palabras solo en las largas para que no queden huecos. */
-.cv-story p { text-align: justify; text-align-last: center; hyphens: auto; -webkit-hyphens: auto;
-  hyphenate-limit-chars: 6 3 2; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 2; text-wrap: wrap; }
+/* 5k · "¿cómo llegué hasta aquí?": centrado (12-10: NUNCA justificado), líneas parejas */
+.cv-story p { text-align: center; text-wrap: pretty; }
 .cv-story p br { display: none; }
 @media (max-width: 760px) {
   .cv-story p { max-width: 28em; font-size: .92rem; line-height: 1.6; padding: 0; }
 }
 
-/* Textos centrados → justificados con la última línea centrada (site.js pone .txt-just) */
+/* Textos centrados (site.js pone .txt-just): SOLO centrados, nunca justificados (12-10, Emily) */
 /* (12-07) retícula de lectura: todo texto centrado tiene el MISMO ancho máximo (--measure), centrado en su columna,
    así ningún párrafo se ve más ancho que otro. Más angostos (tarjetas, columnas) se quedan como están. */
 :root { --measure: 60ch; }
-.txt-just { text-align: justify !important; text-align-last: center; max-width: min(100%, var(--measure)) !important; margin-inline: auto !important; }
+.txt-just { text-align: center !important; text-align-last: auto; text-wrap: pretty; max-width: min(100%, var(--measure)) !important; margin-inline: auto !important; }
 /* Ficha editorial: más contexto sin saturar — datos arriba + detalles que se abren en el punto activo */
 .pp-ed__meta { display: flex; flex-wrap: wrap; gap: .8vw 3vw; margin: 0 0 2vw; }
 .pp-ed__meta p { display: flex; flex-direction: column; gap: 2px; margin: 0; font-weight: 700; font-size: max(1vw, .9rem); color: #2b2b2b; }
@@ -3240,3 +3237,46 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 /* ficha: los 3 datos siempre en 3 columnas (los textos largos bajan dentro de su columna) */
 .pp-ed__meta { display: grid; grid-template-columns: 1.25fr 1fr 1fr; column-gap: 2vw; }
 .pp-ed__meta p { min-width: 0; }
+
+/* Sobre mí · historia: el isotipo "e" de fondo en vez de la flor (2026-12-10) */
+.cv-story > .cv-story__iso { position: absolute; pointer-events: none; fill: rgba(255, 255, 255, .08);
+  height: 118%; width: auto; left: 50%; top: 50%; translate: -50% -50%; rotate: -8deg; }
+@media (max-width: 760px) { .cv-story > .cv-story__iso { height: 92%; } }
+
+/* 5n · "lo que me representa" igual en todas las vistas (12-10): el carrusel animado con flechas y barritas también en
+   iPad y celular. Título + controles arriba, la fila de tarjetas abajo; la primera siempre grande. Deslizar con el
+   dedo cambia de tarjeta (touch-action deja el scroll vertical de la página). */
+.cv-values.is-auto .cv-values__rail { touch-action: pan-y; }
+@media (max-width: 860px) {
+  .cv-values.is-auto { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cv-values__head { padding: 0 var(--gutter); align-self: start; }
+  .cv-values.is-auto .cv-values__ctrl { margin-top: 18px; }
+  .cv-values.is-auto .cv-values__rail { overflow: visible; scroll-snap-type: none; margin: -40px 0; padding: 64px var(--gutter) 72px calc(var(--gutter) + 18px); }
+  .cv-values.is-auto .cv-val { flex-basis: clamp(220px, 34vw, 280px); }
+}
+@media (max-width: 760px) {
+  .cv-values.is-auto .cv-val { flex-basis: min(68vw, 270px); }
+  .cv-values__btn { width: 42px; height: 42px; }
+}
+
+/* Proyectos · galería: nombre protagonista (Berthold), etiqueta chica y legible (2026-12-10) */
+.pg-obra__name { margin-top: 14px; font-family: var(--font-display); font-style: normal; font-weight: 400; font-size: max(1.9vw, 1.3rem); line-height: 1.05; color: #222; }
+.pg-obra__tag { margin-top: 4px; font-style: normal; font-weight: 700; font-size: max(.95vw, .85rem); color: color-mix(in srgb, var(--c) 55%, #1d1d1d); }
+@media (max-width: 760px) {
+  .pg-obra__name { margin-top: 8px; font-size: 1.05rem; }
+  .pg-obra__tag { font-size: .75rem; }
+}
+
+/* 5o · Effie (12-10): en compu también se ve qué marca lo patrocinó ("Patrocinado por El Lagar / FACO"),
+   debajo del certificado. En las demás tarjetas la organización ya va en el nombre. */
+@media (min-width: 861px) {
+  /* (12-10) "Patrocinado por …" va DEBAJO del certificado, donde las otras tarjetas tienen "Ver la credencial" */
+  .cv-curt .cv-curt__org--show { display: block; grid-area: cred; justify-self: center; max-width: none; margin: calc(var(--u) * 1.5) 0 0;
+    font-size: max(calc(var(--u) * 1.4), .95rem); line-height: 1.3; }
+}
+
+/* 5p · Effie (12-10): "Patrocinado por" + el logo de la marca (en blanco, como el texto) debajo del certificado */
+.cv-curt .cv-curt__org--show { display: flex; align-items: center; justify-content: center; gap: .7em; flex-wrap: wrap; }
+.cv-curt__brand { display: block; width: auto; max-width: none; }
+.cv-curt__brand--lagar { height: 1.7em; }
+.cv-curt__brand--faco { height: 2.6em; margin: -.3em 0; }

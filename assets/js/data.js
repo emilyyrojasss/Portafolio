@@ -15,7 +15,6 @@ window.ER = {
 
   // En el orden en que se muestran
   proyectos: [
-    { slug: "leapmotor", logo: "assets/img/logos/leapmotor.png", nombre: "Leapmotor", bajada: "SUV 100% eléctrico", tag: "Landing · Diseño y desarrollo web", color: "#3f8f2f", url: "work/leapmotor/index.html" },
     { slug: "eatsy", logo: "assets/img/logos/eatsy.png", nombre: "Eatsy", bajada: "Link-apps para restaurantes", tag: "Rediseño · Desarrollo web", color: "#e8475a", url: "https://www.eatsycr.com" },
     { slug: "sybe", nombre: "Sybe", bajada: "Marketplace de empresas", tag: "Landing · Diseño y desarrollo web", color: "#4b3fd6", url: "https://usesybe.com" },
     { slug: "yellowmaps", logo: "assets/img/logos/yellowmaps.svg", nombre: "Yellowmaps", bajada: "Promociones cerca de vos", tag: "Branding · App y web", color: "#1d1d1b", url: "https://yellowmaps.net" },
@@ -63,8 +62,8 @@ window.ER = {
 
   // Capturas de cada proyecto (assets/img/pantallas)
   pantallas: {
-    vitrina: ["eatsy", "sybe", "leapmotor", "vibinet", "yellowmaps"],
-    recorridos: ["leapmotor", "eatsy", "yellowmaps", "vibinet"]
+    vitrina: ["eatsy", "sybe", "vibinet", "yellowmaps"],
+    recorridos: ["eatsy", "yellowmaps", "vibinet"]
   },
 
   reduce: matchMedia("(prefers-reduced-motion: reduce)").matches
