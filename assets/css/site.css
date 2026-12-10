@@ -55,7 +55,7 @@ body {
   font-size: var(--t-body);
   line-height: 1.55;
   letter-spacing: -.011em;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, no hidden: hidden rompe el sticky de las secciones que se apilan */
   -webkit-font-smoothing: antialiased;
 }
 body.is-loading { overflow: hidden; }
@@ -2605,19 +2605,6 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 #certZoom .zoom__cred:hover { transform: translateY(-2px); background: #fff; color: var(--fucsia); }
 #certZoom .zoom__cred[hidden] { display: none; }
 
-/* ---------- Secciones que suben sobre la anterior (site.js arma los .stk) ---------- */
-.stk { position: relative; isolation: isolate; }
-.stk > * { z-index: var(--z, 1); }
-.stk > .stk-over { position: relative; }
-/* (12-04) sin esquinas redondeadas ni sombra: dejaban ver el fondo de la página en las esquinas y una franja oscura */
-.stk > .stk-edge { border-radius: 0; box-shadow: none; }
-.stk > .stk-pin { position: sticky !important; top: var(--stk-top, 0px);
-  /* (12-04) antes se achicaba y asomaba un borde blanco alrededor; ahora sube un poquito más lento (parallax)
-     y se oscurece: la que viene encima siempre la tapa, así nunca se ve el fondo de la página */
-  translate: 0 var(--stk-y, 0px); }
-.stk-dim { position: absolute; inset: 0; z-index: 90; pointer-events: none; background: #000; opacity: calc(var(--stk-p, 0) * .6); }
-.stk-still .stk > .stk-pin { translate: none; }
-
 /* ---------- Página de proyecto · secciones extra (2026-12-04, primero en Eatsy) ---------- */
 .pp-sec-t { font-family: var(--font-display); font-weight: 700; font-size: max(1.75vw, 1.3rem); color: var(--p-acc); }
 
@@ -3279,4 +3266,4 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .cv-curt .cv-curt__org--show { display: flex; align-items: center; justify-content: center; gap: .7em; flex-wrap: wrap; }
 .cv-curt__brand { display: block; width: auto; max-width: none; }
 .cv-curt__brand--lagar { height: 1.7em; }
-.cv-curt__brand--faco { height: 2.6em; margin: -.3em 0; }
+.cv-curt__brand--faco { height: 2.2em; } /* sin "Respaldo" ni "Desde 1951" (12-10) */

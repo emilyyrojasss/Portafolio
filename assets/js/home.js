@@ -368,10 +368,11 @@
       <span class="h-obra__tag">${D.t(t)}</span>
     </a>`).join("") + `
     <a class="h-obra h-obra--mas h-rv" href="services.html">
+      <!-- "ver más": fotos que NO están en la cuadrícula de arriba (12-10, no repetir mockups); la de adelante es Kiriux, que no sale en el home -->
       <span class="h-obra__img" aria-hidden="true">
         <span><img src="assets/img/mockups/cover-yellowmaps-wide.jpg" alt="" loading="lazy"></span>
         <span><img src="assets/img/mockups/cover-vibinet.jpg" alt="" loading="lazy"></span>
-        <span><img src="assets/img/mockups/home-sybe.jpg?v=2" alt="" loading="lazy"></span>
+        <span><img src="assets/img/mockups/cover-kiriux.jpg" alt="" loading="lazy"></span>
       </span>
       <span class="h-obra__mas">${D.t("ver más proyectos")}</span>
     </a>`;
