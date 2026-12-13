@@ -5,6 +5,37 @@
   // "Descargar CV": se oculta mientras el PDF no esté en assets/cv/ (así nunca queda un enlace roto)
   const cvLink = document.getElementById("cvLink");
   if (cvLink) fetch(cvLink.getAttribute("href"), { method: "HEAD" }).then((r) => { if (!r.ok) cvLink.hidden = true; }).catch(() => { cvLink.hidden = true; });
+  // (12-13) al tocar "Descargar CV" primero se ve el CV (vista previa) y desde ahí se descarga.
+  // Sin JS el enlace sigue descargando directo.
+  if (cvLink) {
+    const pdf = cvLink.getAttribute("href");
+    const dl = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>`;
+    const box = document.createElement("div");
+    box.className = "cvp"; box.hidden = true;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", D.t("Vista previa del CV"));
+    box.innerHTML = `
+      <div class="cvp__bg" data-close></div>
+      <div class="cvp__panel">
+        <div class="cvp__bar">
+          <a class="cvp__dl" href="${pdf}" download="Emily-Rojas-CV.pdf">${D.t("Descargar")} ${dl}</a>
+          <button class="cvp__x" type="button" data-close aria-label="${D.t("Cerrar")}">×</button>
+        </div>
+        <div class="cvp__doc"><img src="assets/cv/emily-rojas-cv-preview.webp?v=1" alt="${D.t("CV de Emily Rojas Solórzano")}" decoding="async"></div>
+      </div>`;
+    document.body.append(box);
+    let last = null;
+    const cerrar = () => { box.classList.remove("is-on"); document.documentElement.classList.remove("cvp-open");
+      setTimeout(() => { box.hidden = true; }, 300); if (last) last.focus(); };
+    cvLink.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); last = cvLink;
+      box.hidden = false; document.documentElement.classList.add("cvp-open");
+      void box.offsetWidth; box.classList.add("is-on"); // reflow para que la entrada se anime
+      box.querySelector(".cvp__x").focus();
+    });
+    box.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) cerrar(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) cerrar(); });
+  }
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s) => document.querySelector(s);
   const byslug = (s) => P.find((p) => p.slug === s);
@@ -440,7 +471,8 @@
   });
   // pasa sola cada tanto mientras se ve (se frena con el mouse encima)
   let ruedaVisible = false, ruedaHover = false;
-  const auto = () => { clearInterval(ruedaT); if (!reduce) ruedaT = setInterval(() => { if (ruedaVisible && !ruedaHover && !rd && !document.hidden) irA(centro + 1); }, 4200); };
+  let ruedaLock = false; // en compu el scroll mueve la rueda (bloque "Secciones"): mientras tanto no avanza sola
+  const auto = () => { clearInterval(ruedaT); if (!reduce) ruedaT = setInterval(() => { if (ruedaVisible && !ruedaHover && !rd && !ruedaLock && !document.hidden) irA(centro + 1); }, 4200); };
   new IntersectionObserver(([e]) => (ruedaVisible = e.isIntersecting)).observe(rueda);
   rueda.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") ruedaHover = true; });
   rueda.addEventListener("pointerleave", () => (ruedaHover = false));
@@ -451,14 +483,16 @@
      1. El hero se queda quieto (se oscurece un poco) y "hola, soy Emi" sube encima como un panel (ER.fx.rise).
      2. "Lo que me gusta hacer" entra desde la derecha como panel: borde recto, esquinas estándar que se aplanan; "hola" se oscurece.
      3. Herramientas y proyectos: scroll normal.
-     4. "Me inspiran" sube como panel sobre los proyectos (que se quedan quietos y se oscurecen un poco).
+     4. "Me inspiran" sube como panel sobre los proyectos y se queda quieta: el scroll gira la rueda hasta que pasan todos.
      5. Final (contacto + pie, juntos): telón compartido en site.js, igual en todas las páginas.
-     Todo con inercia (scrub ER.fx.S) y curvas; solo en compu (>900px). En celular el scroll es normal. */
+     Todo con inercia (scrub ER.fx.S); igual en compu, iPad y celular (12-13). */
   const FX = D.fx;
   if (FX) {
-    const hola = FX.stage([".h-hola", ".h-gusta"], { hold: true });
+    const hola = FX.stage([".h-hola", ".h-gusta"], { hold: 1.4 });
     FX.stage(["#inicio"], { after: [hola.st] });
-    FX.stage([".h-obras"], { after: [".h-inspira"] });
+    // "me inspiran" se queda quieta mientras el scroll hace pasar a todos por la rueda; después se sigue
+    const insp = FX.stage([".h-inspira"], { hold: NR * .6 });
+    FX.stage([".h-obras"], { after: [insp.st] });
     FX.desk(() => {
       const S = FX.S, R = () => FX.rp();
       // 1 · hola sube como panel sobre el hero, que se oscurece un poco
@@ -468,14 +502,22 @@
       gsap.timeline({ scrollTrigger: { trigger: hola.hold, start: "top bottom", end: "bottom bottom", scrub: S, invalidateOnRefresh: true } })
         .fromTo(".h-gusta", { xPercent: 100 }, { xPercent: 0, ease: "power2.inOut" }, 0)
         .fromTo(".h-gusta", { borderTopLeftRadius: R, borderBottomLeftRadius: R }, { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ease: "power2.in" }, 0)
-        .to(FX.dim(".h-hola"), { opacity: .3, ease: "power1.in" }, 0);
+        .to(FX.dim(".h-hola"), { opacity: .3, ease: "power1.in" }, 0)
+        .to({}, { duration: .35 }); // pausa: la sección ya llegó y se queda quieta un momento antes de seguir
       // el mazo se reparte cuando "lo que me gusta hacer" ya casi llegó (no antes, que está fuera de pantalla)
       const m = ScrollTrigger.getById("mazo");
-      if (m) { const v = m.vars; m.kill(); ScrollTrigger.create({ ...v, id: "mazo-fx", trigger: hola.hold, start: "80% bottom" }); }
-      // 4 · "me inspiran" sube como panel sobre los proyectos
-      const insp = document.querySelector(".h-inspira");
-      FX.rise(insp);
-      gsap.to(FX.dim(".h-obras"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: insp, start: "top bottom", end: "top top", scrub: S } });
+      if (m) { const v = m.vars; m.kill(); ScrollTrigger.create({ ...v, id: "mazo-fx", trigger: hola.hold, start: "60% bottom" }); }
+      // 4 · "me inspiran" sube como panel sobre los proyectos y, quieta, el scroll gira la rueda hasta que pasan todos
+      FX.rise(insp.box);
+      gsap.to(FX.dim(".h-obras"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: insp.st, start: "top bottom", end: "top top", scrub: S } });
+      const o = { p: 0 }, p0 = 2;
+      gsap.to(o, { p: 1, ease: "none", onUpdate: () => {
+          if (rd && rd.mov) return;
+          if (ruedaTw) ruedaTw.kill();
+          pos = p0 + FX.span(o.p) * (NR - 1); centro = ((Math.round(pos) % NR) + NR) % NR; pintarRueda();
+          refs.forEach((el, i) => el.setAttribute("aria-current", i === centro ? "true" : "false"));
+        },
+        scrollTrigger: { trigger: insp.hold, start: "top bottom", end: "bottom bottom", scrub: S, onToggle: (st) => (ruedaLock = st.isActive || st.progress > 0) } });
     });
   }
 

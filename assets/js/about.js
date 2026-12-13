@@ -61,7 +61,14 @@ document.addEventListener("DOMContentLoaded", () => {
      · skills: SIN entrada (12-12, Emily): la banda ya se mueve sola · AI & Beyond: se abre desde el centro, como puertas */
   if (D.fx) {
     const FX = D.fx;
-    const hist = FX.stage([".cv-story", ".cv-values"], { hold: true });
+    // la historia y "lo que me representa" comparten pantalla quieta: 1) se rellena el texto · 2) entran los valores ·
+    // 3) el scroll pasa las tarjetas una por una. Los reconocimientos igual: se van abriendo uno por uno.
+    const NV = document.querySelectorAll(".cv-values .cv-val").length || 4, NC = curts.length || 6;
+    const T_FILL = FX.readLen(".cv-story p"), T_IN = 1.1, T_CARDS = NV * .6; // 12-13: más scroll para leer con calma
+    const hist = FX.stage([".cv-story", ".cv-values"], { hold: T_FILL + T_IN + T_CARDS });
+    const certs = FX.stage([".cv-certs"], { hold: NC * .55 });
+    // AI & Beyond (12-13): también se queda quieta mientras se lee; antes se rellenaba mientras pasaba y no daba tiempo
+    const T_AI = FX.readLen(".cv-ai p"), ai = FX.stage([".cv-ai"], { hold: T_AI });
     const top = FX.stage([".cv-hero", ".cv-intro"], { hold: true, after: [hist.st] });
     FX.desk(() => {
       const S = FX.S, R = () => FX.rp();
@@ -71,11 +78,25 @@ document.addEventListener("DOMContentLoaded", () => {
         .to(FX.dim(".cv-hero"), { opacity: .3, ease: "power1.in" }, 0);
       FX.rise(hist.box);
       gsap.to(FX.dim(".cv-intro"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: hist.st, start: "top bottom", end: "top top", scrub: S } });
-      gsap.timeline({ scrollTrigger: { trigger: hist.hold, start: "top bottom", end: "bottom bottom", scrub: S, invalidateOnRefresh: true } })
+      // 1 · "¿cómo llegué hasta aquí?": el texto se rellena como si lo fueras leyendo
+      FX.fill(".cv-story p", FX.seg(hist.hold, 0, T_FILL));
+      // 2 · "lo que me representa" entra de lado
+      gsap.timeline({ scrollTrigger: FX.seg(hist.hold, T_FILL, T_FILL + T_IN) })
         .fromTo(".cv-values", { xPercent: 100 }, { xPercent: 0, ease: "power2.inOut" }, 0)
         .fromTo(".cv-values", { borderTopLeftRadius: R, borderBottomLeftRadius: R }, { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ease: "power2.in" }, 0)
-        .to(FX.dim(".cv-story"), { opacity: .3, ease: "power1.in" }, 0);
-      gsap.fromTo(".cv-ai", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", scrollTrigger: { trigger: ".cv-ai", start: "top 95%", end: "top 20%", scrub: S } });
+        .to(FX.dim(".cv-story"), { opacity: .3, ease: "power1.in" }, 0)
+        .to({}, { duration: .25 });
+      // 3 · el scroll pasa las tarjetas (trabajo en equipo, transparencia…) una por una; al terminar se sigue
+      // (D.valGo / D.valLock los define el carrusel, más abajo)
+      ScrollTrigger.create({ ...FX.seg(hist.hold, T_FILL + T_IN, T_FILL + T_IN + T_CARDS), scrub: false,
+        onToggle: (st) => D.valLock && D.valLock(st.isActive || st.progress > 0),
+        onUpdate: (st) => D.valGo && D.valGo(Math.min(NV - 1, Math.floor(FX.span(st.progress, 0, .85) * NV))) }); // la última tiene su pausa
+      // reconocimientos: primero abierto Effie College 2025 y, con el scroll, se abren los demás uno por uno
+      openCurt(curts[0]);
+      ScrollTrigger.create({ trigger: certs.hold, start: "top bottom", end: "bottom bottom", invalidateOnRefresh: true,
+        onUpdate: (st) => openCurt(curts[Math.min(NC - 1, Math.floor(FX.span(st.progress, 0, .85) * NC))]) });
+      gsap.fromTo(".cv-ai", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", scrollTrigger: { trigger: ai.st, start: "top 95%", end: "top top", scrub: S } });
+      FX.fill(".cv-ai p", FX.seg(ai.hold, 0, T_AI));
     });
   }
 
@@ -86,7 +107,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Bloques de texto
-  [".cv-story", ".cv-ai"].forEach((s) => gsap.from(`${s} > :not(.cv-flor)`, { ...up, stagger: .12, scrollTrigger: st(s) }));
+  [".cv-story", ".cv-ai"].forEach((s) => { if (!desk) gsap.from(`${s} > :not(.cv-flor)`, { ...up, stagger: .12, scrollTrigger: st(s) }); });
+  // AI & Beyond (y la historia en celular): el texto se rellena con el scroll, como si lo fueras leyendo
+  if (D.fx) {
+    if (!desk) D.fx.fill(".cv-ai p", { trigger: ".cv-ai", start: "top 70%", end: "bottom 75%" });
+    if (!desk) D.fx.fill(".cv-story p", { trigger: ".cv-story", start: "top 70%", end: "bottom 80%", scrub: D.fx.S });
+  }
   /* ---------- "lo que me representa": carrusel con zoom, una tarjeta a la vez ---------- */
   const vSec = document.querySelector(".cv-values"), rail = vSec && vSec.querySelector(".cv-values__rail");
   const cards = rail ? [...rail.querySelectorAll(".cv-val")] : [];
@@ -146,11 +172,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const runBar = (on) => { vSec.classList.remove("is-running"); if (on) { void vSec.offsetWidth; vSec.classList.add("is-running"); } };
     const tick = () => {
       clearTimeout(timer);
-      const go = !hover && inView;
+      const go = !hover && inView && !scrollCtl;
       runBar(go);
       if (go) timer = setTimeout(() => { shift(1); tick(); }, DELAY * 1000);
     };
     const manual = (k) => { if (shift(k)) tick(); };
+    // en compu el scroll elige la tarjeta del frente (bloque "Secciones" más arriba): sin avance automático mientras tanto
+    let scrollCtl = false, want = null, retry = 0;
+    const goTo = () => {
+      clearTimeout(retry);
+      if (want === null || want === front()) return;
+      const sl = pos[want], k = sl > n / 2 ? sl - n : sl;
+      if (!shift(k)) retry = setTimeout(goTo, 120);
+    };
+    D.valGo = (i) => { want = i; goTo(); };
+    D.valLock = (v) => { if (scrollCtl !== v) { scrollCtl = v; tick(); } };
 
     const ac = new AbortController(), on = { signal: ac.signal };
     vSec.querySelectorAll(".cv-values__btn").forEach((b) => b.addEventListener("click", () => manual(+b.dataset.dir), on));

@@ -2427,7 +2427,7 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .pg-act__img img { transition: transform 1.1s var(--ease-out); pointer-events: none; }
 .pg-act__img { flex: 1; min-height: 0; background: #e6e1d6; }
 .pg-act__img img { width: 100%; height: 100%; object-fit: cover; }
-.pg-act__body { flex: none; height: 31%; margin-top: -1.2vw; position: relative; border-radius: 2.2vw 2.2vw 0 0; background: var(--c);
+.pg-act__body { flex: none; height: 31%; margin-top: -2.2vw; position: relative; border-radius: 2.2vw 2.2vw 0 0; background: var(--c);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5vw; text-align: center; }
 .pg-act__name { font-family: var(--font-display); font-weight: 700; font-size: max(1.45vw, 1rem); }
 .pg-act__desc { font-size: max(.8vw, .7rem); }
@@ -2449,7 +2449,7 @@ body, button, input, textarea, select { font-family: var(--font-body); }
   .pg-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
   .pg-fan { height: 62vw; }
   .pg-act { --w: 52vw; height: 58vw; border-radius: 5vw; }
-  .pg-act__body { border-radius: 5vw 5vw 0 0; }
+  .pg-act__body { border-radius: 5vw 5vw 0 0; margin-top: -5vw; }
 }
 
 /* =====================================================================
@@ -3278,13 +3278,18 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .h-end__dim { position: absolute; inset: 0; z-index: 5; background: #000; pointer-events: none; opacity: 0; }
 
 /* ---------- Proyectos y Sobre mí · secciones al hacer scroll (site.js / about.js, 2026-12-12) ---------- */
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) { /* 12-13: compu, iPad y celular */
   .pg-hero { height: 100svh; }                 /* al entrar solo se ve el hero */
   .pg-galeria { overflow: clip; }              /* las tarjetas entran desde fuera de los lados */
   .cv-hero { min-height: 100svh; }
   .cv-intro { min-height: 100svh; align-content: center; }
   .cv-values { min-height: 100svh; }
   .cv-story { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .cv-ai { min-height: 100svh; justify-content: center; } /* 12-13: quieta mientras se lee (es flex en columna) */
+}
+/* 12-13: en iPad y celular "lo que me representa" cabe entera bajo la barra: título + tarjetas juntos y centrados */
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .cv-values.cv-values { align-content: center; padding-top: 96px; padding-bottom: 32px; }
 }
 
 /* 5q · Cortina, hover (12-12): sin grises. "ver la credencial" en minúscula con una flechita corta (SVG); al pasar el
@@ -3304,7 +3309,7 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 /* ER.fx (site.js): .fx-stage > .fx-box (sticky, capas apiladas) + .fx-hold (scroll extra) + lo que sube encima */
 .fx-hold { display: none; }
 .fx-dim { position: absolute; inset: 0; z-index: 50; background: #000; opacity: 0; pointer-events: none; }
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) { /* 12-13: compu, iPad y celular */
   .fx-stage { position: relative; }
   .fx-box { position: sticky; top: var(--fx-top, 0px); display: grid; overflow: clip; z-index: 1; }
   .fx-box > * { grid-area: 1 / 1; min-width: 0; }
@@ -3326,3 +3331,65 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .pg-obra__name { color: var(--pc, #222); }
 /* la bajada acompaña al nombre: el mismo color de marca, un tono más oscuro (antes iba en otro color de la paleta y chocaba) */
 .pg-obra[style*="--pc"] .pg-obra__tag { color: color-mix(in srgb, var(--pc), #1d1d1d 35%); }
+
+/* (12-13) Proyectos · preguntas frecuentes = sección nueva de lado a lado (sin bordes redondeados); el contenido se alinea
+   con la galería (1220px). Coral de la paleta (el mismo color del título "galería de proyectos") con el patrón de líneas
+   de Emily en blanco suave. Adentro: título blanco a la izquierda, preguntas en tarjetas blancas a la derecha (una abierta a la vez).
+   En compu el cuadro entra desde la derecha al hacer scroll (site.js, bloque de Proyectos). */
+.pg-faq { position: relative; overflow: hidden; box-sizing: border-box; margin: 0;
+  padding: max(6vw, 48px) max(5.6vw, calc((100% - 1220px) / 2)); background: var(--coral); color: #fff;
+  display: grid; grid-template-columns: .8fr 1.2fr; gap: 3vw; align-items: start; }
+/* fondo: el patrón de líneas, UNA copia estirada a toda la sección, blanco al 10% (como en "¿cómo llegué hasta aquí?") */
+.pg-faq::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(255, 255, 255, .1);
+  -webkit-mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; }
+.pg-faq > * { position: relative; }
+.pg-faq .pg-title { text-align: left; color: #fff; font-size: max(3.6vw, 2rem); line-height: 1; }
+.pg-faq__list { display: grid; gap: 12px; }
+.pg-faq__item { border-radius: 18px; background: #fff; }
+.pg-faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 20px 20px 24px; font-weight: 700; font-size: max(1.1vw, 1rem); line-height: 1.25; color: #1d1d1d; }
+.pg-faq__item summary::-webkit-details-marker { display: none; }
+.pg-faq__item summary i { flex: none; position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); transition: background-color .2s; }
+.pg-faq__item summary i::before, .pg-faq__item summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px;
+  border-radius: 2px; background: #fff; translate: -50% -50%; transition: rotate .35s cubic-bezier(.16, 1, .3, 1); }
+.pg-faq__item summary i::after { rotate: 90deg; }
+.pg-faq__item[open] summary i::after { rotate: 0deg; }
+.pg-faq__item summary:hover i { background: color-mix(in srgb, var(--coral), #000 18%); }
+.pg-faq__item p { margin: -6px 24px 22px; max-width: 60ch; font-size: max(.95vw, .9rem); line-height: 1.55; color: #555; }
+.pg-faq__item summary:focus-visible { outline: 2px solid var(--coral); outline-offset: -4px; border-radius: 18px; }
+@media (max-width: 760px) {
+  .pg-faq { margin: 0; padding: 44px 16px 36px; grid-template-columns: 1fr; gap: 22px; }
+  .pg-faq .pg-title { text-align: center; font-size: 1.9rem; }
+  .pg-faq__list { gap: 10px; }
+  .pg-faq__item summary { padding: 16px 16px 16px 18px; font-size: .95rem; }
+  .pg-faq__item summary i { width: 28px; height: 28px; }
+  .pg-faq__item p { margin: -4px 18px 18px; font-size: .88rem; }
+}
+/* (12-13) pantallas que se quedan quietas mientras el scroll recorre su contenido: ocupan la pantalla completa */
+@media (prefers-reduced-motion: no-preference) { /* 12-13: compu, iPad y celular */
+  .pg-actuales { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+}
+.fx-w { transition: none; }
+
+/* (12-13) galería: tarjeta provisoria de Honey & Co. (sin portada ni página todavía) */
+.pg-obra--pronto { cursor: default; }
+.pg-obra--pronto .pg-obra__img { display: grid; place-items: center; background: var(--naranja); }
+.pg-obra__pronto { font-family: var(--font-display); font-size: max(2.6vw, 1.6rem); color: #fff; }
+/* (12-13) "los más actuales": la foto llega hasta debajo de TODA la curva de la parte de color (antes quedaba un hueco
+   en las esquinas donde se veía el fondo de la tarjeta como líneas rectas) */
+.pg-act { background: #e6e1d6; }
+/* (12-13) "galería de proyectos": aire arriba del título (la sección sube como panel sobre "los más actuales"
+   y el título quedaba pegado al borde redondeado) */
+.pg-galeria { padding-top: max(6vw, 64px); }
+@media (max-width: 760px) { .pg-galeria { padding-top: 44px; } }
+
+/* (12-13) galería: última tarjeta = invitación "creemos tu proyecto" (abre el panel Hablemos). Fucsia, "+" blanco que gira al pasar el mouse */
+.pg-obra--cta .pg-obra__img { display: grid; place-items: center; background: var(--fucsia); transition: background-color .3s, transform .6s var(--ease-out); }
+.pg-obra__cta { display: flex; flex-direction: column; align-items: center; gap: max(1.2vw, 12px); font-family: var(--font-display); font-size: max(2.3vw, 1.4rem); line-height: 1; color: #fff; text-align: center; }
+.pg-obra__cta i { position: relative; width: max(4.6vw, 48px); aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff; transition: rotate .5s cubic-bezier(.16, 1, .3, 1); }
+.pg-obra__cta i::before, .pg-obra__cta i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 38%; height: 2.5px; border-radius: 2px; background: #fff; translate: -50% -50%; }
+.pg-obra__cta i::after { rotate: 90deg; }
+@media (hover: hover) {
+  .pg-obra--cta:hover .pg-obra__img { background: color-mix(in srgb, var(--fucsia), #000 15%); }
+  .pg-obra--cta:hover .pg-obra__cta i { rotate: 90deg; }
+}

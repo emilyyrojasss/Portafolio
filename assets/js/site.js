@@ -126,9 +126,11 @@
       const res = await fetch("https://formsubmit.co/ajax/" + C.email, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name: v.name, email: v.email, message: v.message, _subject: "Portafolio: " + (v.topic || "Mensaje"), _template: "table", _replyto: v.email })
+        body: JSON.stringify({ name: v.name, email: v.email, "qué necesita": v.topic || "—", message: v.message, _subject: "Portafolio: " + (v.topic || "Mensaje") + " — " + v.name, _template: "table", _replyto: v.email, _captcha: "false" })
       });
-      if (!res.ok) throw new Error(res.status);
+      // FormSubmit responde 200 aunque NO entregue (p. ej. formulario sin activar): solo cuenta como enviado si success es true
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.status);
       form.reset(); note.textContent = D.t("¡Listo! Te respondo pronto.");
     } catch (err) {
       note.textContent = D.t("No se pudo enviar. Probá de nuevo o escribime por WhatsApp.");
@@ -450,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // home
     [".h-gusta__stage, .h-tools", "up"],
     // proyectos
-    [".pg-hero__big", "big"], [".pg-title", "up"], [".pg-fan", "up"], [".pg-obra", "up"],
+    [".pg-hero__big", "big"], [".pg-title:not(.pg-faq .pg-title)", "up"], [".pg-fan", "up"], [".pg-obra", "up"], 
     // páginas de proyecto
     [".pp-hero__top > *", "up"], [".pp-hero__img", "img"], [".pp-col > *", "up"],
     [".pp-journey__head > *", "up"], [".pp-demo__head > *", "up"], [".pp-stage", "up"],
@@ -469,7 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const DUR = { up: 1000, big: 1300, img: 1300 };
   const items = new Map();
-  const deskFx = matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)").matches;
+  const deskFx = matchMedia("(prefers-reduced-motion: no-preference)").matches;
   GROUPS.forEach(([sel, kind]) => {
     if (!sel) return;
     document.querySelectorAll(sel).forEach((el) => {
@@ -581,6 +583,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const D = window.ER = window.ER || {};
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  // 12-13: en celular/iPad la barra del navegador cambia el alto al hacer scroll; sin esto todo se recalcula y "salta"
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const $ = (x) => (typeof x === "string" ? document.querySelector(x) : x);
   const clear = (x) => /rgba?\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(x).backgroundColor);
   const solid = (el) => { // lo que tapa necesita fondo propio (el de <main> o el de la página)
@@ -592,8 +596,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const tops = () => boxes.forEach((b) => b.style.setProperty("--fx-top", Math.min(0, H() - b.offsetHeight) + "px"));
   ScrollTrigger.addEventListener("refreshInit", tops);
   D.fx = {
-    q: "(min-width: 901px) and (prefers-reduced-motion: no-preference)",
+    q: "(prefers-reduced-motion: no-preference)", // 12-13: igual en compu, iPad y celular (Emily)
     S: 1.2, // inercia del scrub (segundos que tarda en alcanzar al scroll)
+    // 12-13: tramo útil de un progreso 0→1, con respiro al inicio (a) y pausa al final (b): la animación se completa
+    // y se queda quieta un momento antes de que se siga bajando, así nunca queda "a medias"
+    span(p, a = .08, b = .82) { return Math.min(1, Math.max(0, (p - a) / (b - a))); },
     desk(fn) { gsap.matchMedia().add(D.fx.q, fn); },
     stage(layers, { hold = false, after = [] } = {}) {
       layers = layers.map($).filter(Boolean); after = after.map($).filter(Boolean);
@@ -603,7 +610,10 @@ document.addEventListener("DOMContentLoaded", () => {
       layers[0].before(st); st.append(box); layers.forEach((l) => box.append(l));
       layers.slice(1).forEach(solid);
       let hd = null;
-      if (hold) { hd = document.createElement("div"); hd.className = "fx-hold"; hd.setAttribute("aria-hidden", "true"); st.append(hd); }
+      if (hold) {
+        hd = document.createElement("div"); hd.className = "fx-hold"; hd.setAttribute("aria-hidden", "true"); st.append(hd);
+        if (typeof hold === "number") hd.style.height = hold * 100 + "svh"; // cuántas pantallas de scroll se queda quieta
+      }
       after.forEach((el) => { st.append(el); solid(el.classList.contains("fx-stage") ? el.querySelector(".fx-box > *") : el); });
       boxes.push(box); tops();
       return { st, box, hold: hd };
@@ -613,6 +623,38 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!d) { d = document.createElement("i"); d.className = "fx-dim"; d.setAttribute("aria-hidden", "true"); el.append(d); if (getComputedStyle(el).position === "static") el.style.position = "relative"; el.style.isolation = "isolate"; } // isolate: el velo no tapa a la que entra encima
       return d;
     },
+    // tramo [a, b] (en pantallas) del scroll extra de un .fx-hold: para encadenar pasos mientras la sección está quieta
+    seg(hold, a, b, vars = {}) {
+      return { trigger: hold, start: () => `top+=${a * H()} bottom`, end: () => `top+=${b * H()} bottom`, scrub: D.fx.S, invalidateOnRefresh: true, ...vars };
+    },
+    // texto que se "rellena" al leer: cada palabra pasa de tenue a llena con el scroll (respeta <b>, <br>, etc.)
+    words(el) {
+      if (el._fxW) return el._fxW;
+      const out = [], walk = (n) => [...n.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.append(t); return; }
+            const w = document.createElement("span"); w.className = "fx-w"; w.textContent = t; frag.append(w); out.push(w);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && !c.classList.contains("fx-w")) walk(c);
+      });
+      walk(el); el._fxW = out; return out;
+    },
+    // 12-13: una ola suave (cada palabra tarda en llenarse y se solapa con ~12 más), más inercia para que leer
+    // rápido no se vea brusco, y una pausa al final con todo el texto lleno
+    fill(els, scrollTrigger) {
+      const ws = [...(typeof els === "string" ? document.querySelectorAll(els) : els)].flatMap((e) => D.fx.words(e));
+      if (!ws.length) return null;
+      const tl = gsap.timeline({ scrollTrigger: { ...scrollTrigger, scrub: 1.8 } });
+      tl.fromTo(ws, { opacity: .16 }, { opacity: 1, ease: "sine.inOut", duration: 1.2, stagger: .1 }, 0);
+      tl.to({}, { duration: tl.duration() * .15 });
+      return tl;
+    },
+    // cuántas pantallas de scroll necesita un texto para leerse con calma (≈ 55 palabras por pantalla)
+    readLen(els) { const n = [...document.querySelectorAll(els)].reduce((a, e) => a + e.textContent.trim().split(/\s+/).length, 0); return Math.max(1.2, n / 55); },
     // radio estándar de panel (--r-panel en site.css) en px, para animarlo
     rp() { return Math.min(52, Math.max(26, innerWidth * .036)); },
     // la sección que sube entra como un panel: borde recto, esquinas de arriba con el radio estándar que se aplanan al llegar
@@ -649,17 +691,45 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 /* ---------- Proyectos (services.html): secciones al hacer scroll (2026-12-12, v2) ----------
-   Al entrar solo se ve el hero · "los más actuales" sube como un panel por encima del hero (que se oscurece un poco) ·
+   Al entrar solo se ve el hero · "los más actuales" sube como un panel por encima del hero (que se oscurece un poco),
+   se queda quieta mientras el scroll gira el abanico (pasan todos) y luego la galería sube encima ·
    "galería de proyectos": las filas entran una sola vez y se quedan (12-12: se pueden ver todas al bajar/subir) · pie = telón. */
 document.addEventListener("DOMContentLoaded", () => {
   const D = window.ER || {};
   if (!D.fx || !document.querySelector(".pg-hero")) return;
-  D.fx.stage([".pg-hero"], { after: [".pg-actuales"] });
+  // "los más actuales" se queda quieta mientras el scroll hace girar el abanico (pasan todos); después la galería sube encima
+  const nFan = document.querySelectorAll("#fan > .pg-act").length || 4;
+  const act = D.fx.stage([".pg-actuales"], { hold: nFan * .6, after: [".pg-galeria"] });
+  D.fx.stage([".pg-hero"], { after: [act.st] });
   D.fx.desk(() => {
-    const S = D.fx.S, act = document.querySelector(".pg-actuales");
-    D.fx.rise(act);
-    gsap.to(D.fx.dim(".pg-hero"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: act, start: "top bottom", end: "top top", scrub: S } });
+    const S = D.fx.S;
+    D.fx.rise(act.box);
+    gsap.to(D.fx.dim(".pg-hero"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: act.st, start: "top bottom", end: "top top", scrub: S } });
+    if (D.fan) {
+      const o = { p: 0 };
+      gsap.to(o, { p: 1, ease: "none", scrollTrigger: { trigger: act.hold, start: "top bottom", end: "bottom bottom", scrub: S,
+        onToggle: (st) => D.fan.lock(st.isActive || st.progress > 0) }, onUpdate: () => D.fan.scroll(D.fx.span(o.p)) });
+    }
+    D.fx.rise(".pg-galeria");
+    gsap.to(D.fx.dim(".pg-actuales"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: ".pg-galeria", start: "top bottom", end: "top top", scrub: S } });
+    return () => D.fan && D.fan.lock(false);
   });
+  // preguntas frecuentes (12-13): en compu la sección entra desde la derecha mientras se acerca y las tarjetas
+  // se acomodan detrás, de a una; en celular entra deslizando una sola vez
+  const faq = document.querySelector(".pg-faq");
+  if (faq && window.gsap && !(D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    const its = faq.querySelectorAll(".pg-faq__item"), ttl = faq.querySelector(".pg-title");
+    gsap.matchMedia().add({ d: "all", m: "not all" }, (ctx) => { // 12-13: la misma entrada en compu, iPad y celular
+      if (ctx.conditions.d) {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: faq, start: "top bottom", end: "top 25%", scrub: D.fx.S } });
+        tl.fromTo(faq, { xPercent: 60, opacity: .4 }, { xPercent: 0, opacity: 1, ease: "power2.out", duration: 1 }, 0)
+          .fromTo(ttl, { x: 160, opacity: 0 }, { x: 0, opacity: 1, ease: "power2.out", duration: .7 }, .25)
+          .fromTo(its, { x: 220, opacity: 0 }, { x: 0, opacity: 1, ease: "power2.out", duration: .6, stagger: .07 }, .35);
+      } else {
+        gsap.fromTo(faq, { x: "40%", opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: faq, start: "top 90%", once: true } });
+      }
+    });
+  }
   // galería: cada fila entra UNA vez (sube y aparece) y se queda; al volver a subir no desaparece nada
   if (window.gsap && !(D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     const obras = [...document.querySelectorAll(".pg-grid > .pg-obra")];
