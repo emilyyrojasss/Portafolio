@@ -3320,3 +3320,9 @@ body, button, input, textarea, select { font-family: var(--font-body); }
   -webkit-mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; }
 /* (12-12) solo el patrón de líneas de fondo: la "e" grande se quita (oculta, no borrada) */
 .cv-story > .cv-story__iso { display: none !important; }
+
+/* (12-12) galería de Proyectos: el nombre de cada proyecto va en el color de SU marca (--pc en cada tarjeta,
+   el mismo --p de su página; Yellowmaps en un amarillo más hondo para que se lea sobre el fondo claro) */
+.pg-obra__name { color: var(--pc, #222); }
+/* la bajada acompaña al nombre: el mismo color de marca, un tono más oscuro (antes iba en otro color de la paleta y chocaba) */
+.pg-obra[style*="--pc"] .pg-obra__tag { color: color-mix(in srgb, var(--pc), #1d1d1d 35%); }
