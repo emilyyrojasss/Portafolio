@@ -373,3 +373,31 @@
   /* iPad: proyectos en 3 columnas, como en compu */
   .h-obras__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; }
 }
+
+/* ---------- Animaciones por sección al hacer scroll (2026-12-12, home.js → "Secciones") ----------
+   Hero quieto y "hola, soy Emi" pasa por encima · "lo que me gusta hacer" entra de lado ·
+   herramientas y proyectos = scroll normal · "me inspiran" sube como una ola · final (contacto + pie) se descubre detrás. */
+.v2 main section { position: relative; }
+.v2 .h-gusta, .v2 .h-inspira { background: var(--h-crema); }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  /* cada una de estas ocupa la pantalla entera */
+  .h-hola, .h-gusta, .h-inspira { min-height: 100svh; }
+  .h-hola, .h-gusta, .h-inspira { display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* (12-12) hero: el ÚNICO fondo es el patrón de flores de Emily (assets-04 → flores-full.svg, recortado a sus trazos),
+   estirado a todo el fondo (cover: se corta en los bordes, nunca queda vacío), tono sobre tono.
+   La flor grande (.h-v__flor) se oculta; la espiral de mockups SÍ se queda. */
+.h-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(60, 0, 25, .12);
+  -webkit-mask: url("../img/brand/flores-full.svg") center / cover no-repeat; mask: url("../img/brand/flores-full.svg") center / cover no-repeat; }
+.h-v__flor { display: none !important; }
+
+/* (12-12) primera pantalla más clara: qué hace Emily (esquina izq.) + botón fijo a proyectos, visibles desde el inicio */
+.h-v__go { position: absolute; z-index: 3; left: 50%; translate: -50% 0; bottom: calc(clamp(22px, 7.5vh, 70px) - .55em);
+  display: inline-flex; align-items: center; gap: .5em; padding: .7em 1.4em; border-radius: 999px;
+  background: #fff; color: var(--hv-bg); font-family: var(--font-display); font-weight: 700; font-size: clamp(.85rem, 1.05vw, 1rem);
+  text-decoration: none; transition: background-color .25s; }
+.h-v__go svg { width: .85em; height: .85em; }
+.h-v__go:hover, .h-v__go:focus-visible { background: color-mix(in srgb, #fff, #000 10%); }
+@media (max-width: 760px) { .h-v__go { bottom: calc(clamp(22px, 7.5vh, 70px) + 2.6em); } }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página no encontrada — Emily Rojas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B12557">
+<link rel="icon" href="/assets/img/brand/isotipo-e.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://use.typekit.net/lbt4amb.css">
+<!-- Página de error (GitHub Pages la usa sola para cualquier link que no exista). Rutas absolutas (/) a propósito. -->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { position: relative; overflow: hidden; display: grid; place-items: center; text-align: center;
+    background: #B12557; color: #fff; font-family: "tt-commons-pro", sans-serif; }
+  body::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(60, 0, 25, .12);
+    -webkit-mask: url("/assets/img/brand/flores-full.svg") center / cover no-repeat; mask: url("/assets/img/brand/flores-full.svg") center / cover no-repeat; }
+  main { position: relative; padding: 24px; }
+  .iso { width: 56px; height: 56px; }
+  h1 { margin: 18px 0 0; font-family: "berthold-block-w1g", sans-serif; font-weight: 700; font-size: clamp(6rem, 22vw, 15rem); line-height: .9; }
+  p { margin: 18px auto 0; max-width: 26em; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.4; }
+  a.go { display: inline-flex; align-items: center; gap: .5em; margin-top: 32px; padding: .8em 1.6em; border-radius: 999px;
+    background: #fff; color: #B12557; font-family: "berthold-block-w1g", sans-serif; font-weight: 700; font-size: 1.05rem;
+    text-decoration: none; transition: background-color .25s; }
+  a.go:hover, a.go:focus-visible { background: color-mix(in srgb, #fff, #000 10%); }
+  a.go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main>
+    <img class="iso" src="/assets/img/brand/isotipo-e-blanco.svg" alt="Emily Rojas">
+    <h1>404</h1>
+    <p id="t">Ups, esta página no existe o se movió de lugar.</p>
+    <a class="go" id="b" href="/">Volver al inicio</a>
+  </main>
+  <script>
+    try { if (localStorage.getItem("er-lang") === "en") {
+      document.documentElement.lang = "en"; document.title = "Page not found — Emily Rojas";
+      document.getElementById("t").textContent = "Oops, this page doesn't exist or it moved.";
+      document.getElementById("b").textContent = "Back to home";
+    } } catch (e) {}
+  </script>
+</body>
+</html>

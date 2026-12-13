@@ -46,14 +46,44 @@ document.addEventListener("DOMContentLoaded", () => {
   const st = (trigger, start = "top 80%") => ({ trigger, start, once: true });
   const up = { y: 40, opacity: 0, duration: 1, ease: "power3.out" };
 
-  // Hero: el texto entra y Emily sube desde abajo
+  /* Hero al cargar (no usa scroll, 2026-12-12): baja como una cortina el frambuesa liso con el texto,
+     y después entra de lado todo el panel de la foto (fondo baya con la flor + Emily). */
   gsap.timeline({ delay: .15 })
-    .from(".cv-hero__copy > *", { ...up, stagger: .1 })
-    .from(".cv-hero__img", { opacity: 0, duration: 1.2, ease: "power2.out" }, 0);
+    .fromTo(".cv-hero", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power4.inOut", clearProps: "clipPath" })
+    .fromTo(".cv-hero__img", { xPercent: 100 }, { xPercent: 0, duration: 1.3, ease: "power4.out" }, .55)
+    .from(".cv-hero__copy > *", { ...up, stagger: .1 }, .7);
 
-  // Tarjetas con fotos (imagen de Canva): entran girando un poquito
-  gsap.from(".cv-cards", { y: 60, rotate: -4, opacity: 0, duration: 1.1, ease: "back.out(1.3)", scrollTrigger: st(".cv-intro") });
-  gsap.from(".cv-intro__text", { ...up, scrollTrigger: st(".cv-intro") });
+  const desk = D.fx && matchMedia(D.fx.q).matches;
+  /* Secciones al hacer scroll (compu, v2 "fluida"): estructura ER.fx de site.js, todo con inercia y curvas
+     · "Soy diseñadora publicitaria…" viene de atrás hacia adelante (de chiquita a grande) sobre el hero, que se oscurece
+     · "¿cómo llegué hasta aquí?" sube encima como un panel (borde recto, esquinas estándar)
+     · "lo que me representa" entra desde la derecha como panel; la historia se oscurece un poco
+     · skills: SIN entrada (12-12, Emily): la banda ya se mueve sola · AI & Beyond: se abre desde el centro, como puertas */
+  if (D.fx) {
+    const FX = D.fx;
+    const hist = FX.stage([".cv-story", ".cv-values"], { hold: true });
+    const top = FX.stage([".cv-hero", ".cv-intro"], { hold: true, after: [hist.st] });
+    FX.desk(() => {
+      const S = FX.S, R = () => FX.rp();
+      gsap.timeline({ scrollTrigger: { trigger: top.hold, start: "top bottom", end: "bottom bottom", scrub: S, invalidateOnRefresh: true } })
+        .fromTo(".cv-intro", { scale: .3, borderRadius: R, transformOrigin: "50% 60%" }, { scale: 1, borderRadius: 0, ease: "power2.inOut" }, 0)
+        .fromTo(".cv-intro", { opacity: 0 }, { opacity: 1, duration: .2, ease: "power1.out" }, 0)
+        .to(FX.dim(".cv-hero"), { opacity: .3, ease: "power1.in" }, 0);
+      FX.rise(hist.box);
+      gsap.to(FX.dim(".cv-intro"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: hist.st, start: "top bottom", end: "top top", scrub: S } });
+      gsap.timeline({ scrollTrigger: { trigger: hist.hold, start: "top bottom", end: "bottom bottom", scrub: S, invalidateOnRefresh: true } })
+        .fromTo(".cv-values", { xPercent: 100 }, { xPercent: 0, ease: "power2.inOut" }, 0)
+        .fromTo(".cv-values", { borderTopLeftRadius: R, borderBottomLeftRadius: R }, { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ease: "power2.in" }, 0)
+        .to(FX.dim(".cv-story"), { opacity: .3, ease: "power1.in" }, 0);
+      gsap.fromTo(".cv-ai", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", scrollTrigger: { trigger: ".cv-ai", start: "top 95%", end: "top 20%", scrub: S } });
+    });
+  }
+
+  // Tarjetas con fotos (imagen de Canva): entran girando un poquito (en celular; en compu entra toda la sección)
+  if (!desk) {
+    gsap.from(".cv-cards", { y: 60, rotate: -4, opacity: 0, duration: 1.1, ease: "back.out(1.3)", scrollTrigger: st(".cv-intro") });
+    gsap.from(".cv-intro__text", { ...up, scrollTrigger: st(".cv-intro") });
+  }
 
   // Bloques de texto
   [".cv-story", ".cv-ai"].forEach((s) => gsap.from(`${s} > :not(.cv-flor)`, { ...up, stagger: .12, scrollTrigger: st(s) }));

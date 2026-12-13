@@ -120,7 +120,7 @@
   const hx = $("#hx"), hxStage = $("#hxStage");
   const N = 24, STEP_A = 720 / N; // dos vueltas justas: ninguna tarjeta cae encima de otra
   const order = Array.from({ length: N }, (_, i) => (i * 7) % N + 1);
-  hx.innerHTML = order.map((n) => `<div class="h-v__card"><img src="assets/img/espiral/${String(n).padStart(2, "0")}.jpg" alt="" decoding="async"><i></i></div>`).join("");
+  hx.innerHTML = order.map((n) => `<div class="h-v__card"><img src="assets/img/espiral/${String(n).padStart(2, "0")}.jpg?v=3" alt="" decoding="async"><i></i></div>`).join("");
   const cards = [...hx.children], tints = cards.map((c) => c.lastElementChild);
   let cw, R, stepY, total;
   const medirHx = () => {
@@ -339,7 +339,7 @@
   if (reduce) cartas[orden[0]].classList.add("is-open");
   else {
     gsap.set(cartas, { y: -innerHeight * .5, opacity: 0, rotation: (i) => (i % 2 ? -25 : 25) });
-    ScrollTrigger.create({ trigger: mazo, start: "top 80%", once: true, onEnter: () => {
+    ScrollTrigger.create({ id: "mazo", trigger: mazo, start: "top 80%", once: true, onEnter: () => {
       [...orden].reverse().forEach((ci, k) => {
         const p = SLOT[Math.min(orden.indexOf(ci), SLOT.length - 1)];
         gsap.to(cartas[ci], { y: 0, opacity: 1, rotation: p.r, duration: .8, delay: k * .09, ease: "back.out(1.3)" });
@@ -445,5 +445,38 @@
   rueda.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") ruedaHover = true; });
   rueda.addEventListener("pointerleave", () => (ruedaHover = false));
   auto();
+
+
+  /* ---------- Secciones al hacer scroll (2026-12-12, v2 "fluida": estructura ER.fx de site.js) ----------
+     1. El hero se queda quieto (se oscurece un poco) y "hola, soy Emi" sube encima como un panel (ER.fx.rise).
+     2. "Lo que me gusta hacer" entra desde la derecha como panel: borde recto, esquinas estándar que se aplanan; "hola" se oscurece.
+     3. Herramientas y proyectos: scroll normal.
+     4. "Me inspiran" sube como panel sobre los proyectos (que se quedan quietos y se oscurecen un poco).
+     5. Final (contacto + pie, juntos): telón compartido en site.js, igual en todas las páginas.
+     Todo con inercia (scrub ER.fx.S) y curvas; solo en compu (>900px). En celular el scroll es normal. */
+  const FX = D.fx;
+  if (FX) {
+    const hola = FX.stage([".h-hola", ".h-gusta"], { hold: true });
+    FX.stage(["#inicio"], { after: [hola.st] });
+    FX.stage([".h-obras"], { after: [".h-inspira"] });
+    FX.desk(() => {
+      const S = FX.S, R = () => FX.rp();
+      // 1 · hola sube como panel sobre el hero, que se oscurece un poco
+      FX.rise(hola.box);
+      gsap.to(FX.dim("#inicio"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: hola.st, start: "top bottom", end: "top top", scrub: S } });
+      // 2 · "lo que me gusta hacer" entra de lado como panel (borde recto, esquinas estándar que se aplanan al llegar)
+      gsap.timeline({ scrollTrigger: { trigger: hola.hold, start: "top bottom", end: "bottom bottom", scrub: S, invalidateOnRefresh: true } })
+        .fromTo(".h-gusta", { xPercent: 100 }, { xPercent: 0, ease: "power2.inOut" }, 0)
+        .fromTo(".h-gusta", { borderTopLeftRadius: R, borderBottomLeftRadius: R }, { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ease: "power2.in" }, 0)
+        .to(FX.dim(".h-hola"), { opacity: .3, ease: "power1.in" }, 0);
+      // el mazo se reparte cuando "lo que me gusta hacer" ya casi llegó (no antes, que está fuera de pantalla)
+      const m = ScrollTrigger.getById("mazo");
+      if (m) { const v = m.vars; m.kill(); ScrollTrigger.create({ ...v, id: "mazo-fx", trigger: hola.hold, start: "80% bottom" }); }
+      // 4 · "me inspiran" sube como panel sobre los proyectos
+      const insp = document.querySelector(".h-inspira");
+      FX.rise(insp);
+      gsap.to(FX.dim(".h-obras"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: insp, start: "top bottom", end: "top top", scrub: S } });
+    });
+  }
 
 })();

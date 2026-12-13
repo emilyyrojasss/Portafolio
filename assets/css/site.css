@@ -6,6 +6,9 @@
    --font-body    = TT Commons Pro (texto, botones, inputs; 400 y 700, más tt-commons-pro-thin 100). Solo pesos 400 / 700. */
 
 :root {
+  /* Bordes (estándar 12-12): tarjetas = --r-card · paneles grandes (certificados, secciones que entran) = --r-panel */
+  --r-card: clamp(16px, 1.6vw, 24px);
+  --r-panel: clamp(26px, 3.6vw, 52px);
   /* Paleta cromática "Dramática y exuberante" (2026-12-03). Principales 70%: frambuesa 25, naranja intenso 20,
      amarillo oliva 15, baya profunda 10 · Secundarios 30%: ocre 12, lavanda 10, café oscuro 8.
      Los nombres de las variables quedan de paletas anteriores: fucsia=frambuesa, turquesa=baya, coral=naranja intenso,
@@ -2379,8 +2382,9 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .cv .mt { --mt-bg: #800244; --mt-flor: #6A0138; }  /* Sobre mí: baya */
 .mt { position: relative; overflow: hidden; isolation: isolate; background: var(--mt-bg); color: #fff; text-align: center;
   display: flex; flex-direction: column; align-items: center; padding: 5.3vw var(--gutter) 5.1vw; font-family: var(--font-body); }
-.mt__flor { position: absolute; z-index: -1; left: 50%; top: 0; height: 100%; aspect-ratio: 1480 / 1068; translate: -50% 0;
-  background: var(--mt-flor); -webkit-mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat; mask: url("../img/brand/flor-mente.png") center / 100% 100% no-repeat; pointer-events: none; }
+.mt__flor { position: absolute; z-index: -1; left: 50%; top: 50%; height: 161%; aspect-ratio: 1; translate: -50% -50%;
+  /* (12-12) flor COMPLETA (flor-asset.svg de Emily): la sección la recorta, pero al girar ya no se ven bordes cortados */
+  background: var(--mt-flor); -webkit-mask: url("../img/brand/flor-asset.svg") center / 100% 100% no-repeat; mask: url("../img/brand/flor-asset.svg") center / 100% 100% no-repeat; pointer-events: none; }
 .mt .mt__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 4.36vw; line-height: 1; letter-spacing: -.01em !important; }
 .mt .mt__text { margin: 2.4vw 0 0; font-size: 1.95vw; font-weight: 400; line-height: 1; }
 .mt__pill { margin-top: 1.75vw; display: inline-flex; align-items: center; justify-content: center; gap: .75em; letter-spacing: .01em;
@@ -3267,3 +3271,52 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .cv-curt__brand { display: block; width: auto; max-width: none; }
 .cv-curt__brand--lagar { height: 1.7em; }
 .cv-curt__brand--faco { height: 2.2em; } /* sin "Respaldo" ni "Desde 1951" (12-10) */
+
+/* ---------- Pie como telón (todas las páginas, site.js arma .h-end = contacto + pie) ---------- */
+.has-end main { z-index: 1; }
+.h-end { position: sticky; bottom: 0; z-index: 0; }
+.h-end__dim { position: absolute; inset: 0; z-index: 5; background: #000; pointer-events: none; opacity: 0; }
+
+/* ---------- Proyectos y Sobre mí · secciones al hacer scroll (site.js / about.js, 2026-12-12) ---------- */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .pg-hero { height: 100svh; }                 /* al entrar solo se ve el hero */
+  .pg-galeria { overflow: clip; }              /* las tarjetas entran desde fuera de los lados */
+  .cv-hero { min-height: 100svh; }
+  .cv-intro { min-height: 100svh; align-content: center; }
+  .cv-values { min-height: 100svh; }
+  .cv-story { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* 5q · Cortina, hover (12-12): sin grises. "ver la credencial" en minúscula con una flechita corta (SVG); al pasar el
+   mouse el texto toma un tono más oscuro del color de la tarjeta. Las franjas cerradas, al pasar el mouse, se oscurecen
+   un poquito en su propio color (antes un rectángulo claro sobre la zona del número quedaba "flotando" al abrir: bug). */
+.cv-curt:not(.is-open) .cv-curt__tab::before { content: none !important; }
+.cv-curt:not(.is-open):hover .cv-curt__label { translate: none; }
+@media (hover: hover) and (min-width: 861px) {
+  .cv-curtain .cv-curt { transition: flex-basis .9s cubic-bezier(.7, 0, .2, 1), flex-grow .9s cubic-bezier(.7, 0, .2, 1), background-color .35s; }
+  .cv-curt:not(.is-open):hover { background-color: color-mix(in srgb, var(--c), #000 9%); }
+}
+.cv-curt__arrow { display: inline-block; width: .72em; height: .72em; margin-left: .1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: none; }
+.cv-curtain .cv-curt .cv-curt__cred { gap: .3em; }
+@media (min-width: 861px) { .cv-curtain .cv-curt .cv-curt__cred:hover { color: color-mix(in srgb, var(--c), #000 30%) !important; background: none; opacity: 1; } }
+@media (max-width: 860px) { .cv-curt__cred:hover { color: color-mix(in srgb, var(--c), #000 30%) !important; } }
+.cv-curt__cred:hover .cv-curt__arrow { transform: translate(1px, -1px); }
+/* ER.fx (site.js): .fx-stage > .fx-box (sticky, capas apiladas) + .fx-hold (scroll extra) + lo que sube encima */
+.fx-hold { display: none; }
+.fx-dim { position: absolute; inset: 0; z-index: 50; background: #000; opacity: 0; pointer-events: none; }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .fx-stage { position: relative; }
+  .fx-box { position: sticky; top: var(--fx-top, 0px); display: grid; overflow: clip; z-index: 1; }
+  .fx-box > * { grid-area: 1 / 1; min-width: 0; }
+  .fx-box > :nth-child(n+2) { position: relative; z-index: 2; }
+  .fx-hold { display: block; height: 110svh; }
+  .fx-stage > :not(.fx-box):not(.fx-hold) { position: relative; z-index: 3; }
+}
+
+/* (12-12) "¿cómo llegué hasta aquí?": patrón de líneas de Emily (lineas.svg) de fondo,
+   UNA copia estirada a todo el fondo (cover, nunca repetida), mismo tono que la "e" (blanco al 8%) */
+.cv-story::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: rgba(255, 255, 255, .08);
+  -webkit-mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; }
+/* (12-12) solo el patrón de líneas de fondo: la "e" grande se quita (oculta, no borrada) */
+.cv-story > .cv-story__iso { display: none !important; }

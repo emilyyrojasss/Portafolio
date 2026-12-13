@@ -61,7 +61,7 @@
       </nav>
       <a class="ft__mail" href="mailto:${C.email}">${C.email}</a>
       <p class="ft__big" aria-hidden="true">Portafolio</p>
-      <p class="ft__copy"><span>©&nbsp; ${new Date().getFullYear()} Emily Rojas Solórzano</span><span>San José. Costa Rica</span></p>`;
+      <p class="ft__copy"><span>©&nbsp; ${new Date().getFullYear()} Emily Rojas Solórzano</span><span>San José, Costa Rica</span></p>`;
   }
 
   /* ---------- Panel "Hablemos" ----------
@@ -469,10 +469,13 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const DUR = { up: 1000, big: 1300, img: 1300 };
   const items = new Map();
+  const deskFx = matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)").matches;
   GROUPS.forEach(([sel, kind]) => {
     if (!sel) return;
     document.querySelectorAll(sel).forEach((el) => {
-      if (items.has(el) || el.closest("[hidden], .h-rv, .talk:not(.ct-page)") || el.classList.contains("h-rv")) return;
+      if (items.has(el) || el.closest("[hidden], .h-rv, .h-end, .talk:not(.ct-page)") || el.classList.contains("h-rv")) return;
+      // la galería de Proyectos tiene su propia animación con el scroll en compu (bloque "Proyectos" más abajo)
+      if (el.closest(".pg-grid")) return; // la galería de Proyectos entra con su propio batch (bloque "Proyectos")
       // si el elemento ya usa "translate" (centrados, etc.), solo se aclara
       const k = kind !== "img" && getComputedStyle(el).translate !== "none" ? "fade" : kind;
       items.set(el, k);
@@ -563,3 +566,105 @@ document.addEventListener("DOMContentLoaded", () => {
   build();
   mq.addEventListener("change", build);
 })();
+
+/* ---------- Secciones al hacer scroll: herramientas compartidas (2026-12-12, v2 "fluida") ----------
+   Estructura (CSS al final de site.css, solo compu >900px; en celular todo queda en flujo normal):
+     .fx-stage
+       .fx-box   → sticky: se queda quieta. Sus hijos se apilan en la misma celda (la 2.ª capa entra ENCIMA de la 1.ª)
+       .fx-hold  → (opcional) una pantalla extra de scroll mientras la 2.ª capa entra
+       …después  → (opcional) la sección que sube por encima de la caja quieta
+   ER.fx.stage([prev, next?], { hold, after }) arma eso. Las animaciones usan scrub con inercia (ER.fx.S) y curvas,
+   así se sienten fluidas: como ya no hay que compensar posiciones, la inercia no hace temblar nada.
+   ER.fx.rise(el) → la sección sube como un panel: borde recto y esquinas con el radio estándar (--r-panel) que se aplanan.
+   El pie (contacto "¿tienes algo en mente?" + .ft, juntos en .h-end) se descubre como telón en TODAS las páginas. */
+(() => {
+  const D = window.ER = window.ER || {};
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const $ = (x) => (typeof x === "string" ? document.querySelector(x) : x);
+  const clear = (x) => /rgba?\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(x).backgroundColor);
+  const solid = (el) => { // lo que tapa necesita fondo propio (el de <main> o el de la página)
+    if (!clear(el)) return;
+    for (let n = el.parentElement; n; n = n.parentElement) if (!clear(n)) { el.style.backgroundColor = getComputedStyle(n).backgroundColor; return; }
+  };
+  const H = () => innerHeight;
+  const boxes = [];
+  const tops = () => boxes.forEach((b) => b.style.setProperty("--fx-top", Math.min(0, H() - b.offsetHeight) + "px"));
+  ScrollTrigger.addEventListener("refreshInit", tops);
+  D.fx = {
+    q: "(min-width: 901px) and (prefers-reduced-motion: no-preference)",
+    S: 1.2, // inercia del scrub (segundos que tarda en alcanzar al scroll)
+    desk(fn) { gsap.matchMedia().add(D.fx.q, fn); },
+    stage(layers, { hold = false, after = [] } = {}) {
+      layers = layers.map($).filter(Boolean); after = after.map($).filter(Boolean);
+      if (!layers.length) return {};
+      const st = document.createElement("div"); st.className = "fx-stage";
+      const box = document.createElement("div"); box.className = "fx-box";
+      layers[0].before(st); st.append(box); layers.forEach((l) => box.append(l));
+      layers.slice(1).forEach(solid);
+      let hd = null;
+      if (hold) { hd = document.createElement("div"); hd.className = "fx-hold"; hd.setAttribute("aria-hidden", "true"); st.append(hd); }
+      after.forEach((el) => { st.append(el); solid(el.classList.contains("fx-stage") ? el.querySelector(".fx-box > *") : el); });
+      boxes.push(box); tops();
+      return { st, box, hold: hd };
+    },
+    dim(el) { // velo oscuro para la sección que queda atrás
+      el = $(el); let d = el.querySelector(":scope > .fx-dim");
+      if (!d) { d = document.createElement("i"); d.className = "fx-dim"; d.setAttribute("aria-hidden", "true"); el.append(d); if (getComputedStyle(el).position === "static") el.style.position = "relative"; el.style.isolation = "isolate"; } // isolate: el velo no tapa a la que entra encima
+      return d;
+    },
+    // radio estándar de panel (--r-panel en site.css) en px, para animarlo
+    rp() { return Math.min(52, Math.max(26, innerWidth * .036)); },
+    // la sección que sube entra como un panel: borde recto, esquinas de arriba con el radio estándar que se aplanan al llegar
+    rise(el, vars = {}) {
+      el = $(el);
+      return gsap.fromTo(el, { borderTopLeftRadius: () => D.fx.rp(), borderTopRightRadius: () => D.fx.rp() },
+        { borderTopLeftRadius: 0, borderTopRightRadius: 0, ease: "power2.in",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: D.fx.S, invalidateOnRefresh: true, ...vars } });
+    }
+  };
+  // pie como telón: .h-end = "¿tienes algo en mente?" (si es la última sección) + footer.ft, pegado abajo detrás de <main>
+  document.addEventListener("DOMContentLoaded", () => {
+    const main = document.querySelector("main"), ft = document.querySelector("footer.ft");
+    if (!main || !ft) return;
+    let end = document.querySelector(".h-end");
+    if (!end) {
+      end = document.createElement("div"); end.className = "h-end";
+      main.after(end);
+      const mt = main.querySelector(":scope > .mt");
+      const last = [...main.children].filter((x) => x.matches("section")).pop();
+      if (mt && mt === last) end.append(mt);
+      end.append(ft);
+    }
+    document.documentElement.classList.add("has-end");
+    const dim = document.createElement("i"); dim.className = "h-end__dim"; dim.setAttribute("aria-hidden", "true"); end.append(dim);
+    D.fx.desk(() => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: main, start: "bottom bottom", end: () => `bottom ${H() - end.offsetHeight}px`, scrub: D.fx.S, invalidateOnRefresh: true, refreshPriority: -1 } });
+      tl.fromTo(dim, { opacity: .55 }, { opacity: 0, ease: "none" }, 0);
+      const txt = end.querySelectorAll(".mt > :not(.mt__flor)"), flor = end.querySelector(".mt__flor");
+      if (txt.length) tl.fromTo(txt, { yPercent: 60 }, { yPercent: 0, ease: "none" }, 0);
+      if (flor) tl.fromTo(flor, { rotation: -35, scale: .8 }, { rotation: 0, scale: 1, ease: "none" }, 0);
+    });
+  });
+})();
+
+/* ---------- Proyectos (services.html): secciones al hacer scroll (2026-12-12, v2) ----------
+   Al entrar solo se ve el hero · "los más actuales" sube como un panel por encima del hero (que se oscurece un poco) ·
+   "galería de proyectos": las filas entran una sola vez y se quedan (12-12: se pueden ver todas al bajar/subir) · pie = telón. */
+document.addEventListener("DOMContentLoaded", () => {
+  const D = window.ER || {};
+  if (!D.fx || !document.querySelector(".pg-hero")) return;
+  D.fx.stage([".pg-hero"], { after: [".pg-actuales"] });
+  D.fx.desk(() => {
+    const S = D.fx.S, act = document.querySelector(".pg-actuales");
+    D.fx.rise(act);
+    gsap.to(D.fx.dim(".pg-hero"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: act, start: "top bottom", end: "top top", scrub: S } });
+  });
+  // galería: cada fila entra UNA vez (sube y aparece) y se queda; al volver a subir no desaparece nada
+  if (window.gsap && !(D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    const obras = [...document.querySelectorAll(".pg-grid > .pg-obra")];
+    gsap.set(obras, { opacity: 0, y: 50 });
+    ScrollTrigger.batch(obras, { start: "top 88%", once: true,
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: .12, overwrite: true }) });
+  }
+});
