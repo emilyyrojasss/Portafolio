@@ -175,10 +175,11 @@
       const face = (Math.cos(rad) + 1) / 2;                       // 1 = de frente
       const x = Math.sin(rad) * R;                                  // posición horizontal en pantalla
       const edge = 1 - Math.min(1, Math.max(0, (Math.abs(y) - total * .3) / (total * .18)));
-      const centro = face > .5 ? Math.max(0, 1 - Math.abs(x) / (cw * 2.2)) * Math.max(0, 1 - Math.abs(y) / (cw * 1.6)) : 0;
+      // (12-15) celular: el texto ocupa todo el ancho, así que se apaga toda la franja del texto (no solo el centro)
+      const centro = face > .5 ? (movil ? 1 : Math.max(0, 1 - Math.abs(x) / (cw * 2.2))) * Math.max(0, 1 - Math.abs(y) / (cw * (movil ? 2.3 : 1.6))) : 0;
       cards[i].style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotateY(${ang.toFixed(2)}deg) translateZ(${R.toFixed(0)}px)`;
       cards[i].style.opacity = (edge * (.35 + .65 * face)).toFixed(3);
-      tints[i].style.opacity = Math.min(.82, .5 * (1 - face) + .75 * centro).toFixed(3);
+      tints[i].style.opacity = Math.min(movil ? .9 : .82, .5 * (1 - face) + (movil ? .95 : .75) * centro).toFixed(3);
     }
   };
   hx.style.transform = "rotateX(-6deg) rotateZ(-4deg)";

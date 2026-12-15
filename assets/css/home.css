@@ -450,3 +450,16 @@ html.cvp-open, html.cvp-open body { overflow: hidden; }
 .cvp__doc { overflow: hidden; }
 .cvp__doc img { width: auto; height: auto; max-width: calc(100vw - 2 * var(--cvp-pad));
   max-height: calc(100vh - 2 * var(--cvp-pad) - 56px); max-height: calc(100svh - 2 * var(--cvp-pad) - 56px); }
+
+/* (12-15) hero más legible: velo frambuesa suave detrás del texto (las tarjetas pasan "por debajo")
+   y un degradado abajo para que "ver proyectos" y los créditos queden limpios. Encima de la espiral, debajo del texto. */
+.h-v::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 26% at 50% 50%, rgba(177, 37, 87, .55), rgba(177, 37, 87, 0) 100%),
+    linear-gradient(to top, rgba(177, 37, 87, .9), rgba(177, 37, 87, 0) 24%); }
+.h-v__s { text-shadow: 0 2px 28px rgba(90, 0, 35, .28); }
+@media (max-width: 760px) {
+  .h-v::after { background:
+    radial-gradient(ellipse 85% 22% at 50% 50%, rgba(177, 37, 87, .8), rgba(177, 37, 87, 0) 100%),
+    linear-gradient(to top, #B12557 4%, rgba(177, 37, 87, 0) 30%); }
+}

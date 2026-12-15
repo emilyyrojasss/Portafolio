@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://portafolio.emilyyrojasss.com/services.html">
 <link rel="icon" href="assets/img/brand/isotipo-e.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://use.typekit.net/lbt4amb.css">
-<link rel="stylesheet" href="assets/css/site.css?v=20261215pf1">
+<link rel="stylesheet" href="assets/css/site.css?v=20261215pf2">
 </head>
 <body class="pg">
 
@@ -44,19 +44,19 @@
       <div class="pg-fan" id="fan" tabindex="0" aria-roledescription="carrusel" aria-label="Los más actuales">
         <a class="pg-act" href="vibinet.html" style="--c: var(--lila); --i: -2; --a: 2">
           <span class="pg-act__img"><img src="assets/img/mockups/cover-vibinet.jpg?v=3" alt="Vibinet" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">Vibinet</span><span class="pg-act__desc">Directorio médico</span></span>
+          <span class="pg-act__body"><span class="pg-act__name">Vibinet</span><span class="pg-act__desc">Directorio médico</span><i class="pg-act__go" aria-hidden="true"></i></span>
         </a>
         <a class="pg-act" href="eatsy.html" style="--c: var(--turquesa); --i: -1; --a: 1">
           <span class="pg-act__img"><img src="assets/img/mockups/cover-eatsy.jpg?v=3" alt="Eatsy" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">Eatsy</span><span class="pg-act__desc">Link-apps para restaurantes</span></span>
+          <span class="pg-act__body"><span class="pg-act__name">Eatsy</span><span class="pg-act__desc">Link-apps para restaurantes</span><i class="pg-act__go" aria-hidden="true"></i></span>
         </a>
         <a class="pg-act" href="yellowmaps.html" style="--c: var(--fucsia); --i: 0; --a: 0">
           <span class="pg-act__img"><img src="assets/img/mockups/cover-yellowmaps.jpg" alt="Yellowmaps" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">Yellowmaps</span><span class="pg-act__desc">Promociones cerca de ti</span></span>
+          <span class="pg-act__body"><span class="pg-act__name">Yellowmaps</span><span class="pg-act__desc">Promociones cerca de ti</span><i class="pg-act__go" aria-hidden="true"></i></span>
         </a>
         <a class="pg-act" href="a3-sports.html" style="--c: var(--naranja); --i: 1; --a: 1">
           <span class="pg-act__img"><img src="assets/img/mockups/cover-a3sports.jpg" alt="A3Sports" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">A3Sports</span><span class="pg-act__desc">Reserva de canchas</span></span>
+          <span class="pg-act__body"><span class="pg-act__name">A3Sports</span><span class="pg-act__desc">Reserva de canchas</span><i class="pg-act__go" aria-hidden="true"></i></span>
         </a>
       </div>
     </section>
@@ -141,15 +141,21 @@
         const o = { p: pos }, k = off(centro, pos);
         if (tw) tw.kill();
         tw = gsap.to(o, { p: pos + k, duration: reduce ? 0 : .9, ease: "power3.inOut", overwrite: true, onUpdate: () => { pos = o.p; pintar(); }, onComplete: () => { pos = ((o.p % N) + N) % N; pintar(); } });
-        cards.forEach((el, i) => el.setAttribute("aria-current", i === centro ? "true" : "false"));
+        marcar();
       };
+      // (12-15) puntos debajo del abanico: dicen cuántos hay y cuál se ve; tocar uno lo trae al centro
+      const dots = document.createElement("div"); dots.className = "pg-dots";
+      dots.innerHTML = cards.map((c, i) => `<button type="button" aria-label="${c.querySelector(".pg-act__name").textContent}"></button>`).join("");
+      fan.after(dots);
+      const marcar = () => cards.forEach((el, i) => { const on = i === centro; el.setAttribute("aria-current", on ? "true" : "false"); dots.children[i].classList.toggle("is-on", on); });
+      dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { irA([...dots.children].indexOf(b)); auto(); } });
       let locked = false; // en compu el scroll mueve el abanico (site.js → ER.fan): mientras tanto no avanza solo
       const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (visible && !hover && !rd && !locked && !document.hidden) irA(centro + 1); }, 4200); };
       (window.ER = window.ER || {}).fan = {
         lock: (v) => (locked = v),
         // p 0→1: de la del centro inicial pasan todas las demás
         scroll: (p) => { if (tw) tw.kill(); if (rd && rd.mov) return; pos = 2 + p * (N - 1); centro = ((Math.round(pos) % N) + N) % N; pintar();
-          cards.forEach((el, i) => el.setAttribute("aria-current", i === centro ? "true" : "false")); }
+          marcar(); }
       };
       pintar(); addEventListener("resize", pintar); irA(2);
       // arrastrar = gira · clic en una de los lados = la trae al centro · clic en la del centro = abre el proyecto

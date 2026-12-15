@@ -3370,3 +3370,22 @@ body, button, input, textarea, select { font-family: var(--font-body); }
   .pg-obra--cta:hover .pg-obra__img { background: color-mix(in srgb, var(--fucsia), #000 15%); }
   .pg-obra--cta:hover .pg-obra__cta i { rotate: 90deg; }
 }
+
+/* (12-15) "los más actuales": puntos de posición (cuál se ve y cuántos hay) + flecha "abrir" en la tarjeta del centro */
+.pg-dots { display: flex; justify-content: center; gap: 10px; margin-top: max(1.6vw, 18px); }
+.pg-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(81, 42, 21, .22); transition: width .45s var(--ease-out), background-color .3s; }
+.pg-dots button.is-on { width: 28px; background: var(--fucsia); }
+.pg-dots button:focus-visible { outline: 2px solid var(--fucsia); outline-offset: 3px; }
+.pg-act__go { position: absolute; right: max(1.2vw, 14px); bottom: max(1.2vw, 14px); width: max(2.2vw, 30px); aspect-ratio: 1;
+  border-radius: 50%; background: rgba(255, 255, 255, .22); opacity: 0; scale: .6; transition: opacity .4s, scale .4s var(--ease-out); }
+.pg-act__go::before { content: ""; position: absolute; inset: 0; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9.5 8H16v6.5'/%3E%3C/svg%3E") center / 55% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9.5 8H16v6.5'/%3E%3C/svg%3E") center / 55% no-repeat; }
+.pg-act[aria-current="true"] .pg-act__go { opacity: 1; scale: 1; }
+@media (max-width: 760px) {
+  /* tarjeta más grande: llena mejor la pantalla quieta (antes sobraba mucho aire arriba y abajo) */
+  .pg-actuales { --fw: min(78vw, 50svh); }
+  .pg-fan { height: calc(var(--fw) * 1.32 + 6vw); }
+  .pg-act__body { height: 24%; }
+}
