@@ -1,0 +1,12 @@
+name = "portafolio-contacto"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+TO_EMAIL = "contact.emilyrojas@gmail.com"
+# Cuando verifiques tu dominio en Resend, cambialo por algo como:
+# FROM_EMAIL = "Portafolio <hola@emilyyrojasss.com>"
+FROM_EMAIL = "Portafolio <onboarding@resend.dev>"
+
+# La clave NO va aquí. Se guarda como secreto con:
+#   npx wrangler secret put RESEND_API_KEY

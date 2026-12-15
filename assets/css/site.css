@@ -2447,9 +2447,13 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 
 @media (max-width: 760px) {
   .pg-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
-  .pg-fan { height: 62vw; }
-  .pg-act { --w: 52vw; height: 58vw; border-radius: 5vw; }
-  .pg-act__body { border-radius: 5vw 5vw 0 0; margin-top: -5vw; }
+  /* (12-15) celular: tarjetas grandes y verticales (llenan la pantalla quieta), las de los lados se asoman en los bordes */
+  .pg-actuales { --fw: min(70vw, 44svh); padding: 0 0 8vw; }
+  .pg-fan { height: calc(var(--fw) * 1.32 + 10vw); margin-top: 7vw; }
+  .pg-act { --w: var(--fw); height: calc(var(--fw) * 1.32); border-radius: 6vw; }
+  .pg-act__body { height: 26%; border-radius: 6vw 6vw 0 0; margin-top: -6vw; gap: 4px; }
+  .pg-act__name { font-size: 1.45rem; }
+  .pg-act__desc { font-size: .9rem; }
 }
 
 /* =====================================================================
@@ -3332,39 +3336,6 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 /* la bajada acompaña al nombre: el mismo color de marca, un tono más oscuro (antes iba en otro color de la paleta y chocaba) */
 .pg-obra[style*="--pc"] .pg-obra__tag { color: color-mix(in srgb, var(--pc), #1d1d1d 35%); }
 
-/* (12-13) Proyectos · preguntas frecuentes = sección nueva de lado a lado (sin bordes redondeados); el contenido se alinea
-   con la galería (1220px). Coral de la paleta (el mismo color del título "galería de proyectos") con el patrón de líneas
-   de Emily en blanco suave. Adentro: título blanco a la izquierda, preguntas en tarjetas blancas a la derecha (una abierta a la vez).
-   En compu el cuadro entra desde la derecha al hacer scroll (site.js, bloque de Proyectos). */
-.pg-faq { position: relative; overflow: hidden; box-sizing: border-box; margin: 0;
-  padding: max(6vw, 48px) max(5.6vw, calc((100% - 1220px) / 2)); background: var(--coral); color: #fff;
-  display: grid; grid-template-columns: .8fr 1.2fr; gap: 3vw; align-items: start; }
-/* fondo: el patrón de líneas, UNA copia estirada a toda la sección, blanco al 10% (como en "¿cómo llegué hasta aquí?") */
-.pg-faq::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(255, 255, 255, .1);
-  -webkit-mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; }
-.pg-faq > * { position: relative; }
-.pg-faq .pg-title { text-align: left; color: #fff; font-size: max(3.6vw, 2rem); line-height: 1; }
-.pg-faq__list { display: grid; gap: 12px; }
-.pg-faq__item { border-radius: 18px; background: #fff; }
-.pg-faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 20px 20px 20px 24px; font-weight: 700; font-size: max(1.1vw, 1rem); line-height: 1.25; color: #1d1d1d; }
-.pg-faq__item summary::-webkit-details-marker { display: none; }
-.pg-faq__item summary i { flex: none; position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); transition: background-color .2s; }
-.pg-faq__item summary i::before, .pg-faq__item summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px;
-  border-radius: 2px; background: #fff; translate: -50% -50%; transition: rotate .35s cubic-bezier(.16, 1, .3, 1); }
-.pg-faq__item summary i::after { rotate: 90deg; }
-.pg-faq__item[open] summary i::after { rotate: 0deg; }
-.pg-faq__item summary:hover i { background: color-mix(in srgb, var(--coral), #000 18%); }
-.pg-faq__item p { margin: -6px 24px 22px; max-width: 60ch; font-size: max(.95vw, .9rem); line-height: 1.55; color: #555; }
-.pg-faq__item summary:focus-visible { outline: 2px solid var(--coral); outline-offset: -4px; border-radius: 18px; }
-@media (max-width: 760px) {
-  .pg-faq { margin: 0; padding: 44px 16px 36px; grid-template-columns: 1fr; gap: 22px; }
-  .pg-faq .pg-title { text-align: center; font-size: 1.9rem; }
-  .pg-faq__list { gap: 10px; }
-  .pg-faq__item summary { padding: 16px 16px 16px 18px; font-size: .95rem; }
-  .pg-faq__item summary i { width: 28px; height: 28px; }
-  .pg-faq__item p { margin: -4px 18px 18px; font-size: .88rem; }
-}
 /* (12-13) pantallas que se quedan quietas mientras el scroll recorre su contenido: ocupan la pantalla completa */
 @media (prefers-reduced-motion: no-preference) { /* 12-13: compu, iPad y celular */
   .pg-actuales { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
@@ -3389,6 +3360,12 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .pg-obra__cta i { position: relative; width: max(4.6vw, 48px); aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff; transition: rotate .5s cubic-bezier(.16, 1, .3, 1); }
 .pg-obra__cta i::before, .pg-obra__cta i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 38%; height: 2.5px; border-radius: 2px; background: #fff; translate: -50% -50%; }
 .pg-obra__cta i::after { rotate: 90deg; }
+/* (12-15) la invitación cierra la galería como franja a lo ancho (sin quedar sola en la última fila):
+   "+" y texto en una sola línea, nombre y frase debajo */
+.pg-obra--cta { grid-column: 1 / -1; }
+.pg-obra--cta .pg-obra__img { aspect-ratio: auto; padding: max(3.6vw, 36px) 24px; border-radius: max(1.8vw, 18px); }
+.pg-obra--cta .pg-obra__cta { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: max(1.6vw, 14px); font-size: max(3.2vw, 1.5rem); }
+.pg-obra--cta .pg-obra__cta i { width: max(3.6vw, 40px); }
 @media (hover: hover) {
   .pg-obra--cta:hover .pg-obra__img { background: color-mix(in srgb, var(--fucsia), #000 15%); }
   .pg-obra--cta:hover .pg-obra__cta i { rotate: 90deg; }

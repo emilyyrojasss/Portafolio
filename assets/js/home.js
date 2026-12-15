@@ -153,12 +153,13 @@
   const order = Array.from({ length: N }, (_, i) => (i * 7) % N + 1);
   hx.innerHTML = order.map((n) => `<div class="h-v__card"><img src="assets/img/espiral/${String(n).padStart(2, "0")}.jpg?v=3" alt="" decoding="async"><i></i></div>`).join("");
   const cards = [...hx.children], tints = cards.map((c) => c.lastElementChild);
-  let cw, R, stepY, total;
+  let cw, R, stepY, total, movil = false;
   const medirHx = () => {
-    const m = innerWidth < 700;
-    cw = Math.max(92, Math.min(175, innerWidth * (m ? .26 : .115)));
-    R = cw * (m ? 1.9 : 3.1);
-    stepY = Math.max(cw * .3, innerHeight * 1.5 / N);
+    const m = movil = innerWidth < 700;
+    // (12-15) celular: tarjetas un poco más chicas, hélice más ancha y más alta = aire entre mockups (antes quedaban pegados)
+    cw = m ? Math.max(76, Math.min(110, innerWidth * .22)) : Math.max(92, Math.min(175, innerWidth * .115));
+    R = cw * (m ? 2.45 : 3.1);
+    stepY = Math.max(cw * (m ? .85 : .3), innerHeight * (m ? 2.1 : 1.5) / N);
     total = stepY * N;
     hx.style.setProperty("--cw", `${cw}px`);
   };
@@ -185,8 +186,8 @@
   const tickHx = (time) => {
     const dt = Math.min(.064, time - (lastT || time)); lastT = time;
     const dy = scrollY - lastY; lastY = scrollY;
-    vel += dy * .06; vel *= .92;
-    giro.rot += dt * (9 + giro.extra) + vel;
+    vel += dy * (movil ? .025 : .06); vel *= .92;            // (12-15) celular: el scroll empuja menos el giro
+    giro.rot += dt * ((movil ? 5 : 9) + giro.extra) + vel;   // y gira más lento solo
     pintarHx();
   };
   const hxPlay = (on) => {

@@ -6,6 +6,8 @@ window.ER = {
 
   contacto: {
     email: "contact.emilyrojas@gmail.com",
+    // URL del Cloudflare Worker (carpeta resend-worker/) que envía el formulario con Resend
+    formEndpoint: "https://portafolio-contacto.TU-SUBDOMINIO.workers.dev",
     whatsapp: "https://wa.me/50683122993?text=Hola%20Emily%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo.",
     whatsappTexto: "+506 8312 2993",
     linkedin: "https://www.linkedin.com/in/emilyyrojasss/",

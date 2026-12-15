@@ -83,6 +83,7 @@
           <textarea id="tfMsg" name="message" placeholder="Cuéntame tu idea..." required></textarea>
           <button class="ct-send" type="submit">Enviar</button>
         </div>
+        <input class="sr-only" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="tform__note ct-note" role="status"></p>
       </form>
       <div class="ct-side">
@@ -110,7 +111,7 @@
     document.body.append(talk);
   }
 
-  // Formulario: FormSubmit reenvía el mensaje al correo
+  // Formulario: el Worker (resend-worker/) lo envía al correo con Resend
   const form = talk.querySelector(".tform"), note = talk.querySelector(".tform__note"), send = form.querySelector("button");
   const plan = new URLSearchParams(location.search).get("plan");
   const opt = plan && form.querySelector(`option[data-plan="${plan}"]`);
@@ -123,14 +124,13 @@
     if (bad) { note.textContent = D.t(bad.type === "email" ? "Revisá el email." : "Completá tu nombre, email y mensaje."); bad.focus(); return; }
     send.disabled = true; note.textContent = D.t("Enviando…");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + C.email, {
+      const res = await fetch(C.formEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name: v.name, email: v.email, "qué necesita": v.topic || "—", message: v.message, _subject: "Portafolio: " + (v.topic || "Mensaje") + " — " + v.name, _template: "table", _replyto: v.email, _captcha: "false" })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: v.name, email: v.email, topic: v.topic, message: v.message, website: v.website })
       });
-      // FormSubmit responde 200 aunque NO entregue (p. ej. formulario sin activar): solo cuenta como enviado si success es true
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.status);
+      if (!res.ok || !out.ok) throw new Error(out.error || res.status);
       form.reset(); note.textContent = D.t("¡Listo! Te respondo pronto.");
     } catch (err) {
       note.textContent = D.t("No se pudo enviar. Probá de nuevo o escribime por WhatsApp.");
@@ -452,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // home
     [".h-gusta__stage, .h-tools", "up"],
     // proyectos
-    [".pg-hero__big", "big"], [".pg-title:not(.pg-faq .pg-title)", "up"], [".pg-fan", "up"], [".pg-obra", "up"], 
+    [".pg-hero__big", "big"], [".pg-title", "up"], [".pg-fan", "up"], [".pg-obra", "up"], 
     // páginas de proyecto
     [".pp-hero__top > *", "up"], [".pp-hero__img", "img"], [".pp-col > *", "up"],
     [".pp-journey__head > *", "up"], [".pp-demo__head > *", "up"], [".pp-stage", "up"],
@@ -714,22 +714,6 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.to(D.fx.dim(".pg-actuales"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: ".pg-galeria", start: "top bottom", end: "top top", scrub: S } });
     return () => D.fan && D.fan.lock(false);
   });
-  // preguntas frecuentes (12-13): en compu la sección entra desde la derecha mientras se acerca y las tarjetas
-  // se acomodan detrás, de a una; en celular entra deslizando una sola vez
-  const faq = document.querySelector(".pg-faq");
-  if (faq && window.gsap && !(D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-    const its = faq.querySelectorAll(".pg-faq__item"), ttl = faq.querySelector(".pg-title");
-    gsap.matchMedia().add({ d: "all", m: "not all" }, (ctx) => { // 12-13: la misma entrada en compu, iPad y celular
-      if (ctx.conditions.d) {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: faq, start: "top bottom", end: "top 25%", scrub: D.fx.S } });
-        tl.fromTo(faq, { xPercent: 60, opacity: .4 }, { xPercent: 0, opacity: 1, ease: "power2.out", duration: 1 }, 0)
-          .fromTo(ttl, { x: 160, opacity: 0 }, { x: 0, opacity: 1, ease: "power2.out", duration: .7 }, .25)
-          .fromTo(its, { x: 220, opacity: 0 }, { x: 0, opacity: 1, ease: "power2.out", duration: .6, stagger: .07 }, .35);
-      } else {
-        gsap.fromTo(faq, { x: "40%", opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: faq, start: "top 90%", once: true } });
-      }
-    });
-  }
   // galería: cada fila entra UNA vez (sube y aparece) y se queda; al volver a subir no desaparece nada
   if (window.gsap && !(D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     const obras = [...document.querySelectorAll(".pg-grid > .pg-obra")];

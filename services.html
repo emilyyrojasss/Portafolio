@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://portafolio.emilyyrojasss.com/services.html">
 <link rel="icon" href="assets/img/brand/isotipo-e.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://use.typekit.net/lbt4amb.css">
-<link rel="stylesheet" href="assets/css/site.css?v=20261213fq13">
+<link rel="stylesheet" href="assets/css/site.css?v=20261215pf1">
 </head>
 <body class="pg">
 
@@ -95,46 +95,12 @@
           <span class="pg-obra__name">Kiriux</span>
           <span class="pg-obra__tag">Branding + UX/UI</span>
         </a>
-        <a class="pg-obra" href="ceipa.html" style="--c: var(--lima); --pc: #356072">
-          <span class="pg-obra__img"><img src="assets/img/mockups/cover-ceipa.jpg" alt="Ceipa" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-obra__name">Ceipa</span>
-          <span class="pg-obra__tag">Branding + redes sociales</span>
-        </a>
-        <!-- Honey & Co.: provisoria hasta tener la información y la portada (sin link todavía) -->
-        <div class="pg-obra pg-obra--pronto" style="--c: var(--naranja); --pc: #B07A12">
-          <span class="pg-obra__img"><span class="pg-obra__pronto">Honey &amp; Co.</span></span>
-          <span class="pg-obra__name">Honey &amp; Co.</span>
-          <span class="pg-obra__tag">Muy pronto</span>
-        </div>
         <!-- Cierre de la galería: invitación a crear un proyecto juntos (abre el panel "Hablemos") -->
         <a class="pg-obra pg-obra--cta" href="contact.html" data-talk style="--c: var(--fucsia); --pc: #C20158">
           <span class="pg-obra__img"><span class="pg-obra__cta"><i aria-hidden="true"></i>creemos tu proyecto</span></span>
           <span class="pg-obra__name">¿Y el tuyo?</span>
           <span class="pg-obra__tag">Cuéntame tu idea y lo hacemos juntos</span>
         </a>
-      </div>
-    </section>
-
-    <!-- 4 · Preguntas frecuentes -->
-    <section class="pg-faq" id="preguntas">
-      <h2 class="pg-title">preguntas frecuentes</h2>
-      <div class="pg-faq__list">
-        <details class="pg-faq__item" name="pg-faq">
-          <summary>¿Trabajas como freelance?<i aria-hidden="true"></i></summary>
-          <p>Sí. Me encanta colaborar en otros proyectos, sobre todo en los que puedo aprender más, crecer y seguir desarrollándome como diseñadora.</p>
-        </details>
-        <details class="pg-faq__item" name="pg-faq">
-          <summary>¿Qué servicios ofreces?<i aria-hidden="true"></i></summary>
-          <p>Diseño UX/UI, front-end, diseño gráfico, dirección de arte, branding y estrategia. Cuéntame tu idea y vemos juntos qué necesita.</p>
-        </details>
-        <details class="pg-faq__item" name="pg-faq">
-          <summary>¿Cómo cotizas un proyecto?<i aria-hidden="true"></i></summary>
-          <p>Es relativo, depende de cada proyecto. Podemos hablarlo con calma para entender qué necesitas y darte una solución con un precio que tenga sentido.</p>
-        </details>
-        <details class="pg-faq__item" name="pg-faq">
-          <summary>¿Cómo trabajas?<i aria-hidden="true"></i></summary>
-          <p>Principalmente con Design Thinking. Me gusta investigar y conocer la perspectiva real de las personas, organizar toda esa información y, a partir de ahí, construir soluciones reales que se ponen a prueba para mejorar la experiencia de quienes usan el proyecto.</p>
-        </details>
       </div>
     </section>
 
@@ -153,7 +119,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="assets/js/data.js?v=20261212cw49"></script>
   <script src="assets/js/i18n.js?v=20261213fq13"></script>
-  <script src="assets/js/site.js?v=20261213fx66"></script>
+  <script src="assets/js/site.js?v=20261215pf1"></script>
   <script>
     /* "los más actuales": la misma rueda que "algunos de los que me inspiran" (home.js) */
     (() => {
@@ -162,7 +128,7 @@
       let centro = 2, pos = 2, tw = null, timer = 0, rd = null, visible = false, hover = false;
       const off = (i, p) => { let k = i - p; while (k > N / 2) k -= N; while (k < -N / 2) k += N; return k; };
       const pintar = () => {
-        const w = cards[0].offsetWidth, gap = Math.max(w * 1.28, Math.min(innerWidth * .305, w * 1.36));
+        const w = cards[0].offsetWidth, gap = innerWidth <= 760 ? w * 1.04 : Math.max(w * 1.28, Math.min(innerWidth * .305, w * 1.36)); // celular: los lados se asoman
         cards.forEach((el, i) => {
           const k = off(i, pos), ak = Math.abs(k);
           el.style.transform = `translate3d(${(k * gap).toFixed(1)}px, ${(ak * ak * w * .07 + ak * w * .05).toFixed(1)}px, 0) rotate(${(k * 7 + (ak > 1.5 ? Math.sign(k) * 6 : 0)).toFixed(2)}deg)`;
