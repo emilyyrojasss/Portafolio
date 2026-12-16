@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://portafolio.emilyyrojasss.com/services.html">
 <link rel="icon" href="assets/img/brand/isotipo-e.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://use.typekit.net/lbt4amb.css">
-<link rel="stylesheet" href="assets/css/site.css?v=20261215pf2">
+<link rel="stylesheet" href="assets/css/site.css?v=20261215cp8">
 </head>
 <body class="pg">
 
@@ -43,20 +43,20 @@
       <h2 class="pg-title" style="color: var(--fucsia)">los más actuales</h2>
       <div class="pg-fan" id="fan" tabindex="0" aria-roledescription="carrusel" aria-label="Los más actuales">
         <a class="pg-act" href="vibinet.html" style="--c: var(--lila); --i: -2; --a: 2">
-          <span class="pg-act__img"><img src="assets/img/mockups/cover-vibinet.jpg?v=3" alt="Vibinet" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">Vibinet</span><span class="pg-act__desc">Directorio médico</span><i class="pg-act__go" aria-hidden="true"></i></span>
+          <span class="pg-act__img"><img src="assets/img/mockups/home-vibinet.jpg?v=2" alt="Vibinet" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="pg-act__body"><span class="pg-act__name">Vibinet</span><span class="pg-act__desc">Directorio médico</span></span>
         </a>
         <a class="pg-act" href="eatsy.html" style="--c: var(--turquesa); --i: -1; --a: 1">
-          <span class="pg-act__img"><img src="assets/img/mockups/cover-eatsy.jpg?v=3" alt="Eatsy" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">Eatsy</span><span class="pg-act__desc">Link-apps para restaurantes</span><i class="pg-act__go" aria-hidden="true"></i></span>
+          <span class="pg-act__img"><img src="assets/img/mockups/home-eatsy.jpg" alt="Eatsy" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="pg-act__body"><span class="pg-act__name">Eatsy</span><span class="pg-act__desc">Link-apps para restaurantes</span></span>
         </a>
         <a class="pg-act" href="yellowmaps.html" style="--c: var(--fucsia); --i: 0; --a: 0">
-          <span class="pg-act__img"><img src="assets/img/mockups/cover-yellowmaps.jpg" alt="Yellowmaps" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">Yellowmaps</span><span class="pg-act__desc">Promociones cerca de ti</span><i class="pg-act__go" aria-hidden="true"></i></span>
+          <span class="pg-act__img"><img src="assets/img/mockups/home-yellowmaps.jpg" alt="Yellowmaps" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="pg-act__body"><span class="pg-act__name">Yellowmaps</span><span class="pg-act__desc">Promociones cerca de ti</span></span>
         </a>
         <a class="pg-act" href="a3-sports.html" style="--c: var(--naranja); --i: 1; --a: 1">
-          <span class="pg-act__img"><img src="assets/img/mockups/cover-a3sports.jpg" alt="A3Sports" loading="lazy" decoding="async" draggable="false"></span>
-          <span class="pg-act__body"><span class="pg-act__name">A3Sports</span><span class="pg-act__desc">Reserva de canchas</span><i class="pg-act__go" aria-hidden="true"></i></span>
+          <span class="pg-act__img"><img src="assets/img/mockups/home-a3sports.jpg" alt="A3Sports" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="pg-act__body"><span class="pg-act__name">A3Sports</span><span class="pg-act__desc">Reserva de canchas</span></span>
         </a>
       </div>
     </section>
@@ -118,44 +118,53 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="assets/js/data.js?v=20261212cw49"></script>
-  <script src="assets/js/i18n.js?v=20261213fq13"></script>
-  <script src="assets/js/site.js?v=20261215pf1"></script>
+  <script src="assets/js/i18n.js?v=20261215cp8"></script>
+  <script src="assets/js/site.js?v=20261215riel1"></script>
   <script>
     /* "los más actuales": la misma rueda que "algunos de los que me inspiran" (home.js) */
     (() => {
-      const fan = document.getElementById("fan"), cards = [...fan.children], N = cards.length;
+      const fan = document.getElementById("fan"), reales = [...fan.children], N = reales.length;
+      // riel sin fin (12-15): copias de las tarjetas (ocultas para lectores y teclado) para que el abanico
+      // siempre esté lleno a los dos lados y gire sin cortes
+      for (let r = 1; N && r * N < 10; r++) reales.forEach((c) => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; fan.appendChild(k); });
+      const cards = [...fan.children], M = cards.length;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let centro = 2, pos = 2, tw = null, timer = 0, rd = null, visible = false, hover = false;
-      const off = (i, p) => { let k = i - p; while (k > N / 2) k -= N; while (k < -N / 2) k += N; return k; };
+      const off = (i, p) => { let k = i - p; while (k > M / 2) k -= M; while (k < -M / 2) k += M; return k; };
+      const cerca = (j) => { let best = j, bd = 1e9; for (let i = j % N; i < M; i += N) { const d = Math.abs(off(i, pos)); if (d < bd) { bd = d; best = i; } } return best; };
       const pintar = () => {
-        const w = cards[0].offsetWidth, gap = innerWidth <= 760 ? w * 1.04 : Math.max(w * 1.28, Math.min(innerWidth * .305, w * 1.36)); // celular: los lados se asoman
+        const w = cards[0].offsetWidth, gap = innerWidth <= 760 ? w * 1.02 : Math.max(w * 1.28, Math.min(innerWidth * .305, w * 1.36)); // celular: los lados se asoman
+        const cel = innerWidth <= 760; // (12-15) celular: la del centro derecha y entera; las de los lados más chicas, apenas giradas y suaves
         cards.forEach((el, i) => {
           const k = off(i, pos), ak = Math.abs(k);
-          el.style.transform = `translate3d(${(k * gap).toFixed(1)}px, ${(ak * ak * w * .07 + ak * w * .05).toFixed(1)}px, 0) rotate(${(k * 7 + (ak > 1.5 ? Math.sign(k) * 6 : 0)).toFixed(2)}deg)`;
+          el.style.transform = cel
+            ? `translate3d(${(k * gap).toFixed(1)}px, ${(Math.min(ak, 1.5) * w * .06).toFixed(1)}px, 0) rotate(${(k * 3).toFixed(2)}deg) scale(${(1 - Math.min(ak, 1) * .12).toFixed(3)})`
+            : `translate3d(${(k * gap).toFixed(1)}px, ${(ak * ak * w * .07 + ak * w * .05).toFixed(1)}px, 0) rotate(${(k * 7 + (ak > 1.5 ? Math.sign(k) * 6 : 0)).toFixed(2)}deg)`;
           el.style.zIndex = 10 - Math.round(ak);
           el.style.opacity = ak > 2.3 ? Math.max(0, 1 - (ak - 2.3) * 3).toFixed(2) : 1;
         });
       };
       const irA = (to) => {
-        centro = ((to % N) + N) % N;
+        centro = ((to % M) + M) % M;
         const o = { p: pos }, k = off(centro, pos);
         if (tw) tw.kill();
-        tw = gsap.to(o, { p: pos + k, duration: reduce ? 0 : .9, ease: "power3.inOut", overwrite: true, onUpdate: () => { pos = o.p; pintar(); }, onComplete: () => { pos = ((o.p % N) + N) % N; pintar(); } });
+        tw = gsap.to(o, { p: pos + k, duration: reduce ? 0 : .9, ease: "power3.inOut", overwrite: true, onUpdate: () => { pos = o.p; pintar(); }, onComplete: () => { pos = ((o.p % M) + M) % M; pintar(); } });
         marcar();
       };
       // (12-15) puntos debajo del abanico: dicen cuántos hay y cuál se ve; tocar uno lo trae al centro
       const dots = document.createElement("div"); dots.className = "pg-dots";
-      dots.innerHTML = cards.map((c, i) => `<button type="button" aria-label="${c.querySelector(".pg-act__name").textContent}"></button>`).join("");
+      dots.innerHTML = reales.map((c, i) => `<button type="button" aria-label="${c.querySelector(".pg-act__name").textContent}"></button>`).join("");
       fan.after(dots);
-      const marcar = () => cards.forEach((el, i) => { const on = i === centro; el.setAttribute("aria-current", on ? "true" : "false"); dots.children[i].classList.toggle("is-on", on); });
-      dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { irA([...dots.children].indexOf(b)); auto(); } });
-      let locked = false; // en compu el scroll mueve el abanico (site.js → ER.fan): mientras tanto no avanza solo
+      const marcar = () => { cards.forEach((el, i) => el.setAttribute("aria-current", i === centro ? "true" : "false")); [...dots.children].forEach((d, i) => d.classList.toggle("is-on", i === centro % N)); };
+      dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { irA(cerca([...dots.children].indexOf(b))); auto(); } });
+      let locked = false, lastP = null; // en compu el scroll mueve el abanico (site.js → ER.fan): mientras tanto no avanza solo
       const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (visible && !hover && !rd && !locked && !document.hidden) irA(centro + 1); }, 4200); };
       (window.ER = window.ER || {}).fan = {
         lock: (v) => (locked = v),
         // p 0→1: de la del centro inicial pasan todas las demás
-        scroll: (p) => { if (tw) tw.kill(); if (rd && rd.mov) return; pos = 2 + p * (N - 1); centro = ((Math.round(pos) % N) + N) % N; pintar();
-          marcar(); }
+        // (12-15) relativo: el scroll SUMA giro a donde esté (no salta a una posición fija) → sigue sin fin hacia los dos lados
+        scroll: (p) => { const d = p - (lastP ?? p); lastP = p; if (!d || (rd && rd.mov)) return; if (tw) tw.kill();
+          pos = (((pos + d * N) % M) + M) % M; centro = ((Math.round(pos) % M) + M) % M; pintar(); marcar(); }
       };
       pintar(); addEventListener("resize", pintar); irA(2);
       // arrastrar = gira · clic en una de los lados = la trae al centro · clic en la del centro = abre el proyecto
@@ -164,14 +173,25 @@
         if (!rd || e.pointerId !== rd.id) return;
         const dx = e.clientX - rd.x0;
         if (!rd.mov && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - rd.y0)) { rd.mov = true; fan.classList.add("is-drag"); if (tw) tw.kill(); rd.p0 = pos; }
-        if (rd.mov) { pos = rd.p0 - dx / (cards[0].offsetWidth * 1.3); pintar(); }
+        if (rd.mov) { const np = rd.p0 - dx / (cards[0].offsetWidth * 1.3), t = performance.now();
+          rd.v = (np - pos) / Math.max(1, t - (rd.t || t)) * 0.6 + (rd.v || 0) * 0.4; rd.t = t; pos = np; pintar(); }
       });
       const soltar = (e) => {
         if (!rd || e.pointerId !== rd.id) return;
         const r = rd; rd = null; fan.classList.remove("is-drag");
-        if (r.mov) { fan.dataset.block = "1"; irA(Math.round(pos)); }
+        if (r.mov) { fan.dataset.block = "1"; const v = performance.now() - (r.t || 0) > 120 ? 0 : (r.v || 0);
+          irA(Math.round(pos + Math.max(-3, Math.min(3, v * 260)))); }
         auto();
       };
+      // (12-15) trackpad o rueda hacia el lado: gira sin fin y al parar se acomoda en la tarjeta más cercana
+      let wt = 0;
+      fan.addEventListener("wheel", (e) => {
+        const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+        if (!dx || Math.abs(dx) < Math.abs(e.deltaY) && !e.shiftKey) return;
+        e.preventDefault(); if (tw) tw.kill();
+        pos = (((pos + dx / (cards[0].offsetWidth * 1.6)) % M) + M) % M; centro = ((Math.round(pos) % M) + M) % M; pintar(); marcar();
+        clearTimeout(wt); wt = setTimeout(() => { irA(Math.round(pos)); auto(); }, 160);
+      }, { passive: false });
       addEventListener("pointerup", soltar); addEventListener("pointercancel", soltar);
       fan.addEventListener("click", (e) => {
         const a = e.target.closest(".pg-act"); if (!a) return;

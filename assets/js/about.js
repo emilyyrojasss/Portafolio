@@ -72,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const top = FX.stage([".cv-hero", ".cv-intro"], { hold: true, after: [hist.st] });
     FX.desk(() => {
       const S = FX.S, R = () => FX.rp();
+      let valIdx = -1, curtIdx = 0; // tramo actual del scroll (valores / reconocimientos)
       gsap.timeline({ scrollTrigger: { trigger: top.hold, start: "top bottom", end: "bottom bottom", scrub: S, invalidateOnRefresh: true } })
         .fromTo(".cv-intro", { scale: .3, borderRadius: R, transformOrigin: "50% 60%" }, { scale: 1, borderRadius: 0, ease: "power2.inOut" }, 0)
         .fromTo(".cv-intro", { opacity: 0 }, { opacity: 1, duration: .2, ease: "power1.out" }, 0)
@@ -89,12 +90,15 @@ document.addEventListener("DOMContentLoaded", () => {
       // 3 · el scroll pasa las tarjetas (trabajo en equipo, transparencia…) una por una; al terminar se sigue
       // (D.valGo / D.valLock los define el carrusel, más abajo)
       ScrollTrigger.create({ ...FX.seg(hist.hold, T_FILL + T_IN, T_FILL + T_IN + T_CARDS), scrub: false,
-        onToggle: (st) => D.valLock && D.valLock(st.isActive || st.progress > 0),
-        onUpdate: (st) => D.valGo && D.valGo(Math.min(NV - 1, Math.floor(FX.span(st.progress, 0, .85) * NV))) }); // la última tiene su pausa
+        onToggle: (st) => D.valLock && D.valLock(st.isActive), // al pasar, el carrusel sigue solo
+        // 12-15: solo cambia de tarjeta al pasar a otro tramo del scroll; así una flecha/toque no se pisa con un temblor del scroll
+        onUpdate: (st) => { const i = Math.min(NV - 1, Math.floor(FX.span(st.progress, 0, .85) * NV)); if (i !== valIdx) { valIdx = i; D.valGo && D.valGo(i); } } }); // la última tiene su pausa
       // reconocimientos: primero abierto Effie College 2025 y, con el scroll, se abren los demás uno por uno
       openCurt(curts[0]);
       ScrollTrigger.create({ trigger: certs.hold, start: "top bottom", end: "bottom bottom", invalidateOnRefresh: true,
-        onUpdate: (st) => openCurt(curts[Math.min(NC - 1, Math.floor(FX.span(st.progress, 0, .85) * NC))]) });
+        // 12-15: igual que arriba. Al tocar una franja cambia el alto, el navegador corrige unos px el scroll y eso
+        // reabría la que tocaba por posición: ahora el scroll solo manda cuando entra a otro tramo
+        onUpdate: (st) => { const i = Math.min(NC - 1, Math.floor(FX.span(st.progress, 0, .85) * NC)); if (i !== curtIdx) { curtIdx = i; openCurt(curts[i]); } } });
       gsap.fromTo(".cv-ai", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", scrollTrigger: { trigger: ai.st, start: "top 95%", end: "top top", scrub: S } });
       FX.fill(".cv-ai p", FX.seg(ai.hold, 0, T_AI));
     });

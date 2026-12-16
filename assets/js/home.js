@@ -285,7 +285,7 @@
     { x: 0, y: 0, r: 3 }, { x: -6, y: 1, r: -6 }, { x: 4, y: 3, r: 9 },
     { x: -3, y: 4, r: -3 }, { x: 2, y: 5, r: 2 }, { x: -1, y: 2, r: -9 }
   ];
-  let ocupado = false, abrirT = 0;
+  let ocupado = false, abrirT = 0, flota = null;
   const colocar = (dur = 0, skip = -1) => orden.forEach((ci, k) => {
     const c = cartas[ci], p = SLOT[Math.min(k, SLOT.length - 1)];
     c.style.zIndex = NC - k;
@@ -300,6 +300,7 @@
   // siguiente: la de adelante se levanta, sale girando por la derecha y vuelve a meterse al fondo
   const pasar = (dir = 1) => {
     if (ocupado) return; ocupado = true; clearTimeout(abrirT);
+    if (flota) { flota.pause(); clearTimeout(pasar.t); pasar.t = setTimeout(() => flota.resume(), 2100); } // quieto mientras pasa y se da vuelta
     const w = mazo.offsetWidth;
     if (dir > 0) {
       const top = cartas[orden[0]], last = SLOT[Math.min(NC - 1, SLOT.length - 1)];
@@ -308,7 +309,7 @@
       gsap.timeline({ onComplete: () => (ocupado = false) })
         .to(top, { yPercent: -10, scale: 1.07, rotation: -3, duration: .22, ease: "power2.out" })
         .to(top, { x: w * 1.05, yPercent: -4, rotation: 24, duration: .42, ease: "power2.in" })
-        .add(() => { orden.push(orden.shift()); colocar(.75, orden[NC - 1]); top.style.zIndex = 0; abrirTop(520); })
+        .add(() => { orden.push(orden.shift()); colocar(.75, orden[NC - 1]); top.style.zIndex = 0; abrirTop(380); })
         .to(top, { x: 0, xPercent: last.x, yPercent: last.y, rotation: last.r, scale: 1 - (NC - 1) * .012, duration: .7, ease: "power3.out" });
     } else {
       cartas[orden[0]].classList.remove("is-open");
@@ -316,7 +317,7 @@
       c.style.zIndex = NC + 1;
       gsap.timeline({ onComplete: () => (ocupado = false) })
         .to(c, { x: -w * 1.05, yPercent: -6, rotation: -22, duration: .35, ease: "power2.in" })
-        .add(() => { colocar(.7, ci); abrirTop(450); })
+        .add(() => { colocar(.7, ci); abrirTop(350); })
         .to(c, { x: 0, xPercent: SLOT[0].x, yPercent: SLOT[0].y, rotation: SLOT[0].r, scale: 1, duration: .65, ease: "back.out(1.5)" });
     }
   };
@@ -360,11 +361,14 @@
     mazo.addEventListener("pointerleave", () => { sobreMazo = false; resetTilt(tilts[orden[0]]); });
   }
 
-  // el mazo flota suave, y si nadie lo toca reparte solo
+  // el mazo flota suave, y SOLO si nadie lo toca ni lo mueve por 15 s pasa a la siguiente (12-15, Emily)
+  // cualquier toque, arrastre, mouse encima o tecla vuelve a empezar la cuenta de 15 s
   let mazoVisible = false, mazoT = 0;
-  const autoMazo = () => { clearInterval(mazoT); if (!reduce) mazoT = setInterval(() => { if (mazoVisible && !sobreMazo && !arr && !document.hidden) pasar(1); }, 4600); };
+  const QUIETO = 15000;
+  const autoMazo = () => { clearInterval(mazoT); if (!reduce) mazoT = setInterval(() => { if (mazoVisible && !sobreMazo && !arr && !document.hidden) pasar(1); }, QUIETO); };
+  ["pointerdown", "pointermove", "wheel", "keydown", "touchstart"].forEach((t) => mazo.addEventListener(t, autoMazo, { passive: true }));
   if (!reduce) {
-    gsap.to(mazo, { y: -10, rotation: .8, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    flota = gsap.to(mazo, { y: -10, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1 }); // solo sube y baja (girar el mazo trababa el giro de la carta)
     new IntersectionObserver(([e]) => (mazoVisible = e.isIntersecting), { threshold: .5 }).observe(mazo);
   }
 
@@ -416,29 +420,43 @@
 
   /* ---------- Referentes: rueda de tarjetas (la del centro derecha, las de los lados giradas) ---------- */
   const REFS = [
-    ["Susan Kare", "ref-susan-kare-2.jpg", "var(--h-lavanda)", "La simplicidad intuitiva.", "You get an overall perception that something's easy to use when the design is ", "sparse, when it's refined."],
-    ["Steve Jobs", "ref-steve-jobs.jpg", "var(--h-baya)", "La conexión entre tecnología y humanidades.", "Technology alone is not enough. It's technology married with liberal arts, ", "married with the humanities,", " that yields us the result that makes our hearts sing."],
-    ["Paula Scher", "ref-paula-scher.jpg", "var(--h-frambuesa)", "Aprender a través de la experimentación.", "It's through mistakes that you actually can grow. You have to ", "get bad in order to get good."],
-    ["Don Norman", "ref-don-norman.jpg", "var(--h-naranja)", "Diseñar para las personas.", "We must design ", "for the way people behave,", " not for how we would wish them to behave."],
-    ["Dieter Rams", "ref-dieter-rams-retrato.jpg", "var(--h-ocre)", "La simplicidad y lo esencial.", "Good design is ", "as little design as possible."]
+    // frases en español (fuente); i18n.js las devuelve a su versión original en inglés
+    ["Susan Kare", "ref-susan-kare-2.jpg", "var(--h-lavanda)", "La simplicidad intuitiva.", "Uno siente que algo es fácil de usar cuando el diseño es ", "sencillo y está bien pulido."],
+    ["Steve Jobs", "ref-steve-jobs.jpg", "var(--h-baya)", "La conexión entre tecnología y humanidades.", "La tecnología por sí sola no basta. Es la tecnología ", "unida a las humanidades", " lo que hace cantar al corazón."],
+    ["Paula Scher", "ref-paula-scher.jpg", "var(--h-frambuesa)", "Aprender a través de la experimentación.", "Es a través de los errores que realmente podés crecer. Tenés que ", "hacerlo mal para llegar a hacerlo bien."],
+    ["Don Norman", "ref-don-norman.jpg", "var(--h-naranja)", "Diseñar para las personas.", "Debemos diseñar ", "para cómo se comporta la gente,", " no para cómo quisiéramos que se comportara."],
+    ["Dieter Rams", "ref-dieter-rams-retrato.jpg", "var(--h-ocre)", "La simplicidad y lo esencial.", "El buen diseño es ", "el menor diseño posible."]
   ];
   const rueda = $("#rueda");
-  rueda.innerHTML = REFS.map(([n, img, c, concepto, a, b, z = ""]) => `
-    <figure class="h-ref" style="--c:${c}" aria-label="${n}. ${D.t(concepto)}">
+  // riel sin fin (12-15): las tarjetas van dos veces (la copia, oculta para lectores) para que la rueda
+  // siempre esté llena a los dos lados y gire sin cortes, en cualquier dirección
+  const refHTML = (copia) => REFS.map(([n, img, c, concepto, a, b, z = ""]) => `
+    <figure class="h-ref" style="--c:${c}" ${copia ? 'aria-hidden="true"' : `aria-label="${n}. ${D.t(concepto)}"`}>
       <div class="h-ref__foto" data-ini="${n.split(" ").map((w) => w[0]).join("")}"><img src="assets/img/referentes/${img}" alt="${n}" draggable="false" loading="lazy" onerror="this.parentNode.classList.add('is-missing')"></div>
-      <figcaption class="h-ref__body"><p class="h-ref__name">${n}</p><blockquote class="h-ref__quote" data-nowidow="off">“${a}<b>${b}</b>${z}”</blockquote></figcaption>
+      <figcaption class="h-ref__body"><p class="h-ref__name">${n}</p><blockquote class="h-ref__quote" data-nowidow="off"><span>“</span>${a}<b>${b}</b>${z}<span>”</span></blockquote></figcaption>
     </figure>`).join("");
-  const refs = [...rueda.children], NR = refs.length;
+  rueda.innerHTML = refHTML(false) + refHTML(true);
+  const refs = [...rueda.children], NR = refs.length, NREAL = REFS.length;
+  // puntitos (solo se ven en celular): cuál está al centro
+  const dots = document.createElement("div"); dots.className = "h-rueda__dots"; dots.setAttribute("aria-hidden", "true");
+  dots.innerHTML = REFS.map(() => "<i></i>").join(""); rueda.after(dots);
   let centro = 2, pos = 2, ruedaT = 0, ruedaTw = null;
   const off = (i, p) => { let k = i - p; while (k > NR / 2) k -= NR; while (k < -NR / 2) k += NR; return k; };
   const pintarRueda = () => {
-    const w = refs[0].offsetWidth, gap = Math.max(w * 1.28, Math.min(innerWidth * .305, w * 1.36));
+    const w = refs[0].offsetWidth, cel = innerWidth <= 560;
+    // celular: la del centro grande y las de los lados asoman (más chicas), sin cortar frases a medias
+    const gap = cel ? w * 1.02 : Math.max(w * 1.28, Math.min(innerWidth * .305, w * 1.36));
     refs.forEach((el, i) => {
       const k = off(i, pos), ak = Math.abs(k);
-      el.style.transform = `translate3d(${(k * gap).toFixed(1)}px, ${(ak * ak * w * .07 + ak * w * .05).toFixed(1)}px, 0) rotate(${(k * 7 + (ak > 1.5 ? Math.sign(k) * 6 : 0)).toFixed(2)}deg)`;
+      const sc = cel ? Math.max(.78, 1 - ak * .14) : 1, rot = cel ? k * 5 : k * 7 + (ak > 1.5 ? Math.sign(k) * 6 : 0);
+      el.style.transform = `translate3d(${(k * gap).toFixed(1)}px, ${(ak * ak * w * .07 + ak * w * .05).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       el.style.zIndex = 10 - Math.round(ak);
       el.style.opacity = ak > 2.3 ? Math.max(0, 1 - (ak - 2.3) * 3).toFixed(2) : 1;
+      // celular: la frase se ve solo en la del centro y se desvanece según se aleja (sin cortes a medias en los lados)
+      el.querySelector(".h-ref__quote").style.opacity = cel ? Math.max(0, 1 - ak * 1.6).toFixed(2) : "";
     });
+    const c = ((Math.round(pos) % NREAL) + NREAL) % NREAL;
+    [...dots.children].forEach((d, i) => d.classList.toggle("is-on", i === c));
   };
   const irA = (to) => {
     centro = ((to % NR) + NR) % NR;
@@ -493,7 +511,7 @@
     const hola = FX.stage([".h-hola", ".h-gusta"], { hold: 1.4 });
     FX.stage(["#inicio"], { after: [hola.st] });
     // "me inspiran" se queda quieta mientras el scroll hace pasar a todos por la rueda; después se sigue
-    const insp = FX.stage([".h-inspira"], { hold: NR * .6 });
+    const insp = FX.stage([".h-inspira"], { hold: NREAL * .6 });
     FX.stage([".h-obras"], { after: [insp.st] });
     FX.desk(() => {
       const S = FX.S, R = () => FX.rp();
@@ -516,10 +534,10 @@
       gsap.to(o, { p: 1, ease: "none", onUpdate: () => {
           if (rd && rd.mov) return;
           if (ruedaTw) ruedaTw.kill();
-          pos = p0 + FX.span(o.p) * (NR - 1); centro = ((Math.round(pos) % NR) + NR) % NR; pintarRueda();
+          pos = p0 + FX.span(o.p) * (NREAL - 1); centro = ((Math.round(pos) % NR) + NR) % NR; pintarRueda();
           refs.forEach((el, i) => el.setAttribute("aria-current", i === centro ? "true" : "false"));
         },
-        scrollTrigger: { trigger: insp.hold, start: "top bottom", end: "bottom bottom", scrub: S, onToggle: (st) => (ruedaLock = st.isActive || st.progress > 0) } });
+        scrollTrigger: { trigger: insp.hold, start: "top bottom", end: "bottom bottom", scrub: S, onToggle: (st) => (ruedaLock = st.isActive) } }); // al pasar la sección la rueda sigue girando sola
     });
   }
 

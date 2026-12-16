@@ -708,7 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (D.fan) {
       const o = { p: 0 };
       gsap.to(o, { p: 1, ease: "none", scrollTrigger: { trigger: act.hold, start: "top bottom", end: "bottom bottom", scrub: S,
-        onToggle: (st) => D.fan.lock(st.isActive || st.progress > 0) }, onUpdate: () => D.fan.scroll(D.fx.span(o.p)) });
+        onToggle: (st) => D.fan.lock(st.isActive) } /* al pasar, sigue girando solo */, onUpdate: () => D.fan.scroll(D.fx.span(o.p)) });
     }
     D.fx.rise(".pg-galeria");
     gsap.to(D.fx.dim(".pg-actuales"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: ".pg-galeria", start: "top bottom", end: "top top", scrub: S } });

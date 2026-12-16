@@ -3342,10 +3342,6 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 }
 .fx-w { transition: none; }
 
-/* (12-13) galería: tarjeta provisoria de Honey & Co. (sin portada ni página todavía) */
-.pg-obra--pronto { cursor: default; }
-.pg-obra--pronto .pg-obra__img { display: grid; place-items: center; background: var(--naranja); }
-.pg-obra__pronto { font-family: var(--font-display); font-size: max(2.6vw, 1.6rem); color: #fff; }
 /* (12-13) "los más actuales": la foto llega hasta debajo de TODA la curva de la parte de color (antes quedaba un hueco
    en las esquinas donde se veía el fondo de la tarjeta como líneas rectas) */
 .pg-act { background: #e6e1d6; }
@@ -3389,3 +3385,59 @@ body, button, input, textarea, select { font-family: var(--font-body); }
   .pg-fan { height: calc(var(--fw) * 1.32 + 6vw); }
   .pg-act__body { height: 24%; }
 }
+
+/* (12-15) "los más actuales": nombre y frase SIEMPRE en blanco (Emily) y sin la flechita "abrir" */
+.pg-act__body { color: #fff; }
+.pg-act__go { display: none !important; }
+@media (max-width: 760px) {
+  /* celular más ordenado: tarjeta del centro un poco más angosta (no de borde a borde), proporción más calma,
+     las de los lados se asoman parejas (la posición la da el script de la página); menos aire vacío debajo */
+  .pg-actuales { --fw: min(70vw, 46svh); }
+  .pg-fan { height: calc(var(--fw) * 1.28 + 5vw); margin-top: 6vw; }
+  .pg-act { height: calc(var(--fw) * 1.28); border-radius: 7vw; }
+  .pg-act__body { height: 25%; border-radius: 7vw 7vw 0 0; margin-top: -7vw; }
+  .pg-act:not([aria-current="true"]) { filter: saturate(.75) brightness(.96); }
+  .pg-act__name { font-size: 1.35rem; }
+  .pg-act__desc { font-size: .85rem; }
+  .pg-dots { margin-top: 10px; }
+}
+
+/* ---------- 12-15 · Celular/iPad: certificados mientras la sección queda quieta ----------
+   el título queda debajo del dock (no detrás) y la tarjeta abierta + las 6 franjas entran en una pantalla */
+@media (max-width: 900px) {
+  .cv-certs { padding-top: 92px; }
+}
+@media (max-width: 760px) {
+  .cv-certs { padding-top: 84px; padding-bottom: 32px; }
+  .cv-certs__title { margin-bottom: 16px !important; }
+  /* tarjeta abierta en fila: certificado en miniatura a la izquierda (se toca para verlo en grande), datos a la derecha */
+  .cv-curt__panel { grid-template-columns: 42% minmax(0, 1fr); grid-template-areas: "pic meta" "pic org" "pic cred"; grid-template-rows: auto auto 1fr;
+    column-gap: 14px; row-gap: 6px; align-items: start; }
+  .cv-curt__pic { grid-area: pic; display: block; }
+  .cv-curt__pic img, .cv-curt__pic img.is-logo { width: 100%; height: auto; max-height: 150px; object-fit: contain; }
+  .cv-curt__meta { grid-area: meta; font-size: .8rem; line-height: 1.3; }
+  .cv-curt__org { grid-area: org; font-size: .8rem; line-height: 1.3; }
+  .cv-curtain .cv-curt .cv-curt__cred { grid-area: cred; justify-self: start; align-self: start; margin-top: 4px; }
+}
+
+/* ---------- 12-15 · Hero de Sobre mí a pantalla completa (100svh) en iPad / laptops ----------
+   con min-height:100svh + aspect-ratio 16/9 el hero se ensanchaba más que la pantalla (iPad horizontal: 1458px)
+   y en iPad vertical la foto, al 100% del alto, tapaba el texto. El hero mide lo que la pantalla y la foto no pasa de su mitad. */
+@media (min-width: 761px) {
+  .cv-hero { width: 100%; aspect-ratio: auto; }
+  .cv-hero__copy { position: relative; z-index: 1; }
+  .cv-hero__img { max-width: 46%; object-fit: cover; object-position: 50% 0; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .cv-hero__img { width: 48%; max-width: 48%; object-position: 22% 0; }
+}
+
+/* (12-15) subtítulo dentro de la galería de un proyecto ("la app" en Yellowmaps) */
+.pp-gal__t { margin: 2.4vw 0 .4vw; text-align: center; }
+@media (max-width: 760px) { .pp-gal__t { margin: 22px 0 6px; } }
+
+/* (12-15) demo: fila de links (sitio + tiendas). Las tiendas "muy pronto" (A3) van apagadas y sin link */
+.pp-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em 2.2em; margin: 2.6vw auto 0; }
+.pp-links .pp-visit { display: inline-block; margin: 0; }
+.pp-visit--soon { opacity: .5; border-bottom-style: dashed; cursor: default; }
+.pp-links--a3 { margin: 0 auto max(5vw, 48px); padding: 0 16px; }
