@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Ícono de Facebook en cuadro redondeado como los demás: azul #0866FF y la f en blanco. -->
+  <rect width="100" height="100" rx="22" fill="#0866FF"/>
+  <path fill="#FFFFFF" d="M52 100V60H42V46H52V36C52 24 59 17 71 17C75 17 79 17.5 81 18V30H74C68 30 66 33 66 38V46H80L78 60H66V100Z"/>
+</svg>

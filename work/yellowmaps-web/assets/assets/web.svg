@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="web-bg" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B3FE0"/>
+      <stop offset="50%" stop-color="#0C8FE0"/>
+      <stop offset="100%" stop-color="#16E3B4"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#web-bg)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round">
+    <circle cx="50" cy="50" r="27"/>
+    <ellipse cx="50" cy="50" rx="13" ry="27"/>
+    <line x1="23.5" y1="50" x2="76.5" y2="50"/>
+    <line x1="28.5" y1="36.5" x2="71.5" y2="36.5"/>
+    <line x1="28.5" y1="63.5" x2="71.5" y2="63.5"/>
+  </g>
+</svg>

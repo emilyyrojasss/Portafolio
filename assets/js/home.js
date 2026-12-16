@@ -147,61 +147,9 @@
   const tipo = S(2).querySelector(".h-v__type");
   tipo.innerHTML = [...tipo.textContent].map((c) => `<span class="ch">${c}</span>`).join("");
 
-  // espiral de proyectos: hélice vertical que gira detrás del texto (base: la del diseño anterior)
-  const hx = $("#hx"), hxStage = $("#hxStage");
-  const N = 24, STEP_A = 720 / N; // dos vueltas justas: ninguna tarjeta cae encima de otra
-  const order = Array.from({ length: N }, (_, i) => (i * 7) % N + 1);
-  hx.innerHTML = order.map((n) => `<div class="h-v__card"><img src="assets/img/espiral/${String(n).padStart(2, "0")}.jpg?v=3" alt="" decoding="async"><i></i></div>`).join("");
-  const cards = [...hx.children], tints = cards.map((c) => c.lastElementChild);
-  let cw, R, stepY, total, movil = false;
-  const medirHx = () => {
-    const m = movil = innerWidth < 700;
-    // (12-15) celular: tarjetas un poco más chicas, hélice más ancha y más alta = aire entre mockups (antes quedaban pegados)
-    cw = m ? Math.max(76, Math.min(110, innerWidth * .22)) : Math.max(92, Math.min(175, innerWidth * .115));
-    R = cw * (m ? 2.45 : 3.1);
-    stepY = Math.max(cw * (m ? .85 : .3), innerHeight * (m ? 2.1 : 1.5) / N);
-    total = stepY * N;
-    hx.style.setProperty("--cw", `${cw}px`);
-  };
-  medirHx(); addEventListener("resize", medirHx);
-  const giro = { rot: 0, extra: 0 }; // extra = impulso de la entrada (frena hasta 0)
-  let vel = 0, lastY = scrollY;
-  const pintarHx = () => {
-    const shift = (giro.rot / STEP_A) * stepY;
-    for (let i = 0; i < N; i++) {
-      let y = (i * stepY - shift) % total; if (y < 0) y += total;
-      y -= total / 2;
-      const ang = i * STEP_A + giro.rot, rad = ang * Math.PI / 180;
-      const face = (Math.cos(rad) + 1) / 2;                       // 1 = de frente
-      const x = Math.sin(rad) * R;                                  // posición horizontal en pantalla
-      const edge = 1 - Math.min(1, Math.max(0, (Math.abs(y) - total * .3) / (total * .18)));
-      // (12-15) celular: el texto ocupa todo el ancho, así que se apaga toda la franja del texto (no solo el centro)
-      const centro = face > .5 ? (movil ? 1 : Math.max(0, 1 - Math.abs(x) / (cw * 2.2))) * Math.max(0, 1 - Math.abs(y) / (cw * (movil ? 2.3 : 1.6))) : 0;
-      cards[i].style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotateY(${ang.toFixed(2)}deg) translateZ(${R.toFixed(0)}px)`;
-      cards[i].style.opacity = (edge * (.35 + .65 * face)).toFixed(3);
-      tints[i].style.opacity = Math.min(movil ? .9 : .82, .5 * (1 - face) + (movil ? .95 : .75) * centro).toFixed(3);
-    }
-  };
-  hx.style.transform = "rotateX(-6deg) rotateZ(-4deg)";
-  let hxCorre = false, lastT = 0;
-  const tickHx = (time) => {
-    const dt = Math.min(.064, time - (lastT || time)); lastT = time;
-    const dy = scrollY - lastY; lastY = scrollY;
-    vel += dy * (movil ? .025 : .06); vel *= .92;            // (12-15) celular: el scroll empuja menos el giro
-    giro.rot += dt * ((movil ? 5 : 9) + giro.extra) + vel;   // y gira más lento solo
-    pintarHx();
-  };
-  const hxPlay = (on) => {
-    if (on === hxCorre) return; hxCorre = on;
-    if (on) { lastT = 0; lastY = scrollY; vel = 0; gsap.ticker.add(tickHx); } else gsap.ticker.remove(tickHx);
-  };
-  pintarHx();
-  if (!reduce) gsap.to(hxStage, { scale: .85, opacity: .3, ease: "none", scrollTrigger: { trigger: "#inicio", start: "top top", end: "bottom top", scrub: true } });
+  // (12-15) espiral de mockups QUITADA por Emily: el hero queda solo con las letras (código en el historial de git)
 
   const vt = gsap.timeline({ paused: true });
-  // entrada: las tarjetas llegan girando rápido desde cerca y frenan hasta formar la hélice
-  vt.fromTo(hxStage, { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.6, ease: "power3.out" }, 0)
-    .fromTo(giro, { extra: 320 }, { extra: 0, duration: 3.4, ease: "power2.out" }, 0);
   const IN = { y: 0, opacity: 1, filter: "blur(0px)", duration: .9, ease: "power3.out" };
   const entra = (n, at, stagger = .07) => {
     vt.set(S(n), { visibility: "visible" }, at)
@@ -245,7 +193,6 @@
   const sync = () => {
     const on = arrancó && enVista && !document.hidden;
     on ? vt.play() : vt.pause();
-    hxPlay(on);
   };
   new IntersectionObserver(([e]) => { enVista = e.isIntersecting; sync(); }).observe(hero);
   document.addEventListener("visibilitychange", sync);
@@ -508,10 +455,11 @@
      Todo con inercia (scrub ER.fx.S); igual en compu, iPad y celular (12-13). */
   const FX = D.fx;
   if (FX) {
-    const hola = FX.stage([".h-hola", ".h-gusta"], { hold: 1.4 });
+    const hola = FX.stage([".h-hola", ".h-gusta"], { hold: 1.25 });
     FX.stage(["#inicio"], { after: [hola.st] });
     // "me inspiran" se queda quieta mientras el scroll hace pasar a todos por la rueda; después se sigue
-    const insp = FX.stage([".h-inspira"], { hold: NREAL * .6 });
+    const cel = matchMedia("(max-width: 760px)").matches; // 12-15: en celular las pausas son más cortas
+    const insp = FX.stage([".h-inspira"], { hold: NREAL * (cel ? .4 : .5) });
     FX.stage([".h-obras"], { after: [insp.st] });
     FX.desk(() => {
       const S = FX.S, R = () => FX.rp();
@@ -519,7 +467,9 @@
       FX.rise(hola.box);
       gsap.to(FX.dim("#inicio"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: hola.st, start: "top bottom", end: "top top", scrub: S } });
       // 2 · "lo que me gusta hacer" entra de lado como panel (borde recto, esquinas estándar que se aplanan al llegar)
-      gsap.timeline({ scrollTrigger: { trigger: hola.hold, start: "top bottom", end: "bottom bottom", scrub: S, invalidateOnRefresh: true } })
+      // 12-15: en celular nunca queda a medias (una mitad tapada): al soltar, termina de entrar o vuelve atrás
+      const snap = cel ? { snapTo: [0, 1], duration: { min: .25, max: .7 }, delay: .12, ease: "power1.inOut" } : false;
+      gsap.timeline({ scrollTrigger: { trigger: hola.hold, start: "top bottom", end: "bottom bottom", scrub: S, snap, invalidateOnRefresh: true } })
         .fromTo(".h-gusta", { xPercent: 100 }, { xPercent: 0, ease: "power2.inOut" }, 0)
         .fromTo(".h-gusta", { borderTopLeftRadius: R, borderBottomLeftRadius: R }, { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ease: "power2.in" }, 0)
         .to(FX.dim(".h-hola"), { opacity: .3, ease: "power1.in" }, 0)

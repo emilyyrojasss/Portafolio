@@ -3326,7 +3326,7 @@ body, button, input, textarea, select { font-family: var(--font-body); }
    UNA copia estirada a todo el fondo (cover, nunca repetida), mismo tono que la "e" (blanco al 8%) */
 .cv-story::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: rgba(255, 255, 255, .08);
-  -webkit-mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; mask: url("../img/brand/lineas-full.svg") center / cover no-repeat; }
+  -webkit-mask: url("../img/brand/flores-full.svg") center / cover no-repeat; mask: url("../img/brand/flores-full.svg") center / cover no-repeat; } /* (12-15) flores en vez de líneas, pedido de Emily */
 /* (12-12) solo el patrón de líneas de fondo: la "e" grande se quita (oculta, no borrada) */
 .cv-story > .cv-story__iso { display: none !important; }
 
@@ -3459,4 +3459,66 @@ body, button, input, textarea, select { font-family: var(--font-body); }
   border-radius: 8px; overflow: hidden; background: #b98cc2; will-change: transform, opacity; }
 .pg-hx__card img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .pg-hx__card i { position: absolute; inset: 0; background: var(--lila); opacity: 0; }
-.pg-hero__big { position: relative; z-index: 1; }
+/* (12-15) "proyectos" al CENTRO del hero y dentro de la espiral 3D (pg-hx.js): blanco sólido, con sombra lila suave.
+   El contenedor de la espiral va inclinado (rotateX -6 / rotateZ -4), así que la palabra lleva el giro inverso para verse derecha */
+.pg-hx__word { position: absolute; left: 0; top: 0; transform: rotateZ(4deg) rotateX(6deg) translate(-50%, -50%); }
+.pg-hx__word .pg-hero__big { display: block; margin: 0; font-size: 20.5vw; line-height: 1; letter-spacing: -.02em; color: #fff;
+  text-shadow: 0 .02em .08em rgba(120, 40, 130, .28); }
+.pg-hero { align-items: center; }
+
+/* (12-15) "¿cómo llegué hasta aquí?" sobre las flores: el texto no se pierde sin cambiar tamaño ni color.
+   Flores un poco más suaves y un halo oliva muy difuso detrás de las letras (no se ve como sombra). */
+.cv-story::before { background: rgba(255, 255, 255, .06); }
+.cv-story__title, .cv-story p { text-shadow: 0 0 18px color-mix(in srgb, var(--lima), #000 22%), 0 1px 2px rgba(60, 50, 0, .12); }
+
+/* (12-15) Cortina más fluida: la tarjeta crece con una curva suave (arranca rápido y se asienta despacio, sin
+   frenazo), el contenido de la que se abre aparece mientras crece y el nombre vertical de la que se cierra
+   vuelve apenas se angosta. Antes: 0.9s con curva dura + medio segundo de espera = se sentía pegado. */
+@media (min-width: 861px) {
+  .cv-curtain .cv-curt { transition: flex-basis .8s cubic-bezier(.22, 1, .36, 1), flex-grow .8s cubic-bezier(.22, 1, .36, 1), background-color .35s; will-change: flex-basis; }
+  .cv-curtain .cv-curt__panel { transition: opacity .18s ease-out, visibility 0s .18s; }
+  .cv-curtain .cv-curt.is-open .cv-curt__panel { transition: opacity .5s .22s ease-out, visibility 0s; }
+  .cv-curtain .cv-curt__label { transition: opacity .35s .32s ease-out; }
+  .cv-curtain .cv-curt.is-open .cv-curt__label { transition: opacity .12s ease-out; }
+  .cv-curt.is-open .cv-curt__panel::before { animation-duration: 1.2s; animation-delay: .25s; }
+}
+
+/* ---------- 12-15 · Splash a pantalla completa en iPhone/iPad ----------
+   En Safari (iOS 26) "fixed + inset: 0" no llega debajo de la barra de abajo ni de la de arriba: el splash se veía cortado.
+   Se alarga hacia arriba y hacia abajo; el padding deja el logo centrado en la pantalla. Al salir sube su alto completo. */
+.intro { inset: auto; top: -15vh; left: 0; right: 0; box-sizing: border-box; padding: 15vh 0;
+  height: calc(100vh + 30vh); height: calc(100lvh + 30vh); }
+
+/* 12-15: el botón de "¿tienes algo en mente?" sube con el telón del pie (GSAP); una transición CSS en transform
+   lo hacía llegar con retraso, a los saltos. El hover solo cambia color, así que basta con transicionar eso. */
+.mt__pill { transition-property: background-color, color; }
+/* (12-15) ficha de cada proyecto: banderitas en círculo, chiquitas, a la par del último dato (Sitio / Para).
+   La flecha ↗ va pegada al nombre con un espacio que no se corta (&nbsp;), así nunca baja sola */
+.pp-ed__row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px .7em; font-style: normal; }
+.pp-ed__meta a { white-space: nowrap; }
+.pp-ed__flags { display: inline-flex; gap: 3px; }
+.pp-ed__flags i { display: block; width: 15px; height: 15px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+.pp-ed__flags svg { display: block; width: 100%; height: 100%; }
+@media (min-width: 761px) { .pp-ed__row { flex-wrap: nowrap; white-space: nowrap; } } /* compu: banderitas siempre al lado */
+/* (12-15) demo: en "compu" va el link de la web; en "cel" (la app) van las insignias de App Store y Google Play */
+.pp-stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 2.6vw auto 0; }
+.pp-stores[hidden], .pp-visit[hidden] { display: none; }
+.pp-store { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 14px; border-radius: 12px;
+  background: #111; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .15) inset; transition: background .25s; }
+.pp-store:hover { background: #000; }
+.pp-store svg { width: 24px; height: 24px; flex: none; }
+.pp-store span { display: flex; flex-direction: column; font-weight: 700; font-size: 1.05rem; line-height: 1.1; text-align: left; }
+.pp-store small { font-weight: 400; font-size: .62rem; letter-spacing: .02em; opacity: .85; }
+/* (12-15) demo "cel" con la app REAL corriendo (versión web de Flutter): fondo oscuro como la app bajo la isla */
+.pp-phone--live .dev-vp { background: #121212; }
+/* (12-16) celular inclinado: video del sitio real bajando de arriba a abajo (con sus animaciones), en bucle; ya no va y vuelve */
+.pp-tilt__scr--vid video { display: block; width: 100%; height: 801px; object-fit: cover; object-position: top; }
+/* (12-16) ficha: "Mi rol" y "Formato" en una línea cada uno (2 columnas a lo ancho del texto) */
+.pp-ed__meta.pp-ed__meta { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1.3vw 4vw; }
+.pp-ed__meta p { min-width: 0; }
+/* (12-16) ficha, 2ª fila: "Sitio web" (link) y "Disponible en" (solo banderitas cuadradas, sin nombre) */
+.pp-ed__meta a { white-space: nowrap; }
+@media (max-width: 760px) { .pp-ed__meta.pp-ed__meta { gap: 14px 28px; } }
+.pp-ed__flags { display: flex; gap: 6px; margin-top: 3px; }
+.pp-ed__flags i { display: block; width: 22px; height: 22px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+.pp-ed__flags svg { display: block; width: 100%; height: 100%; }

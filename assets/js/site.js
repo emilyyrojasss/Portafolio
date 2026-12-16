@@ -341,11 +341,14 @@
     });
     tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.target)));
     // se carga recién cuando la demo está cerca de la pantalla
+    // 12-15: se carga con anticipación y solo cuando el scroll se detiene un momento: cargar la web en vivo
+    // mientras se baja trababa la animación (tirón de ~¼ s)
     new IntersectionObserver(([e], io) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      show(matchMedia("(max-width: 720px)").matches ? "mobile" : "desktop");
-    }, { rootMargin: "400px" }).observe(demo);
+      let t; const go = () => { clearTimeout(t); t = setTimeout(() => { removeEventListener("scroll", go); show(matchMedia("(max-width: 720px)").matches ? "mobile" : "desktop"); }, 220); };
+      addEventListener("scroll", go, { passive: true }); go();
+    }, { rootMargin: "1200px" }).observe(demo);
   });
 })();
 
@@ -469,7 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
     big: (el) => [{ opacity: 0, translate: "0 35%" }, { opacity: 1, translate: "0 0" }],
     img: (el) => [{ opacity: .4, clipPath: "inset(100% 0 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }]
   };
-  const DUR = { up: 1000, big: 1300, img: 1300 };
+  const DUR = { up: 850, big: 1100, img: 1100 }; // 12-15: un poco más ágiles
   const items = new Map();
   const deskFx = matchMedia("(prefers-reduced-motion: no-preference)").matches;
   GROUPS.forEach(([sel, kind]) => {
@@ -597,7 +600,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ScrollTrigger.addEventListener("refreshInit", tops);
   D.fx = {
     q: "(prefers-reduced-motion: no-preference)", // 12-13: igual en compu, iPad y celular (Emily)
-    S: 1.2, // inercia del scrub (segundos que tarda en alcanzar al scroll)
+    S: .9, // inercia del scrub (12-15: 1.2 se sentía lento, como que la animación llegaba tarde)
     // 12-13: tramo útil de un progreso 0→1, con respiro al inicio (a) y pausa al final (b): la animación se completa
     // y se queda quieta un momento antes de que se siga bajando, así nunca queda "a medias"
     span(p, a = .08, b = .82) { return Math.min(1, Math.max(0, (p - a) / (b - a))); },
@@ -645,16 +648,17 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     // 12-13: una ola suave (cada palabra tarda en llenarse y se solapa con ~12 más), más inercia para que leer
     // rápido no se vea brusco, y una pausa al final con todo el texto lleno
-    fill(els, scrollTrigger) {
+    // "from" = qué tan visible arranca el texto sin leer (12-15: sobre fondos con patrón se usa más alto para que no se pierda)
+    fill(els, scrollTrigger, from = .16) {
       const ws = [...(typeof els === "string" ? document.querySelectorAll(els) : els)].flatMap((e) => D.fx.words(e));
       if (!ws.length) return null;
-      const tl = gsap.timeline({ scrollTrigger: { ...scrollTrigger, scrub: 1.8 } });
-      tl.fromTo(ws, { opacity: .16 }, { opacity: 1, ease: "sine.inOut", duration: 1.2, stagger: .1 }, 0);
+      const tl = gsap.timeline({ scrollTrigger: { ...scrollTrigger, scrub: 1.1 } });
+      tl.fromTo(ws, { opacity: from }, { opacity: 1, ease: "sine.inOut", duration: 1.2, stagger: .1 }, 0);
       tl.to({}, { duration: tl.duration() * .15 });
       return tl;
     },
     // cuántas pantallas de scroll necesita un texto para leerse con calma (≈ 55 palabras por pantalla)
-    readLen(els) { const n = [...document.querySelectorAll(els)].reduce((a, e) => a + e.textContent.trim().split(/\s+/).length, 0); return Math.max(1.2, n / 55); },
+    readLen(els) { const n = [...document.querySelectorAll(els)].reduce((a, e) => a + e.textContent.trim().split(/\s+/).length, 0); return Math.max(1.1, n / 70); },
     // radio estándar de panel (--r-panel en site.css) en px, para animarlo
     rp() { return Math.min(52, Math.max(26, innerWidth * .036)); },
     // la sección que sube entra como un panel: borde recto, esquinas de arriba con el radio estándar que se aplanan al llegar
@@ -684,8 +688,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: main, start: "bottom bottom", end: () => `bottom ${H() - end.offsetHeight}px`, scrub: D.fx.S, invalidateOnRefresh: true, refreshPriority: -1 } });
       tl.fromTo(dim, { opacity: .55 }, { opacity: 0, ease: "none" }, 0);
       const txt = end.querySelectorAll(".mt > :not(.mt__flor)"), flor = end.querySelector(".mt__flor");
-      if (txt.length) tl.fromTo(txt, { yPercent: 60 }, { yPercent: 0, ease: "none" }, 0);
-      if (flor) tl.fromTo(flor, { rotation: -35, scale: .8 }, { rotation: 0, scale: 1, ease: "none" }, 0);
+      if (txt.length) tl.fromTo(txt, { yPercent: 60 }, { yPercent: 0, ease: "power2.out" }, 0);
+      if (flor) tl.fromTo(flor, { rotation: -35, scale: .8 }, { rotation: 0, scale: 1, ease: "power1.out" }, 0);
     });
   });
 })();
@@ -698,8 +702,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const D = window.ER || {};
   if (!D.fx || !document.querySelector(".pg-hero")) return;
   // "los más actuales" se queda quieta mientras el scroll hace girar el abanico (pasan todos); después la galería sube encima
-  const nFan = document.querySelectorAll("#fan > .pg-act").length || 4;
-  const act = D.fx.stage([".pg-actuales"], { hold: nFan * .6, after: [".pg-galeria"] });
+  // 12-15: solo las tarjetas reales (las copias del carrusel infinito tienen aria-hidden); en celular la pausa es más corta
+  const nFan = document.querySelectorAll('#fan > .pg-act:not([aria-hidden="true"])').length || 4;
+  const cel = matchMedia("(max-width: 760px)").matches;
+  const act = D.fx.stage([".pg-actuales"], { hold: nFan * (cel ? .4 : .5), after: [".pg-galeria"] });
   D.fx.stage([".pg-hero"], { after: [act.st] });
   D.fx.desk(() => {
     const S = D.fx.S;

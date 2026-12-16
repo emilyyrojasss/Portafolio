@@ -6,7 +6,17 @@
   // hero con mano: el nombre crece hasta meterse debajo del celular (si es corto, se agiganta)
   document.querySelectorAll(".pp-hero--hand").forEach((sec) => {
     const h = sec.querySelector(".pp-hero__title"), s = h.firstElementChild, hand = sec.querySelector(".pp-hh__hand"), txt = sec.querySelector(".pp-hh__txt");
-    const fit = () => {
+    const fit = () => { hand.style.height = ""; fit1();
+      if (innerWidth <= 760) return;
+      // el celular siempre sube hasta montarse sobre el nombre: su borde de arriba queda a media altura del título
+      for (let i = 0; i < 3; i++) {
+        const sr = sec.getBoundingClientRect(), tr = s.getBoundingClientRect();
+        const want = sr.bottom - (tr.top + tr.height * .45);
+        hand.style.height = `${Math.max(sr.height * .5, Math.min(want, sr.height * .9))}px`;
+        fit1(true);
+      }
+    };
+    const fit1 = (keepH) => {
       h.style.fontSize = ""; hand.style.right = "";
       sec.querySelectorAll(".pp-hero__lead, .pp-hero__tags").forEach((el) => (el.style.maxWidth = ""));
       if (innerWidth <= 760) { // celular: el nombre ocupa todo el ancho

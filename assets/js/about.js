@@ -9,8 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
     curts.forEach((x) => { x.classList.toggle("is-open", x === it); x.querySelector(".cv-curt__tab").setAttribute("aria-expanded", String(x === it)); });
     // el contenido del panel entra en cascada y el certificado "cae" girando a su lugar
     if (window.gsap && !(D.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-      gsap.fromTo(it.querySelectorAll(".cv-curt__txt > *"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: "power3.out", stagger: .07, delay: .55, overwrite: true });
-      gsap.fromTo(it.querySelector(".cv-curt__pic"), { y: 40, rotation: 5, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .9, ease: "back.out(1.4)", delay: .6, overwrite: true });
+      // 12-15: más fluido: el contenido entra MIENTRAS la tarjeta crece (sin esperar), suave y sin rebote ni giro
+      gsap.fromTo(it.querySelectorAll(".cv-curt__txt > *"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: "power2.out", stagger: .05, delay: .28, overwrite: true });
+      gsap.fromTo(it.querySelector(".cv-curt__pic"), { y: 16, scale: .97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .8, ease: "power2.out", delay: .34, overwrite: true });
     }
   };
   let curtT;
@@ -64,9 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // la historia y "lo que me representa" comparten pantalla quieta: 1) se rellena el texto · 2) entran los valores ·
     // 3) el scroll pasa las tarjetas una por una. Los reconocimientos igual: se van abriendo uno por uno.
     const NV = document.querySelectorAll(".cv-values .cv-val").length || 4, NC = curts.length || 6;
-    const T_FILL = FX.readLen(".cv-story p"), T_IN = 1.1, T_CARDS = NV * .6; // 12-13: más scroll para leer con calma
+    const T_FILL = FX.readLen(".cv-story p"), T_IN = 1, T_CARDS = NV * .5; // 12-15: ritmo más ágil
     const hist = FX.stage([".cv-story", ".cv-values"], { hold: T_FILL + T_IN + T_CARDS });
-    const certs = FX.stage([".cv-certs"], { hold: NC * .55 });
+    const certs = FX.stage([".cv-certs"], { hold: NC * .45 });
     // AI & Beyond (12-13): también se queda quieta mientras se lee; antes se rellenaba mientras pasaba y no daba tiempo
     const T_AI = FX.readLen(".cv-ai p"), ai = FX.stage([".cv-ai"], { hold: T_AI });
     const top = FX.stage([".cv-hero", ".cv-intro"], { hold: true, after: [hist.st] });
@@ -80,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       FX.rise(hist.box);
       gsap.to(FX.dim(".cv-intro"), { opacity: .3, ease: "power1.in", scrollTrigger: { trigger: hist.st, start: "top bottom", end: "top top", scrub: S } });
       // 1 · "¿cómo llegué hasta aquí?": el texto se rellena como si lo fueras leyendo
-      FX.fill(".cv-story p", FX.seg(hist.hold, 0, T_FILL));
+      FX.fill(".cv-story p", FX.seg(hist.hold, 0, T_FILL), .5); // 12-15: arranca al 50% para que se lea sobre las flores
       // 2 · "lo que me representa" entra de lado
       gsap.timeline({ scrollTrigger: FX.seg(hist.hold, T_FILL, T_FILL + T_IN) })
         .fromTo(".cv-values", { xPercent: 100 }, { xPercent: 0, ease: "power2.inOut" }, 0)
@@ -115,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // AI & Beyond (y la historia en celular): el texto se rellena con el scroll, como si lo fueras leyendo
   if (D.fx) {
     if (!desk) D.fx.fill(".cv-ai p", { trigger: ".cv-ai", start: "top 70%", end: "bottom 75%" });
-    if (!desk) D.fx.fill(".cv-story p", { trigger: ".cv-story", start: "top 70%", end: "bottom 80%", scrub: D.fx.S });
+    if (!desk) D.fx.fill(".cv-story p", { trigger: ".cv-story", start: "top 70%", end: "bottom 80%", scrub: D.fx.S }, .5);
   }
   /* ---------- "lo que me representa": carrusel con zoom, una tarjeta a la vez ---------- */
   const vSec = document.querySelector(".cv-values"), rail = vSec && vSec.querySelector(".cv-values__rail");

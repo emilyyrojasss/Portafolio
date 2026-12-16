@@ -6,8 +6,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const N = 24, STEP_A = 720 / N; // dos vueltas justas: ninguna tarjeta cae encima de otra
   const order = Array.from({ length: N }, (_, i) => (i * 7) % N + 1);
-  hx.innerHTML = order.map((n) => `<div class="pg-hx__card"><img src="assets/img/espiral/${String(n).padStart(2, "0")}.jpg?v=3" alt="" decoding="async"><i></i></div>`).join("");
-  const cards = [...hx.children], tints = cards.map((c) => c.lastElementChild);
+  hx.insertAdjacentHTML("afterbegin", order.map((n) => `<div class="pg-hx__card"><img src="assets/img/espiral/${String(n).padStart(2, "0")}.jpg?v=3" alt="" decoding="async"><i></i></div>`).join(""));
+  const cards = [...hx.querySelectorAll(".pg-hx__card")], tints = cards.map((c) => c.lastElementChild);
   let cw, R, stepY, total, movil = false;
   const medir = () => {
     const m = movil = innerWidth < 700, h = stage.clientHeight || innerHeight;

@@ -119,7 +119,7 @@
   font-size: clamp(1.7rem, 2.7vw, 2.5rem); letter-spacing: -.02em; line-height: 1.1; padding: 0 var(--gutter);
 }
 .h-kick b { font-weight: 700; }
-.h-gusta__stage { position: relative; margin-top: clamp(56px, 6vw, 90px); display: grid; place-items: center; }
+.h-gusta__stage { position: relative; margin-top: clamp(84px, 9vw, 130px); /* 12-15: título más arriba, con aire sobre el mazo */ display: grid; place-items: center; }
 
 .h-cinta { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; overflow: hidden; pointer-events: none; }
 .h-cinta__track { display: flex; justify-content: center; width: 100%; }
@@ -396,7 +396,7 @@
 
 /* (12-12) hero: el ÚNICO fondo es el patrón de flores de Emily (assets-04 → flores-full.svg, recortado a sus trazos),
    estirado a todo el fondo (cover: se corta en los bordes, nunca queda vacío), tono sobre tono.
-   La flor grande (.h-v__flor) se oculta; la espiral de mockups SÍ se queda. */
+   La flor grande (.h-v__flor) se oculta; la espiral de mockups se quitó (12-15): solo letras. */
 .h-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: rgba(60, 0, 25, .12);
   -webkit-mask: url("../img/brand/flores-full.svg") center / cover no-repeat; mask: url("../img/brand/flores-full.svg") center / cover no-repeat; }
