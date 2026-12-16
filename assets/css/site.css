@@ -3444,3 +3444,19 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 /* (12-15) demo "cel" = la APP (no la web): el recorrido trae su propia barra de estado, así que ocupa toda la pantalla */
 .pp-phone--app .dev-vp { background: #1c1c1c; }
 .pp-phone--app .dev-vp iframe { top: 0; height: calc(100% / var(--s)) !important; }
+
+/* ---------- 12-15 · Celular: hero de Proyectos con la proporción de compu (no una pantalla entera vacía) ---------- */
+@media (max-width: 760px) {
+  .pg-hero.pg-hero { height: 64svh; }
+}
+/* 12-15 · el color del pie sigue debajo de él (Safari en iPhone pinta esa zona bajo la barra) */
+.ft { box-shadow: 0 60vh 0 0 var(--fucsia); }
+/* (12-15) Proyectos · hero: espiral de mockups (pg-hx.js, la misma que tenía el hero del inicio) detrás de "proyectos" */
+.pg-hx { position: absolute; inset: 0; perspective: 1500px; pointer-events: none; }
+.pg-hx__in { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; }
+.pg-hx__card { position: absolute; left: 0; top: 0; width: var(--cw, 150px); aspect-ratio: 3 / 4;
+  margin: calc(var(--cw, 150px) * -.666) 0 0 calc(var(--cw, 150px) * -.5);
+  border-radius: 8px; overflow: hidden; background: #b98cc2; will-change: transform, opacity; }
+.pg-hx__card img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.pg-hx__card i { position: absolute; inset: 0; background: var(--lila); opacity: 0; }
+.pg-hero__big { position: relative; z-index: 1; }
