@@ -3441,3 +3441,6 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .pp-links .pp-visit { display: inline-block; margin: 0; }
 .pp-visit--soon { opacity: .5; border-bottom-style: dashed; cursor: default; }
 .pp-links--a3 { margin: 0 auto max(5vw, 48px); padding: 0 16px; }
+/* (12-15) demo "cel" = la APP (no la web): el recorrido trae su propia barra de estado, así que ocupa toda la pantalla */
+.pp-phone--app .dev-vp { background: #1c1c1c; }
+.pp-phone--app .dev-vp iframe { top: 0; height: calc(100% / var(--s)) !important; }
