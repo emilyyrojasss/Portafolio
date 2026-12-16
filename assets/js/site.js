@@ -596,7 +596,15 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const H = () => innerHeight;
   const boxes = [];
-  const tops = () => boxes.forEach((b) => b.style.setProperty("--fx-top", Math.min(0, H() - b.offsetHeight) + "px"));
+  // 12-16: alto de la pantalla completa (100lvh, también debajo de la barra de Safari): las secciones miden eso y,
+  // si se comparara con innerHeight (más bajo con la barra extendida), quedarían subidas al pegarse
+  let probe = null;
+  const VH = () => {
+    if (!probe && document.body) { probe = document.createElement("i"); probe.setAttribute("aria-hidden", "true");
+      probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"; document.body.append(probe); }
+    return Math.max(H(), probe ? probe.offsetHeight : 0);
+  };
+  const tops = () => boxes.forEach((b) => b.style.setProperty("--fx-top", Math.min(0, VH() - b.offsetHeight) + "px"));
   ScrollTrigger.addEventListener("refreshInit", tops);
   D.fx = {
     q: "(prefers-reduced-motion: no-preference)", // 12-13: igual en compu, iPad y celular (Emily)

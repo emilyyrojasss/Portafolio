@@ -3522,3 +3522,21 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .pp-ed__flags { display: flex; gap: 6px; margin-top: 3px; }
 .pp-ed__flags i { display: block; width: 22px; height: 22px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
 .pp-ed__flags svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- 12-16 · Cada sección = la pantalla ENTERA, también debajo de la barra de Safari (iPhone/iPad) ----------
+   100svh es el alto visible con la barra de abajo extendida: en iOS 26 la barra flota sobre la página y debajo se asomaba
+   la sección siguiente. Ahora miden 100lvh (pantalla completa) y la franja de abajo que tapa la barra (--vbar = lvh − svh)
+   es un borde transparente: lleva el mismo fondo, y el contenido (centrado o pegado abajo) queda en la parte visible.
+   En compu lvh = svh: no cambia nada. */
+:root { --vfull: 100vh; --vbar: 0px; }
+@supports (height: 100lvh) { :root { --vfull: 100lvh; --vbar: calc(100lvh - 100svh); } }
+.h-hero.h-hero, .pg-hero.pg-hero { height: var(--vfull); min-height: 0; box-sizing: border-box; border-bottom: var(--vbar) solid transparent; }
+.ct-page.ct-page { min-height: var(--vfull); box-sizing: border-box; border-bottom: var(--vbar) solid transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .h-hola.h-hola, .h-gusta.h-gusta, .h-inspira.h-inspira, .pg-actuales.pg-actuales,
+  .cv-hero.cv-hero, .cv-intro.cv-intro, .cv-values.cv-values, .cv-story.cv-story, .cv-ai.cv-ai {
+    min-height: var(--vfull); box-sizing: border-box; border-bottom: var(--vbar) solid transparent; }
+}
+/* el splash tapa todo: mientras está, la página de atrás no se pinta (nada se asoma bajo las barras) y el fondo es el suyo */
+body.is-loading:not(.intro-out) { background: rgb(128, 2, 68); }
+body.is-loading:not(.intro-out) main, body.is-loading:not(.intro-out) .h-end { visibility: hidden; }

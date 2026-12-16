@@ -94,7 +94,8 @@
       .to(logo, { scaleY: .9, scaleX: 1.06, transformOrigin: "50% 100%", duration: .16, ease: "power2.in" })
       .to(logo, { scaleY: 1.05, scaleX: .97, y: -18, duration: .22, ease: "power2.out" })
       .to(logo, { scaleY: 1, scaleX: 1, y: 0, duration: .4, ease: "bounce.out" })
-      .to(intro, { yPercent: -100, duration: 1.15, ease: "power4.inOut" }, "+=.2")
+      .add(() => document.body.classList.add("intro-out"), "+=.2") // 12-16: la página aparece recién cuando el splash sube
+      .to(intro, { yPercent: -100, duration: 1.15, ease: "power4.inOut" }, "<")
       .to(logo, { y: -60, duration: 1.15, ease: "power4.inOut" }, "<")
       .add(() => D.navIn(), "-=1.1");
     try { sessionStorage.setItem("er-intro", "1"); } catch (e) {}
