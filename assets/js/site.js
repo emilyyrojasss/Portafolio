@@ -596,15 +596,31 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const H = () => innerHeight;
   const boxes = [];
-  // 12-16: alto de la pantalla completa (100lvh, también debajo de la barra de Safari): las secciones miden eso y,
+  // 12-16: alto de la pantalla completa (--vfull de site.css: 100lvh y, en iOS, el tramo bajo la barra): las secciones miden eso y,
   // si se comparara con innerHeight (más bajo con la barra extendida), quedarían subidas al pegarse
   let probe = null;
   const VH = () => {
     if (!probe && document.body) { probe = document.createElement("i"); probe.setAttribute("aria-hidden", "true");
-      probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"; document.body.append(probe); }
+      probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:var(--vfull);visibility:hidden;pointer-events:none"; document.body.append(probe); }
     return Math.max(H(), probe ? probe.offsetHeight : 0);
   };
-  const tops = () => boxes.forEach((b) => b.style.setProperty("--fx-top", Math.min(0, VH() - b.offsetHeight) + "px"));
+  // 12-16: cada sección quieta debe caber ENTERA en la parte visible (alto completo menos la franja de la barra, debajo del
+  // menú). Si su contenido no cabe (pantallas bajas, textos largos, EN), se achica lo justo con zoom; nunca se corta.
+  const fit = () => boxes.forEach((b) => [...b.children].forEach((sec) => {
+    const kids = [...sec.children].filter((k) => !/absolute|fixed/.test(getComputedStyle(k).position) && !k.classList.contains("fx-dim"));
+    kids.forEach((k) => (k.style.zoom = ""));
+    const cs = getComputedStyle(sec), full = VH();
+    // solo las de pantalla completa (min-height = la pantalla, o alto fijo de hero); las de scroll normal no se tocan
+    if (!kids.length || ((parseFloat(cs.minHeight) || 0) < full - 2 && !sec.matches(".h-hero, .pg-hero, .cv-hero"))) return;
+    const pads = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+    for (let i = 0; i < 4; i++) {
+      const over = Math.max(sec.offsetHeight - full, sec.scrollHeight - sec.clientHeight); // lo que sobra (incluye márgenes)
+      if (over <= 1) return;
+      const content = full - pads + over, z = (parseFloat(kids[0].style.zoom) || 1) * ((full - pads) / content) * .99;
+      kids.forEach((k) => (k.style.zoom = z.toFixed(3)));
+    }
+  }));
+  const tops = () => { fit(); boxes.forEach((b) => b.style.setProperty("--fx-top", Math.min(0, VH() - b.offsetHeight) + "px")); };
   ScrollTrigger.addEventListener("refreshInit", tops);
   D.fx = {
     q: "(prefers-reduced-motion: no-preference)", // 12-13: igual en compu, iPad y celular (Emily)

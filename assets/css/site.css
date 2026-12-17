@@ -3540,3 +3540,29 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 /* el splash tapa todo: mientras está, la página de atrás no se pinta (nada se asoma bajo las barras) y el fondo es el suyo */
 body.is-loading:not(.intro-out) { background: rgb(128, 2, 68); }
 body.is-loading:not(.intro-out) main, body.is-loading:not(.intro-out) .h-end { visibility: hidden; }
+/* 12-16 (2) · iPhone/iPad (solo Safari de iOS): la pantalla real llega ~60px más abajo que 100lvh (zona de la barra
+   flotante y la rayita de inicio). Cada sección suma ese tramo extra, del mismo color, para tocar el borde físico. */
+@supports (-webkit-touch-callout: none) {
+  :root { --vfull: calc(100vh + 90px); --vbar: 90px; }
+  @supports (height: 100lvh) { :root { --vfull: calc(100lvh + 90px); --vbar: calc(100lvh - 100svh + 90px); } }
+}
+/* 12-16 · Celular: el hero de Sobre mí cabe en UNA pantalla (antes título + textos + foto medían más y, al quedarse
+   quieto pegado por abajo, el título quedaba escondido detrás del menú). La foto llena lo que sobra, recortada abajo. */
+@media (max-width: 760px) {
+  .cv-hero.cv-hero { height: var(--vfull); min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+  .cv-hero .cv-hero__img { width: 100%; height: 100%; max-width: none; margin-top: 0; object-fit: cover; object-position: 50% 0; }
+}
+/* 12-16 · Debajo del pie NUNCA queda franja: Safari en iPhone pinta la zona bajo su barra (al final de la página) con el
+   fondo del lienzo. El lienzo (html) es del color del pie; el body sigue con su fondo de siempre. */
+html { background: var(--fucsia); }
+/* 12-16 · Sobre mí en celular: cada sección quieta cabe en UNA pantalla, con el contenido debajo del menú
+   (iPhone SE / Android bajos incluidos). Las fotos se achican según el alto de la pantalla, el texto no cambia. */
+@media (max-width: 760px) {
+  .cv-hero .cv-hero__img { min-height: 0; }
+  .cv-intro.cv-intro { padding: 80px var(--gutter) 16px; gap: 16px; }
+  .cv-intro .cv-cards { width: auto; max-width: min(86%, 360px); max-height: clamp(120px, calc(var(--vfull) - var(--vbar) - 440px), 380px); }
+  .cv-story.cv-story, .cv-ai.cv-ai { padding-top: 84px; padding-bottom: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cv-certs.cv-certs { min-height: var(--vfull); box-sizing: border-box; border-bottom: var(--vbar) solid transparent; }
+}
