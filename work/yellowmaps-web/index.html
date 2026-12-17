@@ -31,6 +31,9 @@
 
   <title>yellow_app</title>
   <link rel="manifest" href="manifest.json">
+  <!-- portafolio: la rueda del mouse sobre el celular mueve solo la app, no la página de atrás -->
+  <style>html,body{overscroll-behavior:none}</style>
+  <script>addEventListener("wheel",function(e){e.preventDefault()},{passive:false,capture:true});</script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
