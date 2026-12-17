@@ -2,40 +2,7 @@
    hola, mazo de cartas, herramientas, proyectos, referentes, contacto y pie. */
 (() => {
   const D = window.ER, P = D.proyectos, reduce = D.reduce;
-  // "Descargar CV": se oculta mientras el PDF no esté en assets/cv/ (así nunca queda un enlace roto)
-  const cvLink = document.getElementById("cvLink");
-  if (cvLink) fetch(cvLink.getAttribute("href"), { method: "HEAD" }).then((r) => { if (!r.ok) cvLink.hidden = true; }).catch(() => { cvLink.hidden = true; });
-  // (12-13) al tocar "Descargar CV" primero se ve el CV (vista previa) y desde ahí se descarga.
-  // Sin JS el enlace sigue descargando directo.
-  if (cvLink) {
-    const pdf = cvLink.getAttribute("href");
-    const dl = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>`;
-    const box = document.createElement("div");
-    box.className = "cvp"; box.hidden = true;
-    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", D.t("Vista previa del CV"));
-    box.innerHTML = `
-      <div class="cvp__bg" data-close></div>
-      <div class="cvp__panel">
-        <div class="cvp__bar">
-          <a class="cvp__dl" href="${pdf}" download="Emily-Rojas-CV.pdf">${D.t("Descargar")} ${dl}</a>
-          <button class="cvp__x" type="button" data-close aria-label="${D.t("Cerrar")}">×</button>
-        </div>
-        <div class="cvp__doc"><img src="assets/cv/emily-rojas-cv-preview.webp?v=1" alt="${D.t("CV de Emily Rojas Solórzano")}" decoding="async"></div>
-      </div>`;
-    document.body.append(box);
-    let last = null;
-    const cerrar = () => { box.classList.remove("is-on"); document.documentElement.classList.remove("cvp-open");
-      setTimeout(() => { box.hidden = true; }, 300); if (last) last.focus(); };
-    cvLink.addEventListener("click", (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault(); last = cvLink;
-      box.hidden = false; document.documentElement.classList.add("cvp-open");
-      void box.offsetWidth; box.classList.add("is-on"); // reflow para que la entrada se anime
-      box.querySelector(".cvp__x").focus();
-    });
-    box.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) cerrar(); });
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) cerrar(); });
-  }
+  // (12-17) "Descargar CV" → vista previa con ES/EN: ahora vive en site.js (también la usa el pie)
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s) => document.querySelector(s);
   const byslug = (s) => P.find((p) => p.slug === s);
@@ -336,7 +303,7 @@
   /* ---------- Herramientas ---------- */
   const tool = (h) => `<span class="h-tool"><i style="-webkit-mask-image:url('assets/img/tools/${h.src}');mask-image:url('assets/img/tools/${h.src}');--s:${h.s || 1}" role="img" aria-label="${h.alt || h.nombre}"></i>${h.nombre}</span>`;
   const tl = D.herramientas.map(tool).join("");
-  $("#tools").innerHTML = tl + `<span aria-hidden="true" style="display:contents">${tl}</span>`;
+  $("#tools").innerHTML = tl + `<span class="h-tools__copia" aria-hidden="true" style="display:contents">${tl}</span>`;
 
   /* ---------- Proyectos ---------- */
   const OBRAS = [

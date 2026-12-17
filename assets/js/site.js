@@ -37,6 +37,60 @@
   });
 
   /* ---------- Pie de página (réplica del Canva, igual en todas las páginas) ---------- */
+  /* ---------- CV (12-17): español e inglés · vista previa antes de descargar ----------
+     Cualquier enlace con [data-cv] (home "Descargar CV", pie) abre la vista previa en el idioma de la página,
+     con un selector Español / English. Sin JS el enlace descarga directo. */
+  const CV = { es: { pdf: "assets/cv/emily-rojas-cv.pdf?v=3", img: "assets/cv/emily-rojas-cv-preview.webp?v=2", name: "Emily-Rojas-CV.pdf" },
+               en: { pdf: "assets/cv/emily-rojas-cv-en.pdf?v=1", img: "assets/cv/emily-rojas-cv-en-preview.webp?v=1", name: "Emily-Rojas-CV-EN.pdf" } };
+  const cvLang = () => (window.ER && window.ER.en ? "en" : "es");
+  const cvPdf = () => CV[cvLang()].pdf, cvName = () => CV[cvLang()].name;
+  let cvBox = null, cvLast = null;
+  const cvShow = (k) => {
+    cvBox.querySelector(".cvp__dl").href = CV[k].pdf; cvBox.querySelector(".cvp__dl").download = CV[k].name;
+    cvBox.querySelector(".cvp__doc img").src = CV[k].img;
+    cvBox.querySelectorAll(".cvp__lang").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k));
+  };
+  const cvClose = () => { cvBox.classList.remove("is-on"); document.documentElement.classList.remove("cvp-open");
+    setTimeout(() => { cvBox.hidden = true; }, 300); if (cvLast) cvLast.focus(); };
+  const cvOpen = (from) => {
+    const t = (x) => (window.ER && window.ER.t ? window.ER.t(x) : x);
+    if (!cvBox) {
+      cvBox = document.createElement("div"); cvBox.className = "cvp"; cvBox.hidden = true;
+      cvBox.setAttribute("role", "dialog"); cvBox.setAttribute("aria-modal", "true"); cvBox.setAttribute("aria-label", t("Vista previa del CV"));
+      cvBox.innerHTML = `
+        <div class="cvp__bg" data-close></div>
+        <div class="cvp__panel">
+          <div class="cvp__bar">
+            <div class="cvp__langs" role="group" aria-label="${t("Idioma del CV")}">
+              <button type="button" class="cvp__lang" data-k="es" lang="es">Español</button><button type="button" class="cvp__lang" data-k="en" lang="en">English</button>
+            </div>
+            <div class="cvp__right">
+              <a class="cvp__dl" href="#" download>${t("Descargar")} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg></a>
+              <button class="cvp__x" type="button" data-close aria-label="${t("Cerrar")}">×</button>
+            </div>
+          </div>
+          <div class="cvp__doc"><img src="" alt="${t("CV de Emily Rojas Solórzano")}" decoding="async"></div>
+        </div>`;
+      document.body.append(cvBox);
+      cvBox.addEventListener("click", (e) => {
+        const l = e.target.closest(".cvp__lang"); if (l) return cvShow(l.dataset.k);
+        if (e.target.closest("[data-close]")) cvClose();
+      });
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && cvBox && !cvBox.hidden) cvClose(); });
+    }
+    cvLast = from; cvShow(cvLang());
+    cvBox.hidden = false; document.documentElement.classList.add("cvp-open");
+    void cvBox.offsetWidth; cvBox.classList.add("is-on");
+    cvBox.querySelector(".cvp__x").focus();
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-cv]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); cvOpen(a);
+  });
+  const hcv = document.getElementById("cvLink"); // el del home, en el idioma de la página
+  if (hcv) { hcv.href = cvPdf(); hcv.download = cvName(); }
+
   const footer = document.querySelector("footer.ft, footer.footer");
   if (footer) {
     footer.className = "ft";
@@ -51,6 +105,7 @@
         <a href="${C.github}" target="_blank" rel="noopener">GitHub</a>
         <a href="${C.instagram}" target="_blank" rel="noopener">Instagram</a>
         <a href="${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="ft__cv" href="${cvPdf()}" download="${cvName()}" data-cv>CV <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg></a>
       </nav>
       <nav class="ft__col ft__col--b" aria-label="Menú">
         <p class="ft__k">menú</p>

@@ -166,6 +166,7 @@
     "herramientas:": "tools:",
     "Descargar CV": "Download CV",
     "Vista previa del CV": "CV preview",
+    "Idioma del CV": "CV language",
     "Descargar": "Download",
     "CV de Emily Rojas Solórzano": "Emily Rojas Solórzano's CV",
     "Emily Rojas Solórzano": "Emily Rojas Solórzano",
