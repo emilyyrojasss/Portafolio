@@ -447,12 +447,6 @@
     linear-gradient(to top, #B12557 4%, rgba(177, 37, 87, 0) 30%); }
 }
 
-/* (12-17) celular: las herramientas ya no pasan solas (tardaban mucho en mostrarlas todas):
-   se ven todas de una vez, quietas, en filas centradas. */
-@media (max-width: 700px) {
-  .h-tools { padding: 26px 18px; }
-  .h-tools__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
-  .h-tools__copia { display: none !important; }
-  .h-tool { margin: 0; gap: 8px; font-size: 1rem; }
-  .h-tool i { --box: 24px; }
-}
+/* (12-17) las herramientas SÍ son carrusel (Emily): pasan solas, solo un poco más rápido que antes */
+.h-tools__track { animation-duration: 32s; }
+@media (max-width: 700px) { .h-tools__track { animation-duration: 22s; } }

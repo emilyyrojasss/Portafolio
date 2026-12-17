@@ -3603,3 +3603,11 @@ html.cvp-open, html.cvp-open body { overflow: hidden; }
 .ft__cv { display: inline-flex; align-items: center; gap: .4em; }
 .ft__cv svg { width: .8em; height: .8em; }
 
+
+/* 12-17: la sombra de los reconocimientos era un filtro drop-shadow sobre todo el bloque; en iPhone (Safari) se
+   recalculaba en cada cuadro mientras las tarjetas se abren con el scroll y la página se trababa (~60 ms por cuadro).
+   Misma sombra, ahora con box-shadow (no se recalcula). */
+.cv-curtain { filter: none; border-radius: var(--r); box-shadow: 0 14px 22px rgba(81, 42, 21, .08), 0 2px 3px rgba(81, 42, 21, .05); }
+/* 12-17: los velos que se oscurecen con el scroll van en su propia capa (GPU): en celulares económicos repintar la
+   sección completa en cada cuadro hacía que los proyectos del inicio se sintieran un poco pesados. */
+.fx-dim, .h-end__dim { will-change: opacity; }

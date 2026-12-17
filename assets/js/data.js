@@ -44,6 +44,8 @@ window.ER = {
   herramientas: [
     { nombre: "Illustrator", src: "adobeillustrator.svg" },
     { nombre: "Photoshop", src: "adobephotoshop.svg" },
+    { nombre: "Lightroom", src: "adobelightroom.svg" },
+    { nombre: "InDesign", src: "adobeindesign.svg" },
     { nombre: "Canva", src: "canva.svg" },
     { nombre: "CapCut", src: "capcut-icon.png" },
     { nombre: "Figma", src: "figma.svg" },
