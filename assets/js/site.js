@@ -1,3 +1,22 @@
+/* 12-17 · Compatibilidad: ER.fx.stage mueve secciones a un contenedor nuevo. En Chrome viejo de Android (p. ej. 113)
+   los IntersectionObserver que ya vigilaban esos elementos dejan de avisar al moverlos, y el hero, la rueda o los
+   carruseles nunca arrancaban. Registramos qué vigila cada observer para volver a vigilarlo después de moverlo. */
+(() => {
+  const IO = window.IntersectionObserver;
+  if (!IO) return;
+  const all = new Set();
+  class TrackedIO extends IO {
+    constructor(cb, o) { super(cb, o); this._t = new Set(); all.add(this); }
+    observe(t) { this._t.add(t); super.observe(t); }
+    unobserve(t) { this._t.delete(t); super.unobserve(t); }
+    disconnect() { this._t.clear(); super.disconnect(); }
+  }
+  window.IntersectionObserver = TrackedIO;
+  (window.ER = window.ER || {}).reobserve = (root) => all.forEach((o) => o._t.forEach((t) => {
+    if (root && root.contains(t)) { IO.prototype.unobserve.call(o, t); IO.prototype.observe.call(o, t); }
+  }));
+})();
+
 /* Partes compartidas: isotipo, dock, botones, panel "Hablemos", pie, cursor y textos que suben. */
 (() => {
   const D = window.ER, C = D.contacto, reduce = D.reduce;
@@ -698,6 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       after.forEach((el) => { st.append(el); solid(el.classList.contains("fx-stage") ? el.querySelector(".fx-box > *") : el); });
       boxes.push(box); tops();
+      D.reobserve && D.reobserve(st); // 12-17: ver arriba (Chrome viejo de Android)
       return { st, box, hold: hd };
     },
     dim(el) { // velo oscuro para la sección que queda atrás

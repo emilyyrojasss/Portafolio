@@ -88,6 +88,10 @@ document.addEventListener("DOMContentLoaded", () => {
         .fromTo(".cv-values", { borderTopLeftRadius: R, borderBottomLeftRadius: R }, { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, ease: "power2.in" }, 0)
         .to(FX.dim(".cv-story"), { opacity: .3, ease: "power1.in" }, 0)
         .to({}, { duration: .25 });
+      // 12-17: mientras se lee la historia y entra "lo que me representa", el carrusel queda quieto en la primera
+      // tarjeta (antes avanzaba solo y, al empezar el tramo de las tarjetas, saltaba de vuelta a "Trabajo en equipo")
+      ScrollTrigger.create({ ...FX.seg(hist.hold, 0, T_FILL + T_IN), scrub: false,
+        onToggle: (st) => { if (st.isActive) { D.valLock && D.valLock(true); valIdx = 0; D.valGo && D.valGo(0); } } });
       // 3 · el scroll pasa las tarjetas (trabajo en equipo, transparencia…) una por una; al terminar se sigue
       // (D.valGo / D.valLock los define el carrusel, más abajo)
       ScrollTrigger.create({ ...FX.seg(hist.hold, T_FILL + T_IN, T_FILL + T_IN + T_CARDS), scrub: false,
