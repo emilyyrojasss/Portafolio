@@ -249,7 +249,8 @@ document.addEventListener("DOMContentLoaded", () => {
   gsap.timeline({ scrollTrigger: st(".cv-curtain", "top 80%") })
     .from(".cv-curt", { scaleY: 0, duration: 1.1, ease: "power4.inOut", stagger: .08, clearProps: "transform" })
     .from(".cv-curt__tab", { y: -20, opacity: 0, duration: .6, ease: "power3.out", stagger: .06 }, "-=.6")
-    .from(".cv-curt.is-open .cv-curt__panel > *", { x: 30, opacity: 0, duration: .7, ease: "power3.out", stagger: .1 }, "-=.4");
+    // fromTo (no from): openCurt() ya dejó el primer certificado en opacity 0 al cargar, y from() tomaba ese 0 como final: quedaba invisible
+    .fromTo(".cv-curt.is-open .cv-curt__panel > *", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease: "power3.out", stagger: .1 }, "-=.4");
 
   // "Portafolio" sube al llegar al pie
   // Hay una sección fijada en el medio: reordenar y recalcular los demás disparadores

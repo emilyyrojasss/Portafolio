@@ -687,8 +687,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // solo las de pantalla completa (min-height = la pantalla, o alto fijo de hero); las de scroll normal no se tocan
     if (!kids.length || ((parseFloat(cs.minHeight) || 0) < full - 2 && !sec.matches(".h-hero, .pg-hero, .cv-hero"))) return;
     const pads = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+    const rueda = sec.matches(".h-inspira, .pg-actuales");
     for (let i = 0; i < 4; i++) {
-      const over = Math.max(sec.offsetHeight - full, sec.scrollHeight - sec.clientHeight); // lo que sobra (incluye márgenes)
+      // lo que sobra (incluye márgenes). En las ruedas de tarjetas solo cuenta el alto de la sección: las de los lados, giradas,
+      // sobresalen a propósito y scrollHeight las contaba como contenido que no cabe (encogía todo a menos de la mitad)
+      const over = Math.max(sec.offsetHeight - full, rueda ? 0 : sec.scrollHeight - sec.clientHeight);
       if (over <= 1) return;
       const content = full - pads + over, z = (parseFloat(kids[0].style.zoom) || 1) * ((full - pads) / content) * .99;
       kids.forEach((k) => (k.style.zoom = z.toFixed(3)));
@@ -759,7 +762,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // cuántas pantallas de scroll necesita un texto para leerse con calma (≈ 55 palabras por pantalla)
     readLen(els) { const n = [...document.querySelectorAll(els)].reduce((a, e) => a + e.textContent.trim().split(/\s+/).length, 0); return Math.max(1.1, n / 70); },
     // radio estándar de panel (--r-panel en site.css) en px, para animarlo
-    rp() { return Math.min(52, Math.max(26, innerWidth * .036)); },
+    rp() { const k = (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16; return Math.min(52 * k, Math.max(26, innerWidth * .036)); }, // = --r-panel
     // la sección que sube entra como un panel: borde recto, esquinas de arriba con el radio estándar que se aplanan al llegar
     rise(el, vars = {}) {
       el = $(el);

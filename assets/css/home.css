@@ -20,14 +20,14 @@
 .v2 main { background: var(--h-crema); }
 
 /* Entrada suave de los textos (home.js agrega .is-in) */
-.v2 .h-rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+.v2 .h-rv { opacity: 0; transform: translateY(1.625rem); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
 .v2 .h-rv.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .v2 .h-rv { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- Hero: en blanco, como la referencia ---------- */
 .h-hero {
   --hv-bg: #B12557;
-  position: relative; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate;
+  position: relative; height: 100svh; min-height: 37.5rem; overflow: hidden; isolation: isolate;
   background: var(--hv-bg); color: #fff;
 }
 .h-v { position: absolute; inset: 0; }
@@ -42,16 +42,16 @@
 .h-v__hx { position: absolute; inset: 0; perspective: 1500px; pointer-events: none; }
 .h-v__hx-in { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
 .h-v__card {
-  position: absolute; left: 0; top: 0; width: var(--cw, 150px); aspect-ratio: 3 / 4;
-  margin: calc(var(--cw, 150px) * -.666) 0 0 calc(var(--cw, 150px) * -.5);
-  border-radius: 8px; overflow: hidden; background: #8f1d47; will-change: transform, opacity;
+  position: absolute; left: 0; top: 0; width: var(--cw, 9.375rem); aspect-ratio: 3 / 4;
+  margin: calc(var(--cw, 9.375rem) * -.666) 0 0 calc(var(--cw, 9.375rem) * -.5);
+  border-radius: .5rem; overflow: hidden; background: #8f1d47; will-change: transform, opacity;
 }
 .h-v__card img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 /* tinte del mismo frambuesa: las de atrás y las que cruzan detrás del texto se apagan para que se lea */
 .h-v__card i { position: absolute; inset: 0; background: #B12557; opacity: 0; }
 .h-v__s {
   position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 0 clamp(24px, 8vw, 140px); visibility: hidden;
+  text-align: center; padding: 0 clamp(1.5rem, 8vw, 8.75rem); visibility: hidden;
 }
 .h-v__s p { margin: 0; }
 .h-v__big { font-family: var(--font-display); font-weight: 700; font-size: clamp(4.4rem, 15vw, 14rem); line-height: .95; letter-spacing: -.02em; }
@@ -68,9 +68,9 @@
 /* palabras que se reemplazan */
 .h-v__swap { position: relative; height: 1.1em; width: 100%; margin-top: .1em !important; font-family: var(--font-display); font-weight: 700; font-size: clamp(3.6rem, 10vw, 9.5rem); line-height: 1.1; }
 .h-v__swap span { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
-.h-v__corner { position: absolute; z-index: 3; bottom: clamp(22px, 7.5vh, 70px); margin: 0; font-size: clamp(.78rem, 1.05vw, .95rem); font-weight: 400; color: #fff; }
-.h-v__corner--l { left: clamp(24px, 6.5vw, 82px); }
-.h-v__corner--r { right: clamp(24px, 6.5vw, 82px); }
+.h-v__corner { position: absolute; z-index: 3; bottom: clamp(1.375rem, 7.5vh, 4.375rem); margin: 0; font-size: clamp(.78rem, 1.05vw, .95rem); font-weight: 400; color: #fff; }
+.h-v__corner--l { left: clamp(1.5rem, 6.5vw, 5.125rem); }
+.h-v__corner--r { right: clamp(1.5rem, 6.5vw, 5.125rem); }
 /* sin animación: queda la última escena quieta (como la imagen de Emily) */
 @media (prefers-reduced-motion: reduce) { .h-v__s[data-s="7"] { visibility: visible; } }
 
@@ -78,40 +78,40 @@
 .h-hola {
   background: var(--h-oliva); color: #fff; text-align: center;
   display: flex; flex-direction: column; align-items: center;
-  padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(72px, 9vw, 120px);
+  padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) clamp(4.5rem, 9vw, 7.5rem);
 }
-.h-hola__iso { width: clamp(26px, 2.8vw, 38px); height: auto; fill: #fff; margin-bottom: clamp(80px, 11vw, 150px); }
+.h-hola__iso { width: clamp(1.625rem, 2.8vw, 2.375rem); height: auto; fill: #fff; margin-bottom: clamp(5rem, 11vw, 9.375rem); }
 .h-hola__title {
   margin: 0; font-family: var(--font-display); font-weight: 400;
   font-size: clamp(3rem, 6.6vw, 6rem); line-height: 1; letter-spacing: -.02em;
 }
 .h-hola__text {
-  margin: clamp(32px, 4vw, 52px) 0 0; max-width: 35em;
+  margin: clamp(2rem, 4vw, 3.25rem) 0 0; max-width: 35em;
   font-size: clamp(1.05rem, 1.55vw, 1.32rem); font-weight: 400; line-height: 1.5;
 }
 .h-hola__text b { font-weight: 700; }
 .h-hola__cta {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
   font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 1.9vw, 1.7rem);
-  color: var(--h-oliva-osc); padding: 8px 6px; position: relative; display: inline-block;
+  color: var(--h-oliva-osc); padding: .5rem .375rem; position: relative; display: inline-block;
   transition: color .3s var(--ease), scale .35s var(--ease);
 }
 .h-hola__cta::after {
-  content: ""; position: absolute; left: 6px; right: 6px; bottom: 2px; height: 3px; border-radius: 3px;
+  content: ""; position: absolute; left: .375rem; right: .375rem; bottom: 2px; height: 3px; border-radius: 3px;
   background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease);
 }
 /* hover estándar (12-04): solo se oscurece un tono, sin crecer ni subrayar */
 .h-hola__cta:hover, .h-hola__cta:focus-visible { color: color-mix(in srgb, var(--h-oliva-osc), #000 18%); }
 .h-hola__cta::after { display: none; }
 /* Hablemos + Descargar CV, uno a la par del otro */
-.h-hola__ctas { margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px clamp(28px, 4vw, 52px); }
+.h-hola__ctas { margin-top: clamp(2.5rem, 5vw, 4rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem clamp(1.75rem, 4vw, 3.25rem); }
 .h-hola__ctas .h-hola__cta { margin-top: 0; }
 .h-hola__cta--cv { display: inline-flex; align-items: center; gap: .3em; }
 .h-hola__cta--cv svg { width: .72em; height: .72em; }
 .h-hola__cta[hidden] { display: none; }
 
 /* ---------- Lo que me gusta hacer ---------- */
-.h-gusta { padding: clamp(64px, 7vw, 100px) 0 clamp(64px, 8vw, 110px); overflow: hidden; }
+.h-gusta { padding: clamp(4rem, 7vw, 6.25rem) 0 clamp(4rem, 8vw, 6.875rem); overflow: hidden; }
 /* (12-15) mismo estándar que los demás títulos de sección ("algunos de los que me inspiran"):
    letra display, minúsculas, mismo tamaño y color, y la parte importante en negrita */
 .h-kick {
@@ -119,7 +119,7 @@
   font-size: clamp(1.7rem, 2.7vw, 2.5rem); letter-spacing: -.02em; line-height: 1.1; padding: 0 var(--gutter);
 }
 .h-kick b { font-weight: 700; }
-.h-gusta__stage { position: relative; margin-top: clamp(84px, 9vw, 130px); /* 12-15: título más arriba, con aire sobre el mazo */ display: grid; place-items: center; }
+.h-gusta__stage { position: relative; margin-top: clamp(5.25rem, 9vw, 8.125rem); /* 12-15: título más arriba, con aire sobre el mazo */ display: grid; place-items: center; }
 
 .h-cinta { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; overflow: hidden; pointer-events: none; }
 .h-cinta__track { display: flex; justify-content: center; width: 100%; }
@@ -136,8 +136,8 @@
 
 .h-mazo {
   position: relative; list-style: none; margin: 0; padding: 0;
-  width: clamp(260px, 27vw, 380px); aspect-ratio: 4 / 5; container-type: inline-size;
-  cursor: pointer; touch-action: pan-y; outline-offset: 12px; border-radius: 8%;
+  width: clamp(16.25rem, 27vw, 23.75rem); aspect-ratio: 4 / 5; container-type: inline-size;
+  cursor: pointer; touch-action: pan-y; outline-offset: .75rem; border-radius: 8%;
 }
 .h-carta { position: absolute; inset: 0; perspective: 1100px; will-change: transform; }
 .h-carta__tilt { position: absolute; inset: 0; transform-style: preserve-3d; --sx: 50%; --sy: 30%; }
@@ -151,13 +151,13 @@
   position: absolute; inset: 0; margin: 0; border-radius: 8%; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
   /* sombra en capas: contacto, media y larga, como una carta de verdad */
-  box-shadow: 0 1px 1px rgba(81, 42, 21, .14), 0 4px 8px -2px rgba(81, 42, 21, .18), 0 22px 40px -16px rgba(81, 42, 21, .42);
+  box-shadow: 0 1px 1px rgba(81, 42, 21, .14), 0 .25rem .5rem -2px rgba(81, 42, 21, .18), 0 1.375rem 2.5rem -1rem rgba(81, 42, 21, .42);
 }
 .h-carta__cara img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 /* borde brillante (canto con luz arriba, más oscuro abajo) */
 .h-carta__cara::before {
   content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28), inset 0 2px 1px rgba(255, 255, 255, .45), inset 0 -3px 8px rgba(60, 10, 30, .22);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28), inset 0 2px 1px rgba(255, 255, 255, .45), inset 0 -3px .5rem rgba(60, 10, 30, .22);
 }
 /* reflejo satinado que se corre con la inclinación */
 .h-carta__cara::after {
@@ -185,24 +185,24 @@
 
 /* ---------- Herramientas ---------- */
 /* nombres de las herramientas en TT Commons Pro bold */
-.h-tools { background: var(--h-baya); color: #fff; overflow: hidden; padding: clamp(22px, 2.6vw, 34px) 0; }
+.h-tools { background: var(--h-baya); color: #fff; overflow: hidden; padding: clamp(1.375rem, 2.6vw, 2.125rem) 0; }
 .h-tools__track { display: flex; width: max-content; animation: h-cinta 40s linear infinite; }
 .h-tools:hover .h-tools__track { animation-play-state: paused; }
 .h-tool {
-  display: flex; align-items: center; gap: 12px; margin: 0 clamp(36px, 4.5vw, 64px);
+  display: flex; align-items: center; gap: .75rem; margin: 0 clamp(2.25rem, 4.5vw, 4rem);
   font-weight: 700; font-size: clamp(1.1rem, 1.9vw, 1.6rem); letter-spacing: -.01em; white-space: nowrap;
 }
 .h-tool i {
-  --box: clamp(30px, 3.2vw, 42px);
+  --box: clamp(1.875rem, 3.2vw, 2.625rem);
   display: block; flex: none; width: var(--box); height: var(--box); transform: scale(var(--s, 1));
   background: currentColor; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 
 /* ---------- Proyectos ---------- */
-.h-obras { padding: clamp(64px, 6vw, 84px) var(--gutter) clamp(64px, 7vw, 100px); }
+.h-obras { padding: clamp(4rem, 6vw, 5.25rem) var(--gutter) clamp(4rem, 7vw, 6.25rem); }
 .h-obras__grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: clamp(36px, 3.6vw, 52px) clamp(20px, 3.4vw, 46px);
+  gap: clamp(2.25rem, 3.6vw, 3.25rem) clamp(1.25rem, 3.4vw, 2.875rem);
   max-width: 1220px; margin: 0 auto;
 }
 .h-obra { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -211,9 +211,9 @@
   transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
 }
 .h-obra__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
-.h-obra:hover .h-obra__img { transform: translateY(-6px); box-shadow: 0 18px 34px -18px rgba(81, 42, 21, .45); }
+.h-obra:hover .h-obra__img { transform: translateY(-.375rem); box-shadow: 0 1.125rem 2.125rem -1.125rem rgba(81, 42, 21, .45); }
 .h-obra:hover .h-obra__img img { transform: scale(1.04); }
-.h-obra__name { margin-top: 14px; font-style: italic; font-weight: 400; font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--h-tinta); line-height: 1.3; }
+.h-obra__name { margin-top: .875rem; font-style: italic; font-weight: 400; font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--h-tinta); line-height: 1.3; }
 .h-obra__tag { font-style: italic; font-weight: 700; font-size: clamp(1rem, 1.45vw, 1.25rem); color: var(--c); line-height: 1.35; letter-spacing: -.01em; }
 
 /* "ver más proyectos": tres tarjetas apiladas */
@@ -225,24 +225,28 @@
 .h-obra--mas .h-obra__img span img { width: 100%; height: 100%; object-fit: cover; }
 .h-obra--mas .h-obra__img span:nth-child(1) { transform: translate(2%, -4%) rotate(1.5deg); }
 .h-obra--mas .h-obra__img span:nth-child(2) { transform: translate(5%, -2%) rotate(3deg); }
-.h-obra--mas .h-obra__img span:nth-child(3) { transform: translate(8%, 4%) rotate(5deg); box-shadow: 0 10px 24px -14px rgba(81, 42, 21, .4); }
+.h-obra--mas .h-obra__img span:nth-child(3) { transform: translate(8%, 4%) rotate(5deg); box-shadow: 0 .625rem 1.5rem -.875rem rgba(81, 42, 21, .4); }
 .h-obra--mas:hover .h-obra__img { transform: none; box-shadow: none; }
 .h-obra--mas:hover .h-obra__img span:nth-child(1) { transform: translate(-2%, -6%) rotate(-3deg); }
 .h-obra--mas:hover .h-obra__img span:nth-child(2) { transform: translate(6%, -4%) rotate(3deg); }
 .h-obra--mas:hover .h-obra__img span:nth-child(3) { transform: translate(12%, 6%) rotate(8deg); }
-.h-obra__mas { margin-top: 20px; font-family: var(--font-display); font-weight: 700; color: var(--h-ocre); font-size: clamp(1rem, 1.45vw, 1.25rem); }
+.h-obra__mas { margin-top: 1.25rem; font-family: var(--font-display); font-weight: 700; color: var(--h-ocre); font-size: clamp(1rem, 1.45vw, 1.25rem); }
 
 /* ---------- Referentes ---------- */
-.h-inspira { padding: clamp(56px, 6vw, 90px) 0 clamp(80px, 8vw, 120px); overflow: hidden; }
+.h-inspira {
+  /* ancho de tarjeta: crece con la pantalla sin tope fijo; el límite es el alto (41svh) para que la rueda entre completa.
+     Título y separación salen de --w, así todo crece junto. */
+  --w: max(clamp(13.75rem, 23.7vw, 20.625rem), min(23.7vw, 41svh));
+  padding: clamp(3.5rem, 6vw, 5.625rem) 0 clamp(5rem, 8vw, 7.5rem); overflow: hidden;
+}
 .h-inspira__title {
   margin: 0; text-align: center; color: var(--h-baya); font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(1.7rem, 2.7vw, 2.5rem); letter-spacing: -.02em; line-height: 1.1; padding: 0 var(--gutter);
+  font-size: max(clamp(1.7rem, 2.7vw, 2.5rem), calc(var(--w) * .12)); letter-spacing: -.02em; line-height: 1.1; padding: 0 var(--gutter);
 }
 .h-inspira__title b { font-weight: 700; }
 .h-rueda {
-  --w: clamp(220px, 23.7vw, 330px);
-  position: relative; height: calc(var(--w) * 1.42); margin-top: clamp(64px, 7vw, 110px);
-  touch-action: pan-y; cursor: grab; outline-offset: -6px;
+  position: relative; height: calc(var(--w) * 1.42); margin-top: max(clamp(4rem, 7vw, 6.875rem), calc(var(--w) * .3));
+  touch-action: pan-y; cursor: grab; outline-offset: -.375rem;
 }
 .h-rueda.is-drag { cursor: grabbing; }
 .h-ref {
@@ -252,13 +256,13 @@
   border-radius: 9.5% / 8%; overflow: hidden; background: var(--c); color: #fff;
   transform-origin: 50% 50%; will-change: transform; user-select: none;
   /* canto fino + sombra en capas: la tarjeta se despega del fondo aunque la foto sea clara */
-  box-shadow: 0 0 0 1px rgba(81, 42, 21, .08), 0 2px 4px rgba(81, 42, 21, .08), 0 22px 40px -22px rgba(81, 42, 21, .55);
+  box-shadow: 0 0 0 1px rgba(81, 42, 21, .08), 0 2px .25rem rgba(81, 42, 21, .08), 0 1.375rem 2.5rem -1.375rem rgba(81, 42, 21, .55);
   transition: scale .5s var(--ease-out), box-shadow .5s var(--ease-out), filter .5s var(--ease-out);
 }
 /* las de los costados quedan un poco atrás; la del centro, al frente */
 .h-ref:not([aria-current="true"]) { filter: saturate(.85) brightness(.97); }
 @media (hover: hover) {
-  .h-ref:hover { scale: 1.08; z-index: 20 !important; filter: none; box-shadow: 0 0 0 1px rgba(81, 42, 21, .08), 0 4px 8px rgba(81, 42, 21, .1), 0 34px 56px -24px rgba(81, 42, 21, .6); }
+  .h-ref:hover { scale: 1.08; z-index: 20 !important; filter: none; box-shadow: 0 0 0 1px rgba(81, 42, 21, .08), 0 .25rem .5rem rgba(81, 42, 21, .1), 0 2.125rem 3.5rem -1.5rem rgba(81, 42, 21, .6); }
   .h-ref:hover .h-ref__foto img { transform: scale(1.06); }
   .h-rueda.is-drag .h-ref:hover { scale: 1; }
 }
@@ -285,7 +289,7 @@
   background: var(--c); border-radius: 10% 10% 0 0 / 22% 22% 0 0;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   padding: 2% 9% 3%; text-align: center;
-  box-shadow: 0 -6px 18px -8px rgba(0, 0, 0, .28);
+  box-shadow: 0 -.375rem 1.125rem -.5rem rgba(0, 0, 0, .28);
 }
 .h-ref__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: calc(var(--w) * .088); line-height: 1.05; letter-spacing: -.015em; }
 .h-ref__quote { margin: 5% 0 0; font-size: calc(var(--w) * .041); line-height: 1.38; font-weight: 400; text-wrap: balance; }
@@ -297,52 +301,52 @@
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--h-naranja); color: #fff; text-align: center;
   display: flex; flex-direction: column; align-items: center;
-  padding: clamp(80px, 8vw, 116px) var(--gutter) clamp(84px, 8.6vw, 124px);
+  padding: clamp(5rem, 8vw, 7.25rem) var(--gutter) clamp(5.25rem, 8.6vw, 7.75rem);
 }
 .h-mente__flor {
-  position: absolute; z-index: -1; left: 50%; top: 50%; width: clamp(520px, 47vw, 680px); aspect-ratio: 1;
+  position: absolute; z-index: -1; left: 50%; top: 50%; width: clamp(32.5rem, 47vw, 42.5rem); aspect-ratio: 1;
   translate: -50% -48%; rotate: 8deg; background: var(--h-naranja-osc);
   -webkit-mask: url("../img/brand/flor.svg") center / contain no-repeat; mask: url("../img/brand/flor.svg") center / contain no-repeat;
 }
 .h-mente__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.025em; }
-.h-mente__text { margin: clamp(18px, 2vw, 28px) 0 0; font-size: clamp(1.1rem, 1.75vw, 1.55rem); font-weight: 400; }
+.h-mente__text { margin: clamp(1.125rem, 2vw, 1.75rem) 0 0; font-size: clamp(1.1rem, 1.75vw, 1.55rem); font-weight: 400; }
 .h-pill {
-  margin-top: clamp(28px, 3vw, 40px);
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 14px 32px 14px 36px; border-radius: 999px;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: .875rem 2rem .875rem 2.25rem; border-radius: 999px;
   background: linear-gradient(90deg, #E2A43C, #E7AC48); color: #fff;
   font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 1.6vw, 1.4rem);
-  box-shadow: 0 10px 24px -14px rgba(81, 42, 21, .5);
+  box-shadow: 0 .625rem 1.5rem -.875rem rgba(81, 42, 21, .5);
   transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
 }
 .h-pill svg { transition: transform .35s var(--ease-out); }
-.h-pill:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 30px -14px rgba(81, 42, 21, .55); }
-.h-pill:hover svg { transform: translateX(4px); }
+.h-pill:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 1rem 1.875rem -.875rem rgba(81, 42, 21, .55); }
+.h-pill:hover svg { transform: translateX(.25rem); }
 
 /* ---------- Pie ---------- */
 .h-ft {
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--h-frambuesa); color: #fff;
-  padding: clamp(80px, 8vw, 116px) clamp(24px, 3.8vw, 52px) 0;
+  padding: clamp(5rem, 8vw, 7.25rem) clamp(1.5rem, 3.8vw, 3.25rem) 0;
 }
 .h-ft__iso {
-  position: absolute; z-index: -1; left: -1%; top: 10%; width: clamp(300px, 34vw, 470px); height: auto;
+  position: absolute; z-index: -1; left: -1%; top: 10%; width: clamp(18.75rem, 34vw, 29.375rem); height: auto;
   fill: rgba(255, 255, 255, .09);
 }
 .h-ft__grid { display: grid; grid-template-columns: 1.6fr .7fr .9fr auto; align-items: start; gap: var(--s4); }
 .h-ft__name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 2vw, 1.85rem); line-height: 1; letter-spacing: -.01em; }
-.h-ft__col { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding-top: 8px; font-size: .82rem; font-weight: 400; }
+.h-ft__col { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding-top: .5rem; font-size: .82rem; font-weight: 400; }
 .h-ft__col a { opacity: .95; transition: opacity .2s; }
 .h-ft__col a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-.h-ft__k { margin: 0 0 14px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
-.h-ft__mail { align-self: center; margin-top: 70px; font-family: var(--font-display); font-weight: 700; font-size: clamp(.95rem, 1.25vw, 1.15rem); }
-.h-ft__mail:hover { text-decoration: underline; text-underline-offset: 4px; }
-.h-ft__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3); margin-top: clamp(60px, 9vw, 140px); }
+.h-ft__k { margin: 0 0 .875rem; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
+.h-ft__mail { align-self: center; margin-top: 4.375rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(.95rem, 1.25vw, 1.15rem); }
+.h-ft__mail:hover { text-decoration: underline; text-underline-offset: .25rem; }
+.h-ft__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3); margin-top: clamp(3.75rem, 9vw, 8.75rem); }
 .h-ft__big {
-  margin: 0 0 -.2em calc(clamp(24px, 3.8vw, 52px) * -1); font-family: var(--font-display); font-weight: 700;
+  margin: 0 0 -.2em calc(clamp(1.5rem, 3.8vw, 3.25rem) * -1); font-family: var(--font-display); font-weight: 700;
   font-size: clamp(4.5rem, 15.4vw, 13.6rem); line-height: .88; letter-spacing: -.035em; white-space: nowrap;
 }
-.h-ft__copy { margin: 0 0 clamp(22px, 2.6vw, 36px); display: flex; gap: 14px; font-size: .68rem; font-weight: 400; white-space: nowrap; }
+.h-ft__copy { margin: 0 0 clamp(1.375rem, 2.6vw, 2.25rem); display: flex; gap: .875rem; font-size: .68rem; font-weight: 400; white-space: nowrap; }
 
 /* ---------- Celular y tablet ---------- */
 @media (max-width: 900px) {
@@ -383,6 +387,11 @@
   .h-obras__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; }
 }
 
+@media (min-width: 561px) and (max-width: 1100px) and (orientation: portrait) {
+  /* tablet vertical: sobra alto, así que las tarjetas ocupan más ancho */
+  .h-inspira { --w: min(38vw, 34svh); }
+}
+
 /* ---------- Animaciones por sección al hacer scroll (2026-12-12, home.js → "Secciones") ----------
    Hero quieto y "hola, soy Emi" pasa por encima · "lo que me gusta hacer" entra de lado ·
    herramientas y proyectos = scroll normal · "me inspiran" sube como una ola · final (contacto + pie) se descubre detrás. */
@@ -403,7 +412,7 @@
 .h-v__flor { display: none !important; }
 
 /* (12-12) primera pantalla más clara: qué hace Emily (esquina izq.) + botón fijo a proyectos, visibles desde el inicio */
-.h-v__go { position: absolute; z-index: 3; left: 50%; translate: -50% 0; bottom: calc(clamp(22px, 7.5vh, 70px) - .55em);
+.h-v__go { position: absolute; z-index: 3; left: 50%; translate: -50% 0; bottom: calc(clamp(1.375rem, 7.5vh, 4.375rem) - .55em);
   display: inline-flex; align-items: center; gap: .5em; padding: .7em 1.4em; border-radius: 999px;
   background: #fff; color: var(--hv-bg); font-family: var(--font-display); font-weight: 700; font-size: clamp(.85rem, 1.05vw, 1rem);
   text-decoration: none; transition: background-color .25s; }
@@ -430,7 +439,7 @@
    el botón flota apenas y la flecha baja, invitando a bajar */
 .h-v__go { animation: hv-go-float 3.2s ease-in-out infinite; }
 .h-v__go svg { animation: hv-go-arrow 1.6s ease-in-out infinite; }
-@keyframes hv-go-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes hv-go-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.3125rem); } }
 @keyframes hv-go-arrow { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) { .h-v__go, .h-v__go svg { animation: none; } }
 
@@ -440,7 +449,7 @@
   background:
     radial-gradient(ellipse 46% 26% at 50% 50%, rgba(177, 37, 87, .55), rgba(177, 37, 87, 0) 100%),
     linear-gradient(to top, rgba(177, 37, 87, .9), rgba(177, 37, 87, 0) 24%); }
-.h-v__s { text-shadow: 0 2px 28px rgba(90, 0, 35, .28); }
+.h-v__s { text-shadow: 0 2px 1.75rem rgba(90, 0, 35, .28); }
 @media (max-width: 760px) {
   .h-v::after { background:
     radial-gradient(ellipse 85% 22% at 50% 50%, rgba(177, 37, 87, .8), rgba(177, 37, 87, 0) 100%),

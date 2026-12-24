@@ -545,7 +545,6 @@
     "Producto digital": "Digital product",
     "Branding + UX/UI": "Branding + UX/UI",
     "creemos tu proyecto": "let's create your project",
-    "Cuéntame tu idea y lo hacemos juntos": "Tell me your idea and we'll make it together",
     "preguntas frecuentes": "frequently asked questions",
     "¿Trabajas como freelance?": "Do you work freelance?",
     "Sí. Me encanta colaborar en otros proyectos, sobre todo en los que puedo aprender más, crecer y seguir desarrollándome como diseñadora.": "Yes. I love collaborating on other projects, especially the ones where I can learn more, grow and keep developing as a designer.",
